@@ -25,7 +25,7 @@ class MemberTest {
             }
         };
 
-        member = Member.register("jongwon", "jongwon@realworld.app", "secret", passwordEncoder);
+        member = Member.register(new MemberCreateRequest("jongwon", "jongwon@realworld.app", "secret"), passwordEncoder);
     }
 
     @Test
@@ -33,12 +33,6 @@ class MemberTest {
         assertThat(member.getStatus()).isEqualTo(MemberStatus.PENDING);
     }
 
-    @Test
-    void constructNullCheck(){
-        assertThatThrownBy(() -> Member.register(null, "jongwon@realworld.app", "secret", passwordEncoder)).
-                isInstanceOf(NullPointerException.class);
-    }
-    
     @Test
     void activate(){
         member.activate();
@@ -100,5 +94,14 @@ class MemberTest {
         member.changeBio("화평교회 2청년부 이종원입니다!");
 
         assertThat(member.getBio()).isEqualTo("화평교회 2청년부 이종원입니다!");
+    }
+
+    @Test
+    void isActive(){
+        assertThat(member.isActive()).isFalse();
+
+        member.activate();
+
+        assertThat(member.isActive()).isTrue();
     }
 }

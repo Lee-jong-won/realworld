@@ -15,16 +15,19 @@ public class Member {
     private String bio;
     private MemberStatus status;
 
-    private Member(String username, String email, String passwordHash){
-        this.username = Objects.requireNonNull(username);
-        this.email = Objects.requireNonNull(email);
-        this.passwordHash = Objects.requireNonNull(passwordHash);
-
-        this.status = MemberStatus.PENDING;
+    private Member(){
     }
 
-    public static Member register(String username, String email, String password, PasswordEncoder passwordEncoder){
-        return new Member(username, email, passwordEncoder.encode(password));
+    public static Member register(MemberCreateRequest createRequest, PasswordEncoder passwordEncoder){
+        Member member = new Member();
+
+        member.username = Objects.requireNonNull(createRequest.username());
+        member.email = Objects.requireNonNull(createRequest.email());
+        member.passwordHash = Objects.requireNonNull(passwordEncoder.encode(createRequest.password()));
+
+        member.status = MemberStatus.PENDING;
+
+        return member;
     }
 
     public void activate() {
@@ -54,5 +57,9 @@ public class Member {
 
     public void changeBio(String bio) {
         this.bio = bio;
+    }
+
+    public boolean isActive() {
+        return this.status == MemberStatus.ACTIVE;
     }
 }
