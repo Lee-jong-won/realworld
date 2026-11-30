@@ -1,6 +1,7 @@
 package jongwon.realworld.application;
 
 import jakarta.transaction.Transactional;
+import jongwon.realworld.application.provided.MemberFinder;
 import jongwon.realworld.application.provided.MemberRegister;
 import jongwon.realworld.application.required.MemberRepository;
 import jongwon.realworld.domain.*;
@@ -12,7 +13,7 @@ import org.springframework.validation.annotation.Validated;
 @RequiredArgsConstructor
 @Validated
 @Transactional
-public class MemberService implements MemberRegister {
+public class MemberService implements MemberRegister, MemberFinder {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
@@ -31,5 +32,10 @@ public class MemberService implements MemberRegister {
     private void checkDuplicateEmail(MemberRegisterRequest memberRegisterRequest) {
         if(memberRepository.findByEmail(new Email(memberRegisterRequest.email())).isPresent())
             throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + memberRegisterRequest.email());
+    }
+
+    @Override
+    public Member find(Long memberId) {
+        return memberRepository.findById(memberId).orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. id : " + memberId));
     }
 }
