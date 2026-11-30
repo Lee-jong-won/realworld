@@ -9,7 +9,7 @@ import java.util.Objects;
 public class Member {
 
     private String username;
-    private String email;
+    private Email email;
     private String passwordHash;
     private String image;
     private String bio;
@@ -22,7 +22,7 @@ public class Member {
         Member member = new Member();
 
         member.username = Objects.requireNonNull(createRequest.username());
-        member.email = Objects.requireNonNull(createRequest.email());
+        member.email = new Email(Objects.requireNonNull(createRequest.email()));
         member.passwordHash = Objects.requireNonNull(passwordEncoder.encode(createRequest.password()));
 
         member.status = MemberStatus.PENDING;
@@ -44,7 +44,7 @@ public class Member {
     }
 
     public void changeEmail(String email){
-        this.email = Objects.requireNonNull(email);
+        this.email = new Email(Objects.requireNonNull(email));
     }
 
     public void changePassword(String password, PasswordEncoder passwordEncoder) {

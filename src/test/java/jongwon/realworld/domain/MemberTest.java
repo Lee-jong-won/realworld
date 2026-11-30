@@ -104,4 +104,12 @@ class MemberTest {
 
         assertThat(member.isActive()).isTrue();
     }
+    
+    @Test
+    void invalidEmail(){
+        assertThatThrownBy(() -> Member.register(new MemberCreateRequest("jongwon", "jongwon2", "secret"), passwordEncoder)).
+                isInstanceOf(IllegalArgumentException.class);
+
+        Member.register(new MemberCreateRequest("jongwon", "jongwon2@naver.com", "secret"), passwordEncoder);
+    }
 }
