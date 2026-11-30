@@ -25,7 +25,7 @@ class MemberTest {
             }
         };
 
-        member = Member.register(new MemberCreateRequest("jongwon", "jongwon@realworld.app", "secret"), passwordEncoder);
+        member = Member.register(new MemberRegisterRequest("jongwon", "jongwon@realworld.app", "secret"), passwordEncoder);
     }
 
     @Test
@@ -107,9 +107,9 @@ class MemberTest {
     
     @Test
     void invalidEmail(){
-        assertThatThrownBy(() -> Member.register(new MemberCreateRequest("jongwon", "jongwon2", "secret"), passwordEncoder)).
+        assertThatThrownBy(() -> Member.register(new MemberRegisterRequest("jongwon", "jongwon2", "secret"), passwordEncoder)).
                 isInstanceOf(IllegalArgumentException.class);
 
-        Member.register(new MemberCreateRequest("jongwon", "jongwon2@naver.com", "secret"), passwordEncoder);
+        Member.register(new MemberRegisterRequest("jongwon", "jongwon2@naver.com", "secret"), passwordEncoder);
     }
 }

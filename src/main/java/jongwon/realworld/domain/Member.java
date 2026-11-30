@@ -18,7 +18,7 @@ public class Member {
     private Member(){
     }
 
-    public static Member register(MemberCreateRequest createRequest, PasswordEncoder passwordEncoder){
+    public static Member register(MemberRegisterRequest createRequest, PasswordEncoder passwordEncoder){
         Member member = new Member();
 
         member.username = Objects.requireNonNull(createRequest.username());
