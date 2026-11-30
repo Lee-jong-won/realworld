@@ -6,7 +6,7 @@ import org.jspecify.annotations.NonNull;
 public class MemberFixture {
 
     public static @Nonnull MemberRegisterRequest createMemberRegisterRequest(String email) {
-        return new MemberRegisterRequest("jongwon", email, "secret");
+        return new MemberRegisterRequest("jongwon", email, "hwapyeong");
     }
 
     public static @NonNull MemberRegisterRequest createMemberRegisterRequest() {

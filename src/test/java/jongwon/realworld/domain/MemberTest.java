@@ -40,7 +40,7 @@ class MemberTest {
     
     @Test
     void verifyPassword(){
-        assertThat(member.verifyPassword("secret", passwordEncoder)).isTrue();
+        assertThat(member.verifyPassword("hwapyeong", passwordEncoder)).isTrue();
     }
     
     @Test

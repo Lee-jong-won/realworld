@@ -1,11 +1,10 @@
 package jongwon.realworld.application.provided;
 
 import jakarta.transaction.Transactional;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.ValidationException;
 import jongwon.realworld.RealWorldTestConfiguration;
-import jongwon.realworld.domain.DuplicateEmailException;
-import jongwon.realworld.domain.Member;
-import jongwon.realworld.domain.MemberFixture;
-import jongwon.realworld.domain.MemberStatus;
+import jongwon.realworld.domain.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -36,6 +35,21 @@ class MemberRegisterTest {
 
         assertThatThrownBy(() -> memberRegister.register(MemberFixture.createMemberRegisterRequest()))
                 .isInstanceOf(DuplicateEmailException.class);
+    }
+    
+    @Test
+    void memberRegisterRequestFail(){
+        // 잘못된 이메일 형식
+        assertThatThrownBy(() -> memberRegister.register(new MemberRegisterRequest("jongwon", "invalid Email", "secret"))).
+                isInstanceOf(ConstraintViolationException.class);
+
+        // 너무 짧은 닉네임 형식
+        assertThatThrownBy(() -> memberRegister.register(new MemberRegisterRequest("jong", "jongwon@realworld.app", "dooriAndJongwon")))
+                .isInstanceOf(ConstraintViolationException.class);
+
+        // 너무 짧은 비밀번호 형식
+        assertThatThrownBy(() -> memberRegister.register(new MemberRegisterRequest("jongwon", "jongwon@realworld.app", "d")))
+                .isInstanceOf(ConstraintViolationException.class);
     }
 
 }

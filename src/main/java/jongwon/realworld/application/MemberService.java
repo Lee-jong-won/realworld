@@ -6,9 +6,11 @@ import jongwon.realworld.application.required.MemberRepository;
 import jongwon.realworld.domain.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
 
 @Service
 @RequiredArgsConstructor
+@Validated
 @Transactional
 public class MemberService implements MemberRegister {
 
