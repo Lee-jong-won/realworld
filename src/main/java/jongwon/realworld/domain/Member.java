@@ -1,22 +1,34 @@
 package jongwon.realworld.domain;
 
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.springframework.util.Assert;
 
 import java.util.Objects;
 
+@Entity
 @Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Member {
 
+    @Id
+    private Long id;
     private String username;
+
+    @Embedded
     private Email email;
     private String passwordHash;
     private String image;
     private String bio;
-    private MemberStatus status;
 
-    private Member(){
-    }
+    @Enumerated
+    private MemberStatus status;
 
     public static Member register(MemberRegisterRequest createRequest, PasswordEncoder passwordEncoder){
         Member member = new Member();

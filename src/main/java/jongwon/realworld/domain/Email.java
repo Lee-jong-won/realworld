@@ -1,7 +1,10 @@
 package jongwon.realworld.domain;
 
+import jakarta.persistence.Embeddable;
+
 import java.util.regex.Pattern;
 
+@Embeddable
 public record Email(String address){
 
     public static final Pattern EMAIL_PATTERN =
