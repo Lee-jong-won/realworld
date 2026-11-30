@@ -1,0 +1,33 @@
+package jongwon.realworld.application;
+
+import jakarta.transaction.Transactional;
+import jongwon.realworld.application.provided.MemberRegister;
+import jongwon.realworld.application.required.MemberRepository;
+import jongwon.realworld.domain.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class MemberService implements MemberRegister {
+
+    private final MemberRepository memberRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @Override
+    public Member register(MemberRegisterRequest memberRegisterRequest) {
+        checkDuplicateEmail(memberRegisterRequest);
+
+        Member member = Member.register(memberRegisterRequest, passwordEncoder);
+
+        memberRepository.save(member);
+
+        return member;
+    }
+
+    private void checkDuplicateEmail(MemberRegisterRequest memberRegisterRequest) {
+        if(memberRepository.findByEmail(new Email(memberRegisterRequest.email())).isPresent())
+            throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + memberRegisterRequest.email());
+    }
+}
