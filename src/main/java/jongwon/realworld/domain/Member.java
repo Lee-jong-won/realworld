@@ -37,15 +37,15 @@ public class Member {
     }
 
     public void changeUsername(String username) {
-        this.username = username;
+        this.username = Objects.requireNonNull(username);
     }
 
     public void changeEmail(String email){
-        this.email = email;
+        this.email = Objects.requireNonNull(email);
     }
 
     public void changePassword(String password, PasswordEncoder passwordEncoder) {
-        this.passwordHash = passwordEncoder.encode(password);
+        this.passwordHash = passwordEncoder.encode(Objects.requireNonNull(password));
     }
 
     public void changeImage(String image) {
