@@ -11,17 +11,48 @@ public class Member {
     private String username;
     private String email;
     private String passwordHash;
+    private String image;
+    private String bio;
     private MemberStatus status;
 
-    public Member(String username, String email, String passwordHash){
+    private Member(String username, String email, String passwordHash){
         this.username = Objects.requireNonNull(username);
         this.email = Objects.requireNonNull(email);
         this.passwordHash = Objects.requireNonNull(passwordHash);
+
         this.status = MemberStatus.PENDING;
+    }
+
+    public static Member register(String username, String email, String password, PasswordEncoder passwordEncoder){
+        return new Member(username, email, passwordEncoder.encode(password));
     }
 
     public void activate() {
         Assert.state(this.status == MemberStatus.PENDING, "PENDING 상태가 아닙니다.");
         this.status = MemberStatus.ACTIVE;
+    }
+
+    public boolean verifyPassword(String password, PasswordEncoder passwordEncoder) {
+        return passwordEncoder.matches(password, this.passwordHash);
+    }
+
+    public void changeUsername(String username) {
+        this.username = username;
+    }
+
+    public void changeEmail(String email){
+        this.email = email;
+    }
+
+    public void changePassword(String password, PasswordEncoder passwordEncoder) {
+        this.passwordHash = passwordEncoder.encode(password);
+    }
+
+    public void changeImage(String image) {
+        this.image = image;
+    }
+
+    public void changeBio(String bio) {
+        this.bio = bio;
     }
 }
