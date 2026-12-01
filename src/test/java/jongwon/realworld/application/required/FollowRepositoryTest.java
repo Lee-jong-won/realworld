@@ -1,0 +1,39 @@
+package jongwon.realworld.application.required;
+
+import jakarta.persistence.EntityManager;
+import jongwon.realworld.domain.Follow;
+import jongwon.realworld.domain.Member;
+import jongwon.realworld.domain.MemberFixture;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
+
+@DataJpaTest
+class FollowRepositoryTest {
+
+    @Autowired
+    FollowRepository followRepository;
+
+    @Autowired
+    MemberRepository memberRepository;
+
+    @Autowired
+    EntityManager entityManager;
+
+    @Test
+    void findByFollowerAndFollowee(){
+        Member member1 = memberRepository.save(MemberFixture.createMember("jongwon@hwapyeong.com"));
+        Member member2 = memberRepository.save(MemberFixture.createMember("doori@hwapyeong.com"));
+        Follow follow = followRepository.save(Follow.follow(member1, member2));
+        entityManager.flush();
+        entityManager.clear();
+
+        Follow found = followRepository.findByFollowerAndFollowee(member1, member2).orElseThrow();
+
+        assertThat(found).isEqualTo(follow);
+    }
+
+}

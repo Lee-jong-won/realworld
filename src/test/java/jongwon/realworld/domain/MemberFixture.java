@@ -13,6 +13,14 @@ public class MemberFixture {
         return createMemberRegisterRequest("jongwon@realworld.app");
     }
 
+    public static @NonNull Member createMember(){
+        return Member.register(createMemberRegisterRequest(), createPasswordEncoder());
+    }
+
+    public static @NonNull Member createMember(String email){
+        return Member.register(createMemberRegisterRequest(email), createPasswordEncoder());
+    }
+
     public static @NonNull PasswordEncoder createPasswordEncoder() {
         return new PasswordEncoder() {
             @Override
