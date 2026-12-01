@@ -9,6 +9,7 @@ import java.util.Optional;
 public interface FollowRepository extends Repository<Follow, Long> {
 
     Follow save(Follow follow);
+    Optional<Follow> findById(Long followId);
     Optional<Follow> findByFollowerAndFollowee(Member follower, Member followee);
-
+    void removeById(Long id);
 }

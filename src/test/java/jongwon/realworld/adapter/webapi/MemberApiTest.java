@@ -1,7 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.RealWorldTestConfiguration;
 import jongwon.realworld.application.provided.MemberRegister;
 import jongwon.realworld.domain.MemberLoginRequest;
 import jongwon.realworld.domain.MemberRegisterRequest;
@@ -9,7 +8,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
@@ -23,7 +21,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-@Import(RealWorldTestConfiguration.class)
 class MemberApiTest {
 
     @Autowired
