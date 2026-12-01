@@ -2,10 +2,8 @@ package jongwon.realworld.domain;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.regex.PatternSyntaxException;
-
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class EmailTest {
 
