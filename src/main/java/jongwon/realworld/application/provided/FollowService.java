@@ -32,7 +32,7 @@ public class FollowService implements FollowChecker, FollowRegister {
         Member loginMember = findMember(loginEmail);
         Member targetMember = findMember(targetEmail);
 
-        Follow follow = Follow.follow(loginMember, targetMember);
+        Follow follow = new Follow(loginMember, targetMember);
 
         return followRepository.save(follow);
     }

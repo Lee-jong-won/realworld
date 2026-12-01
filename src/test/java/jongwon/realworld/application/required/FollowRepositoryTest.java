@@ -7,7 +7,9 @@ import jongwon.realworld.domain.MemberFixture;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.dao.DataIntegrityViolationException;
 
+import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
@@ -26,7 +28,7 @@ class FollowRepositoryTest {
     void findByFollowerAndFollowee(){
         Member member1 = memberRepository.save(MemberFixture.createMember("jongwon@hwapyeong.com"));
         Member member2 = memberRepository.save(MemberFixture.createMember("doori@hwapyeong.com"));
-        Follow follow = followRepository.save(Follow.follow(member1, member2));
+        Follow follow = followRepository.save(new Follow(member1, member2));
         entityManager.flush();
         entityManager.clear();
 
@@ -35,4 +37,15 @@ class FollowRepositoryTest {
         assertThat(found).isEqualTo(follow);
     }
 
+    @Test
+    void duplicateFollowFail(){
+        Member member1 = memberRepository.save(MemberFixture.createMember("jongwon@hwapyeong.com"));
+        Member member2 = memberRepository.save(MemberFixture.createMember("doori@hwapyeong.com"));
+
+        followRepository.save(new Follow(member1, member2));
+        entityManager.flush();
+        entityManager.clear();
+
+        assertThatThrownBy(() -> followRepository.save(new Follow(member1, member2))).isInstanceOf(DataIntegrityViolationException.class);
+    }
 }

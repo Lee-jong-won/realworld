@@ -12,7 +12,7 @@ class FollowTest {
         Member member1 = MemberFixture.createMember("jongwon@hwapyeong.com");
         Member member2 = MemberFixture.createMember("doori@hwapyeong.com");
 
-        Follow follow = Follow.follow(member1, member2);
+        Follow follow = new Follow(member1, member2);
 
         assertThat(follow.getFollower()).isEqualTo(member1);
         assertThat(follow.getFollowee()).isEqualTo(member2);

@@ -3,7 +3,8 @@ spring:
     name: realworld
   jpa:
     show-sql: true
-
+    hibernate:
+      ddl-auto: update
 token:
   expiration: 60
   signKey: jongwonSignKey20261201jongwonSignKey20261201jongwonSignKey20261201
