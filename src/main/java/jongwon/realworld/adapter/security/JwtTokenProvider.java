@@ -1,21 +1,29 @@
 package jongwon.realworld.adapter.security;
 
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import jongwon.realworld.application.required.TokenProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 
 @Component
 public class JwtTokenProvider implements TokenProvider {
 
-   /* @Value("${token.expiration}")
+    @Value("${token.expiration}")
     private Integer expirationTime;
     @Value("${token.signKey}")
     private String signKey;
     @Value("${token.issuer}")
-    private String issuer;*/
+    private String issuer;
 
     @Override
     public String createToken(String email) {
-     /*   LocalDateTime currentTime = LocalDateTime.now();
+        LocalDateTime currentTime = LocalDateTime.now();
         return Jwts.builder()
                 .setSubject(email)
                 .setIssuer(issuer)
@@ -24,7 +32,6 @@ public class JwtTokenProvider implements TokenProvider {
                         .plusMinutes(expirationTime)
                         .atZone(ZoneId.systemDefault()).toInstant()))
                 .signWith(Keys.hmacShaKeyFor(signKey.getBytes(StandardCharsets.UTF_8)))
-                .compact();*/
-        return null;
+                .compact();
     }
 }

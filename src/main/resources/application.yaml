@@ -1,3 +1,8 @@
 spring:
   application:
     name: realworld
+
+token:
+  expiration: 60
+  signKey: jongwonSignKey20261201jongwonSignKey20261201jongwonSignKey20261201
+  issuer: jongwon
