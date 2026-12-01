@@ -1,8 +1,6 @@
-package jongwon.realworld.application;
+package jongwon.realworld.application.provided;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.application.provided.MemberFinder;
-import jongwon.realworld.application.provided.MemberRegister;
 import jongwon.realworld.application.required.MemberRepository;
 import jongwon.realworld.domain.*;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +11,7 @@ import org.springframework.validation.annotation.Validated;
 @RequiredArgsConstructor
 @Validated
 @Transactional
-public class MemberService implements MemberRegister, MemberFinder {
+public class MemberService implements MemberRegister, MemberFinder, MemberAuthenticator {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
@@ -48,5 +46,18 @@ public class MemberService implements MemberRegister, MemberFinder {
     @Override
     public Member find(Long memberId) {
         return memberRepository.findById(memberId).orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. id : " + memberId));
+    }
+
+    @Override
+    public Member login(MemberLoginRequest loginRequest) throws LoginFailedException {
+        Member member = memberRepository.findByEmail(new Email(loginRequest.email()))
+                .orElseThrow(
+                        () -> new LoginFailedException("이메일이 존재하지 않습니다.")
+                );
+
+        if(!member.verifyPassword(loginRequest.password(), passwordEncoder))
+            throw new LoginFailedException("잘못된 비밀번호 입니다.");
+
+        return member;
     }
 }
