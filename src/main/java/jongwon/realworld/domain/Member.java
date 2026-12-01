@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.hibernate.annotations.NaturalId;
-import org.springframework.util.Assert;
 
 import java.util.Objects;
 
@@ -16,37 +15,44 @@ import java.util.Objects;
 @ToString(callSuper = true)
 public class Member extends AbstractEntity {
 
-    private String username;
-
     @Embedded
     @NaturalId
     private Email email;
+
     private String passwordHash;
-    private String image;
+
+    private String username;
+
+    @Embedded
+    private Image image;
+
     private String bio;
 
-    @Enumerated(EnumType.STRING)
-    private MemberStatus status;
-
-    public static Member register(MemberRegisterRequest createRequest, PasswordEncoder passwordEncoder){
+        public static Member register(MemberRegisterRequest createRequest, PasswordEncoder passwordEncoder){
         Member member = new Member();
 
         member.username = Objects.requireNonNull(createRequest.username());
         member.email = new Email(Objects.requireNonNull(createRequest.email()));
         member.passwordHash = Objects.requireNonNull(passwordEncoder.encode(createRequest.password()));
 
-        member.status = MemberStatus.PENDING;
-
         return member;
-    }
-
-    public void activate() {
-        Assert.state(this.status == MemberStatus.PENDING, "PENDING 상태가 아닙니다.");
-        this.status = MemberStatus.ACTIVE;
     }
 
     public boolean verifyPassword(String password, PasswordEncoder passwordEncoder) {
         return passwordEncoder.matches(password, this.passwordHash);
+    }
+
+    public void updateInfo(MemberInfoUpdateRequest memberInfoUpdateRequest, PasswordEncoder passwordEncoder){
+        if(memberInfoUpdateRequest.email() != null)
+            changeEmail(memberInfoUpdateRequest.email());
+        if(memberInfoUpdateRequest.image() != null)
+            changeImage(memberInfoUpdateRequest.image());
+        if(memberInfoUpdateRequest.bio() != null)
+            changeBio(memberInfoUpdateRequest.bio());
+        if(memberInfoUpdateRequest.password() != null)
+            changePassword(memberInfoUpdateRequest.password(), passwordEncoder);
+        if(memberInfoUpdateRequest.username() != null)
+            changeUsername(memberInfoUpdateRequest.username());
     }
 
     public void changeUsername(String username) {
@@ -61,15 +67,11 @@ public class Member extends AbstractEntity {
         this.passwordHash = passwordEncoder.encode(Objects.requireNonNull(password));
     }
 
-    public void changeImage(String image) {
-        this.image = image;
+    public void changeImage(String image){
+            this.image = new Image(Objects.requireNonNull(image));
     }
 
-    public void changeBio(String bio) {
-        this.bio = bio;
-    }
-
-    public boolean isActive() {
-        return this.status == MemberStatus.ACTIVE;
+    public void changeBio(String bio){
+            this.bio = Objects.requireNonNull(bio);
     }
 }

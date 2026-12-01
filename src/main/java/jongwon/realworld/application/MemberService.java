@@ -29,6 +29,15 @@ public class MemberService implements MemberRegister, MemberFinder {
         return member;
     }
 
+    @Override
+    public Member updateInfo(Long memberId, MemberInfoUpdateRequest memberInfoUpdateRequest) {
+        Member member = find(memberId);
+
+        member.updateInfo(memberInfoUpdateRequest, passwordEncoder);
+
+        return memberRepository.save(member);
+    }
+
     private void checkDuplicateEmail(MemberRegisterRequest memberRegisterRequest) {
         if(memberRepository.findByEmail(new Email(memberRegisterRequest.email())).isPresent())
             throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + memberRegisterRequest.email());
