@@ -20,7 +20,7 @@ public class MemberService implements MemberRegister, MemberFinder {
 
     @Override
     public Member register(MemberRegisterRequest memberRegisterRequest) {
-        checkDuplicateEmail(memberRegisterRequest);
+        checkDuplicateEmail(memberRegisterRequest.email());
 
         Member member = Member.register(memberRegisterRequest, passwordEncoder);
 
@@ -33,14 +33,16 @@ public class MemberService implements MemberRegister, MemberFinder {
     public Member updateInfo(Long memberId, MemberInfoUpdateRequest memberInfoUpdateRequest) {
         Member member = find(memberId);
 
+        checkDuplicateEmail(memberInfoUpdateRequest.email());
+
         member.updateInfo(memberInfoUpdateRequest, passwordEncoder);
 
         return memberRepository.save(member);
     }
 
-    private void checkDuplicateEmail(MemberRegisterRequest memberRegisterRequest) {
-        if(memberRepository.findByEmail(new Email(memberRegisterRequest.email())).isPresent())
-            throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + memberRegisterRequest.email());
+    private void checkDuplicateEmail(String email) {
+        if(memberRepository.findByEmail(new Email(email)).isPresent())
+            throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + email);
     }
 
     @Override

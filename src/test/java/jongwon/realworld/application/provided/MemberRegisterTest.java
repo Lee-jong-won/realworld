@@ -72,4 +72,15 @@ class MemberRegisterTest {
         assertThat(member.getBio()).isEqualTo("안녕하세요, 이종원이라고 합니다");
     }
 
+    @Test
+    void updateInfoFail(){
+        Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
+        entityManager.flush();
+        entityManager.clear();
+
+        assertThatThrownBy(() -> memberRegister.updateInfo(member.getId(), new MemberInfoUpdateRequest(
+                member.getEmail().address(), null, null, "https://i.stack.imgur.com/xHWG8.jpg", "안녕하세요, 이종원이라고 합니다")))
+                .isInstanceOf(DuplicateEmailException.class);
+    }
+
 }
