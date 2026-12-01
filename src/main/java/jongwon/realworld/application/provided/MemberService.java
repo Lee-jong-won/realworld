@@ -31,7 +31,8 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
     public Member updateInfo(Long memberId, MemberInfoUpdateRequest memberInfoUpdateRequest) {
         Member member = find(memberId);
 
-        checkDuplicateEmail(memberInfoUpdateRequest.email());
+        if(memberInfoUpdateRequest.email() != null)
+            checkDuplicateEmail(memberInfoUpdateRequest.email());
 
         member.updateInfo(memberInfoUpdateRequest, passwordEncoder);
 
