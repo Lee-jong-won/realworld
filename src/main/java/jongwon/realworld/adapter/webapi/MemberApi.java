@@ -1,6 +1,7 @@
 package jongwon.realworld.adapter.webapi;
 
 import jongwon.realworld.adapter.webapi.dto.MemberResponse;
+import jongwon.realworld.application.provided.LoginResult;
 import jongwon.realworld.application.provided.MemberAuthenticator;
 import jongwon.realworld.application.provided.MemberRegister;
 import jongwon.realworld.application.required.TokenProvider;
@@ -19,7 +20,6 @@ public class MemberApi {
 
     private final MemberRegister memberRegister;
     private final MemberAuthenticator memberAuthenticator;
-    private final TokenProvider tokenProvider;
 
     @PostMapping("/api/users")
     public MemberResponse register(@RequestBody MemberRegisterRequest memberRegisterRequest){
@@ -29,9 +29,8 @@ public class MemberApi {
 
     @GetMapping("/api/users/login")
     public MemberResponse login(@RequestBody MemberLoginRequest memberLoginRequest){
-        Member member = memberAuthenticator.login(memberLoginRequest);
-        String token = tokenProvider.createToken(member.getEmail().address());
-        return MemberResponse.of(member, token);
+        LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
+        return MemberResponse.of(loginResult.member(), loginResult.token());
     }
 
 }

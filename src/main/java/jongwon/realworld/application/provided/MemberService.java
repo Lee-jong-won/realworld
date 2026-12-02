@@ -2,6 +2,7 @@ package jongwon.realworld.application.provided;
 
 import jakarta.transaction.Transactional;
 import jongwon.realworld.application.required.MemberRepository;
+import jongwon.realworld.application.required.TokenProvider;
 import jongwon.realworld.domain.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
+    private final TokenProvider tokenProvider;
 
     @Override
     public Member register(MemberRegisterRequest memberRegisterRequest) {
@@ -50,7 +52,7 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
     }
 
     @Override
-    public Member login(MemberLoginRequest loginRequest) throws LoginFailedException {
+    public LoginResult login(MemberLoginRequest loginRequest) throws LoginFailedException {
         Member member = memberRepository.findByEmail(new Email(loginRequest.email()))
                 .orElseThrow(
                         () -> new LoginFailedException("이메일이 존재하지 않습니다.")
@@ -59,6 +61,8 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
         if(!member.verifyPassword(loginRequest.password(), passwordEncoder))
             throw new LoginFailedException("잘못된 비밀번호 입니다.");
 
-        return member;
+        String token = tokenProvider.createToken(member.getEmail().address());
+
+        return new LoginResult(member, token);
     }
 }

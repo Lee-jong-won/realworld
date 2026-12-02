@@ -8,5 +8,5 @@ import jongwon.realworld.domain.MemberLoginRequest;
  * 회원 인증
  */
 public interface MemberAuthenticator {
-    Member login(@Valid MemberLoginRequest loginRequest) throws LoginFailedException;
+    LoginResult login(@Valid MemberLoginRequest loginRequest) throws LoginFailedException;
 }

@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static jongwon.realworld.domain.MemberFixture.createMemberRegisterRequest;
+import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
@@ -27,7 +29,10 @@ class MemberAuthenticatorTest {
         memberRegister.register(memberRegisterRequest);
 
         MemberLoginRequest memberLoginRequest = new MemberLoginRequest(memberRegisterRequest.email(), memberRegisterRequest.password());
-        Member member = memberAuthenticator.login(memberLoginRequest);
+        LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
+
+        assertThat(loginResult.member()).isNotNull();
+        assertThat(loginResult.token()).isNotNull();
     }
     
     @Test
