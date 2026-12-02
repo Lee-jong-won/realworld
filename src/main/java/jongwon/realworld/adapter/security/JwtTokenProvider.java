@@ -1,8 +1,10 @@
 package jongwon.realworld.adapter.security;
 
-import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.security.SignatureException;
 import jongwon.realworld.application.required.TokenProvider;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -14,12 +16,17 @@ import java.util.Date;
 @Component
 public class JwtTokenProvider implements TokenProvider {
 
-    @Value("${token.expiration}")
-    private Integer expirationTime;
-    @Value("${token.signKey}")
-    private String signKey;
-    @Value("${token.issuer}")
-    private String issuer;
+    private final Integer expirationTime;
+    private final String signKey;
+    private final String issuer;
+
+    public JwtTokenProvider(@Value("${token.expiration}") Integer expirationTime,
+                            @Value("${token.signKey}") String signKey,
+                            @Value("${token.issuer}") String issuer){
+        this.expirationTime = expirationTime;
+        this.signKey = signKey;
+        this.issuer = issuer;
+    }
 
     @Override
     public String createToken(String email) {
@@ -34,4 +41,23 @@ public class JwtTokenProvider implements TokenProvider {
                 .signWith(Keys.hmacShaKeyFor(signKey.getBytes(StandardCharsets.UTF_8)))
                 .compact();
     }
+
+    @Override
+    public String verifyToken(String token) {
+        try {
+            Jws<Claims> claims = Jwts.
+                    parserBuilder().
+                    setSigningKey(signKey.getBytes(StandardCharsets.UTF_8)).
+                    build().
+                    parseClaimsJws(token);
+            return claims.getBody().getSubject();
+        } catch(ExpiredJwtException e){
+            throw new ExpiredTokenException("로그인 세션이 만료되었습니다.");
+        } catch(UnsupportedJwtException | MalformedJwtException | IllegalArgumentException e){
+            throw new IllegalArgumentException("잘못된 토큰 형식 입니다");
+        } catch(SignatureException e){
+            throw new IllegalStateException("서명키가 잘못되었습니다");
+        }
+    }
+
 }

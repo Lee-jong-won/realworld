@@ -1,5 +1,6 @@
 package jongwon.realworld.adapter;
 
+import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.application.provided.LoginFailedException;
 import jongwon.realworld.domain.DuplicateEmailException;
 import org.springframework.http.HttpStatus;
@@ -12,6 +13,11 @@ import java.time.LocalDateTime;
 @ControllerAdvice
 public class ApiControllerAdvice {
 
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleException(Exception exception){
+        return getProblemDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception);
+    }
+
     @ExceptionHandler(DuplicateEmailException.class)
     public ProblemDetail emailExceptionHandler(DuplicateEmailException exception){
         return getProblemDetail(HttpStatus.CONFLICT, exception);
@@ -20,6 +26,16 @@ public class ApiControllerAdvice {
     @ExceptionHandler(LoginFailedException.class)
     public ProblemDetail loginFailedExceptionHandler(LoginFailedException exception){
         return getProblemDetail(HttpStatus.BAD_REQUEST,exception);
+    }
+
+    @ExceptionHandler(ExpiredTokenException.class)
+    public ProblemDetail expiredTokenExceptionHandler(ExpiredTokenException exception){
+        return getProblemDetail(HttpStatus.UNAUTHORIZED, exception);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail illegalArgumentExceptionHandler(IllegalArgumentException exception){
+        return getProblemDetail(HttpStatus.BAD_REQUEST, exception);
     }
 
     private static ProblemDetail getProblemDetail(HttpStatus status, Exception exception) {

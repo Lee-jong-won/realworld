@@ -1,7 +1,6 @@
 package jongwon.realworld.application.provided;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.domain.Member;
 import jongwon.realworld.domain.MemberLoginRequest;
 import jongwon.realworld.domain.MemberRegisterRequest;
 import org.junit.jupiter.api.Test;
@@ -9,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static jongwon.realworld.domain.MemberFixture.createMemberRegisterRequest;
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
