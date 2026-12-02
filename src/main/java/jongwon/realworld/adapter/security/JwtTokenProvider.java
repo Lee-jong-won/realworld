@@ -54,7 +54,7 @@ public class JwtTokenProvider implements TokenProvider {
         } catch(ExpiredJwtException e){
             throw new ExpiredTokenException("로그인 세션이 만료되었습니다.");
         } catch(UnsupportedJwtException | MalformedJwtException | IllegalArgumentException e){
-            throw new IllegalArgumentException("잘못된 토큰 형식 입니다");
+            throw new WrongTokenFormatException("잘못된 토큰 형식 입니다");
         } catch(SignatureException e){
             throw new IllegalStateException("서명키가 잘못되었습니다");
         }

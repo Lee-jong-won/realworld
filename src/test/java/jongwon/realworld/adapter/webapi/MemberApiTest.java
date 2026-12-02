@@ -1,7 +1,10 @@
 package jongwon.realworld.adapter.webapi;
 
 import jakarta.transaction.Transactional;
+import jongwon.realworld.application.provided.LoginResult;
+import jongwon.realworld.application.provided.MemberAuthenticator;
 import jongwon.realworld.application.provided.MemberRegister;
+import jongwon.realworld.domain.MemberInfoUpdateRequest;
 import jongwon.realworld.domain.MemberLoginRequest;
 import jongwon.realworld.domain.MemberRegisterRequest;
 import org.junit.jupiter.api.Test;
@@ -15,6 +18,7 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 import tools.jackson.databind.ObjectMapper;
 
 import static jongwon.realworld.domain.MemberFixture.createMemberRegisterRequest;
+import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
@@ -31,6 +35,9 @@ class MemberApiTest {
 
     @Autowired
     private MemberRegister memberRegister;
+
+    @Autowired
+    private MemberAuthenticator memberAuthenticator;
 
     @Test
     void register(){
@@ -105,4 +112,64 @@ class MemberApiTest {
 
         assertThat(result).apply(print()).hasStatus(HttpStatus.BAD_REQUEST);
     }
+
+    @Test
+    void currentUser(){
+        // 1. 회원 가입
+        MemberRegisterRequest memberRegisterRequest = createMemberRegisterRequest();
+        memberRegister.register(memberRegisterRequest);
+
+
+        // 2. 로그인
+        MemberLoginRequest memberLoginRequest = new MemberLoginRequest(memberRegisterRequest.email(),
+                memberRegisterRequest.password());
+        LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
+
+        MvcTestResult result = mvcTester.get().uri("/api/user").header("Authorization", "Token " + loginResult.token())
+                .exchange();
+
+        assertThat(result).apply(print()).hasStatus(HttpStatus.OK)
+                .bodyJson()
+                .hasPathSatisfying("$.email", value -> assertThat(value).isEqualTo(memberRegisterRequest.email()))
+                .hasPathSatisfying("$.token", value -> assertThat(value).isEqualTo("Token " + loginResult.token()))
+                .hasPathSatisfying("$.username", value -> assertThat(value).isEqualTo(memberRegisterRequest.username()))
+                .hasPathSatisfying("$.bio", value -> assertThat(value).isNull())
+                .hasPathSatisfying("$.image", value -> assertThat(value).isNull());
+    }
+
+    @Test
+    void updateUser(){
+        // 1. 회원 가입
+        MemberRegisterRequest memberRegisterRequest = createMemberRegisterRequest();
+        memberRegister.register(memberRegisterRequest);
+
+        // 2. 로그인
+        MemberLoginRequest memberLoginRequest = new MemberLoginRequest(memberRegisterRequest.email(),
+                memberRegisterRequest.password());
+        LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
+
+
+        MemberInfoUpdateRequest memberInfoUpdateRequest = new MemberInfoUpdateRequest(
+                null,
+                null,
+                null,
+                "https://i.stack.imgur.com/xHWG8.jpg",
+                "My name is jongwon");
+        String requestJson = objectMapper.writeValueAsString(memberInfoUpdateRequest);
+
+        MvcTestResult result = mvcTester.put().uri("/api/user").header("Authorization", "Token " + loginResult.token())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestJson)
+                .exchange();
+
+        assertThat(result).apply(print()).hasStatus(HttpStatus.OK)
+                .bodyJson()
+                .hasPathSatisfying("$.email", value -> assertThat(value).isEqualTo(memberRegisterRequest.email()))
+                .hasPathSatisfying("$.token", value -> assertThat(value).isEqualTo("Token " + loginResult.token()))
+                .hasPathSatisfying("$.username", value -> assertThat(value).isEqualTo(memberRegisterRequest.username()))
+                .hasPathSatisfying("$.bio", value -> assertThat(value).isEqualTo(memberInfoUpdateRequest.bio()))
+                .hasPathSatisfying("$.image", value -> assertThat(value).isEqualTo(memberInfoUpdateRequest.image()));
+    }
+
+
 }

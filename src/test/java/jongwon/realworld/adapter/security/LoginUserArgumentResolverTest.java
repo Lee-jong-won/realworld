@@ -50,7 +50,7 @@ class LoginUserArgumentResolverTest {
     private MockHttpServletResponse response;
 
     @BeforeEach
-    void setUP() {
+    void setUp() {
         request = new MockHttpServletRequest();
         response = new MockHttpServletResponse();
         webRequest = new ServletWebRequest(request, response);

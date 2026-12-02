@@ -2,6 +2,7 @@ package jongwon.realworld.application.required;
 
 import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.adapter.security.JwtTokenProvider;
+import jongwon.realworld.adapter.security.WrongTokenFormatException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.*;
@@ -52,7 +53,7 @@ class TokenProviderTest {
                "jongwon");
 
        assertThatThrownBy(() -> tokenProvider.verifyToken("jongwon1234"))
-               .isInstanceOf(IllegalArgumentException.class);
+               .isInstanceOf(WrongTokenFormatException.class);
    }
 
 }
