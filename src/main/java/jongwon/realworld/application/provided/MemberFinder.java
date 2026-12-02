@@ -8,4 +8,6 @@ import jongwon.realworld.domain.Member;
  */
 public interface MemberFinder {
     Member find(Long memberId);
+
+    Member findByUsername(String username);
 }

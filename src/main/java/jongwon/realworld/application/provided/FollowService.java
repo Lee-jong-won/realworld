@@ -2,60 +2,44 @@ package jongwon.realworld.application.provided;
 
 import jakarta.transaction.Transactional;
 import jongwon.realworld.application.required.FollowRepository;
-import jongwon.realworld.application.required.MemberRepository;
-import jongwon.realworld.domain.Email;
 import jongwon.realworld.domain.Follow;
 import jongwon.realworld.domain.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class FollowService implements FollowChecker, FollowRegister {
+public class FollowService implements FollowFinder, FollowRegister {
 
-    private final MemberRepository memberRepository;
+    private final MemberFinder memberFinder;
     private final FollowRepository followRepository;
 
     @Override
-    public boolean isFollowing(String loginEmail, String targetEmail) {
-        return followRepository.findByFollowerAndFollowee(findMember(loginEmail), findMember(targetEmail)).isPresent();
+    public Optional<Follow> findFollow(String followingUsername, String followeeUsername) {
+        return followRepository.findByFollowerAndFollowee(
+                memberFinder.findByUsername(followingUsername),
+                memberFinder.findByUsername(followeeUsername));
     }
 
     @Override
-    public boolean isFollowed(String loginEmail, String targetEmail) {
-        return followRepository.findByFollowerAndFollowee(findMember(targetEmail), findMember(loginEmail)).isPresent();
-    }
+    public Follow follow(String followingUsername, String followeeUsername) {
+        Member followingMember = memberFinder.findByUsername(followingUsername);
+        Member followeeMember = memberFinder.findByUsername(followeeUsername);
 
-    @Override
-    public Follow follow(String loginEmail, String targetEmail) {
-        Member loginMember = findMember(loginEmail);
-        Member targetMember = findMember(targetEmail);
-
-        Follow follow = new Follow(loginMember, targetMember);
+        Follow follow = new Follow(followingMember, followeeMember);
 
         return followRepository.save(follow);
     }
 
     @Override
-    public void unFollow(String loginEmail, String targetEmail) {
-        Member loginMember = findMember(loginEmail);
-        Member targetMember = findMember(targetEmail);
-
-        Follow follow = findFollow(loginMember, targetMember);
-
+    public Member unFollow(String followingUsername, String followeeUsername) {
+        Follow follow = findFollow(followingUsername, followeeUsername).orElseThrow(
+                () -> new IllegalArgumentException("Follow가 존재하지 않습니다.")
+        );
         followRepository.removeById(follow.getId());
-    }
-
-    private Member findMember(String email){
-        return memberRepository.findByEmail(new Email(email)).orElseThrow(
-                () -> new IllegalArgumentException("유저가 존재하지 않습니다.")
-        );
-    }
-
-    private Follow findFollow(Member follower, Member followee){
-        return followRepository.findByFollowerAndFollowee(follower, followee).orElseThrow(
-                () -> new IllegalArgumentException("팔로우 내역이 존재하지 않습니다.")
-        );
+        return follow.getFollowee();
     }
 }

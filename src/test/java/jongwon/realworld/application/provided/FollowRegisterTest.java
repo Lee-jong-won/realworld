@@ -33,30 +33,30 @@ class FollowRegisterTest {
 
     @Test
     void follow(){
-        MemberRegisterRequest memberRegisterRequest1 = createMemberRegisterRequest("jongwon@hwapyeong.com");
+        MemberRegisterRequest memberRegisterRequest1 = createMemberRegisterRequest("jongwon","jongwon@hwapyeong.com");
         memberRegister.register(memberRegisterRequest1);
 
-        MemberRegisterRequest memberRegisterRequest2 = createMemberRegisterRequest("doori@hwapyeong.com");
+        MemberRegisterRequest memberRegisterRequest2 = createMemberRegisterRequest("doori", "doori@hwapyeong.com");
         memberRegister.register(memberRegisterRequest2);
 
-        Follow follow = followRegister.follow(memberRegisterRequest1.email(), memberRegisterRequest2.email());
+        Follow follow = followRegister.follow(memberRegisterRequest1.username(), memberRegisterRequest2.username());
 
         assertThat(follow.getId()).isNotNull();
     }
 
     @Test
     void unfollow(){
-        MemberRegisterRequest memberRegisterRequest1 = createMemberRegisterRequest("jongwon@hwapyeong.com");
+        MemberRegisterRequest memberRegisterRequest1 = createMemberRegisterRequest("jongwon", "jongwon@hwapyeong.com");
         memberRegister.register(memberRegisterRequest1);
 
-        MemberRegisterRequest memberRegisterRequest2 = createMemberRegisterRequest("doori@hwapyeong.com");
+        MemberRegisterRequest memberRegisterRequest2 = createMemberRegisterRequest("doori", "doori@hwapyeong.com");
         memberRegister.register(memberRegisterRequest2);
 
-        Follow follow = followRegister.follow(memberRegisterRequest1.email(), memberRegisterRequest2.email());
+        Follow follow = followRegister.follow(memberRegisterRequest1.username(), memberRegisterRequest2.username());
         entityManager.flush();;
         entityManager.clear();
 
-        followRegister.unFollow(memberRegisterRequest1.email(), memberRegisterRequest2.email());
+        followRegister.unFollow(memberRegisterRequest1.username(), memberRegisterRequest2.username());
         entityManager.flush();
         entityManager.clear();
 

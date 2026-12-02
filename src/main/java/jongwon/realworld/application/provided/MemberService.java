@@ -52,6 +52,11 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
     }
 
     @Override
+    public Member findByUsername(String username) {
+        return memberRepository.findByUsername(username).orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. username : " + username));
+    }
+
+    @Override
     public LoginResult login(MemberLoginRequest loginRequest) throws LoginFailedException {
         Member member = memberRepository.findByEmail(new Email(loginRequest.email()))
                 .orElseThrow(

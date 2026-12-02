@@ -5,14 +5,11 @@ import jongwon.realworld.adapter.webapi.dto.MemberResponse;
 import jongwon.realworld.application.provided.LoginResult;
 import jongwon.realworld.application.provided.MemberAuthenticator;
 import jongwon.realworld.application.provided.MemberRegister;
-import jongwon.realworld.application.required.TokenProvider;
 import jongwon.realworld.domain.Member;
 import jongwon.realworld.domain.MemberInfoUpdateRequest;
 import jongwon.realworld.domain.MemberLoginRequest;
 import jongwon.realworld.domain.MemberRegisterRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

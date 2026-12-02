@@ -5,8 +5,8 @@ import jongwon.realworld.adapter.security.JwtTokenProvider;
 import jongwon.realworld.adapter.security.WrongTokenFormatException;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class TokenProviderTest {
 
