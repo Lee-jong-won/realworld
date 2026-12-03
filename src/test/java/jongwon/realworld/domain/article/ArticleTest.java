@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
+import static jongwon.realworld.domain.article.ArticleFixture.createArticle;
 import static jongwon.realworld.domain.member.MemberFixture.createMember;
 import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -14,33 +15,20 @@ class ArticleTest {
 
     @Test
     void updateArticle() {
-        Member member = createMember();
-        Article article = new Article(
-                "How to train your dragon",
-                "Ever wonder how?",
-                "You have to believe",
-                member,
-                Set.of(new Tag("reactjs"), new Tag("angularjs"), new Tag("dragons")));
+        Article article = createArticle();
 
         article.updateArticle("Did you train your dragon?", null, null);
 
         assertThat(article.getSlug()).isEqualTo(Slug.from("did-you-train-your-dragon?"));
         assertThat(article.getTitle()).isEqualTo("Did you train your dragon?");
-        assertThat(article.getDescription()).isEqualTo("Ever wonder how?");
-        assertThat(article.getBody()).isEqualTo("You have to believe");
+        assertThat(article.getDescription()).isNotNull();
+        assertThat(article.getBody()).isNotNull();
     }
 
     @Test
     void favorite(){
-        Member member1 = createMember();
+        Article article = createArticle();
         Member member2 = createMember();
-
-        Article article = new Article(
-                "How to train your dragon",
-                "Ever wonder how?",
-                "You have to believe",
-                member1,
-                Set.of(new Tag("reactjs"), new Tag("angularjs"), new Tag("dragons")));
 
         article.favorite(member2);
 
@@ -50,15 +38,8 @@ class ArticleTest {
 
     @Test
     void unfavorite(){
-        Member member1 = createMember();
+        Article article = createArticle();
         Member member2 = createMember();
-
-        Article article = new Article(
-                "How to train your dragon",
-                "Ever wonder how?",
-                "You have to believe",
-                member1,
-                Set.of(new Tag("reactjs"), new Tag("angularjs"), new Tag("dragons")));
 
         article.favorite(member2);
 

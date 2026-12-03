@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 
 @Embeddable
-public record Slug(@Column(name = "slug") String value) {
+public record Slug(@Column(name = "slug", unique = true) String value) {
 
     private static final Pattern SLUG_PATTERN =
             Pattern.compile("^[a-z0-9]+(?:-[a-z0-9]+)*$");

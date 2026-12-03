@@ -1,9 +1,9 @@
 package jongwon.realworld.adapter.webapi;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.application.provided.member.LoginResult;
-import jongwon.realworld.application.provided.member.MemberAuthenticator;
-import jongwon.realworld.application.provided.member.MemberRegister;
+import jongwon.realworld.application.member.provided.LoginResult;
+import jongwon.realworld.application.member.provided.MemberAuthenticator;
+import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.member.MemberLoginRequest;
 import jongwon.realworld.domain.member.MemberRegisterRequest;

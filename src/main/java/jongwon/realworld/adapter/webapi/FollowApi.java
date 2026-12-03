@@ -2,9 +2,9 @@ package jongwon.realworld.adapter.webapi;
 
 import jongwon.realworld.adapter.security.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ProfileResponse;
-import jongwon.realworld.application.provided.follow.FollowFinder;
-import jongwon.realworld.application.provided.follow.FollowRegister;
-import jongwon.realworld.application.provided.member.MemberFinder;
+import jongwon.realworld.application.follow.provided.FollowFinder;
+import jongwon.realworld.application.follow.provided.FollowRegister;
+import jongwon.realworld.application.member.provided.MemberFinder;
 import jongwon.realworld.domain.follow.Follow;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;

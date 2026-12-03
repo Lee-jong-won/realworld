@@ -1,8 +1,8 @@
 package jongwon.realworld.adapter.security;
 
 import jakarta.servlet.http.HttpServletRequest;
-import jongwon.realworld.application.required.MemberRepository;
-import jongwon.realworld.application.required.TokenProvider;
+import jongwon.realworld.application.member.required.MemberRepository;
+import jongwon.realworld.application.member.required.TokenProvider;
 import jongwon.realworld.domain.member.Email;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;

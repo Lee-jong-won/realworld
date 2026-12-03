@@ -1,8 +1,8 @@
 package jongwon.realworld.adapter.security;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.application.provided.member.MemberRegister;
-import jongwon.realworld.application.required.TokenProvider;
+import jongwon.realworld.application.member.provided.MemberRegister;
+import jongwon.realworld.application.member.required.TokenProvider;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.member.MemberFixture;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,0 +1,20 @@
+package jongwon.realworld.application.article.provided;
+
+import jakarta.transaction.Transactional;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+@Transactional
+class ArticleRegisterTest {
+
+
+
+    @Test
+    void write(){
+
+    }
+
+}

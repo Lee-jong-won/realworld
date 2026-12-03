@@ -3,7 +3,7 @@ package jongwon.realworld.adapter.security;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
-import jongwon.realworld.application.required.TokenProvider;
+import jongwon.realworld.application.member.required.TokenProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
