@@ -2,13 +2,13 @@ package jongwon.realworld.adapter.webapi;
 
 import jongwon.realworld.adapter.security.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.MemberResponse;
-import jongwon.realworld.application.provided.LoginResult;
-import jongwon.realworld.application.provided.MemberAuthenticator;
-import jongwon.realworld.application.provided.MemberRegister;
-import jongwon.realworld.domain.Member;
-import jongwon.realworld.domain.MemberInfoUpdateRequest;
-import jongwon.realworld.domain.MemberLoginRequest;
-import jongwon.realworld.domain.MemberRegisterRequest;
+import jongwon.realworld.application.provided.member.LoginResult;
+import jongwon.realworld.application.provided.member.MemberAuthenticator;
+import jongwon.realworld.application.provided.member.MemberRegister;
+import jongwon.realworld.domain.member.Member;
+import jongwon.realworld.domain.member.MemberInfoUpdateRequest;
+import jongwon.realworld.domain.member.MemberLoginRequest;
+import jongwon.realworld.domain.member.MemberRegisterRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

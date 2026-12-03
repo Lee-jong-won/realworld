@@ -1,7 +1,7 @@
 package jongwon.realworld.application.required;
 
-import jongwon.realworld.domain.Email;
-import jongwon.realworld.domain.Member;
+import jongwon.realworld.domain.member.Email;
+import jongwon.realworld.domain.member.Member;
 import org.springframework.data.repository.Repository;
 
 import java.util.Optional;

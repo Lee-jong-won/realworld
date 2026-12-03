@@ -1,6 +1,6 @@
 package jongwon.realworld.adapter.webapi.dto;
 
-import jongwon.realworld.domain.Member;
+import jongwon.realworld.domain.member.Member;
 
 public record ProfileResponse(String username,
                               String bio,

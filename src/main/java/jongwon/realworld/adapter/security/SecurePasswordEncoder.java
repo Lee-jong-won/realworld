@@ -1,6 +1,6 @@
 package jongwon.realworld.adapter.security;
 
-import jongwon.realworld.domain.PasswordEncoder;
+import jongwon.realworld.domain.member.PasswordEncoder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 

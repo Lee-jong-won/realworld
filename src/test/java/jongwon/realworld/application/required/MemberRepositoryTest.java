@@ -1,8 +1,8 @@
 package jongwon.realworld.application.required;
 
 import jakarta.persistence.EntityManager;
-import jongwon.realworld.domain.Member;
-import jongwon.realworld.domain.MemberFixture;
+import jongwon.realworld.domain.member.Member;
+import jongwon.realworld.domain.member.MemberFixture;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;

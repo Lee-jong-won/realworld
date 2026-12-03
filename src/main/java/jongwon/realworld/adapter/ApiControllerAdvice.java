@@ -2,8 +2,8 @@ package jongwon.realworld.adapter;
 
 import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.adapter.security.WrongTokenFormatException;
-import jongwon.realworld.application.provided.LoginFailedException;
-import jongwon.realworld.domain.DuplicateEmailException;
+import jongwon.realworld.application.provided.member.LoginFailedException;
+import jongwon.realworld.domain.member.DuplicateEmailException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;

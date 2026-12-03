@@ -1,12 +1,12 @@
 package jongwon.realworld.adapter.webapi;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.application.provided.LoginResult;
-import jongwon.realworld.application.provided.MemberAuthenticator;
-import jongwon.realworld.application.provided.MemberRegister;
-import jongwon.realworld.domain.MemberInfoUpdateRequest;
-import jongwon.realworld.domain.MemberLoginRequest;
-import jongwon.realworld.domain.MemberRegisterRequest;
+import jongwon.realworld.application.provided.member.LoginResult;
+import jongwon.realworld.application.provided.member.MemberAuthenticator;
+import jongwon.realworld.application.provided.member.MemberRegister;
+import jongwon.realworld.domain.member.MemberInfoUpdateRequest;
+import jongwon.realworld.domain.member.MemberLoginRequest;
+import jongwon.realworld.domain.member.MemberRegisterRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,7 +17,7 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 import tools.jackson.databind.ObjectMapper;
 
-import static jongwon.realworld.domain.MemberFixture.createMemberRegisterRequest;
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
