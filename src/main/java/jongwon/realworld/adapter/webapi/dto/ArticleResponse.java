@@ -21,7 +21,7 @@ public record ArticleResponse(String slug,
                                      boolean favorited,
                                      boolean following){
         return new ArticleResponse(
-                article.getSlug().value(),
+                article.getSlug().getValue(),
                 article.getTitle(),
                 article.getDescription(),
                 article.getBody(),

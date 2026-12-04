@@ -1,6 +1,7 @@
 package jongwon.realworld.domain.article;
 
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
+import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.tag.Tag;
 
 import java.util.List;
@@ -11,7 +12,11 @@ import static jongwon.realworld.domain.member.MemberFixture.createMember;
 public class ArticleFixture {
 
     public static Article createArticle(String title){
-        return new Article(title, "Ever wonder how?", "You have to believe",  createMember(),
+        return createArticle(title, createMember());
+    }
+
+    public static Article createArticle(String title, Member author){
+        return new Article(title, "Ever wonder how?", "You have to believe",  author,
                 Set.of(new Tag("reactjs"), new Tag("angularjs"), new Tag("dragons")));
     }
 

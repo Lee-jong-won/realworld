@@ -71,7 +71,7 @@ class ArticleRegisterTest {
 
         ArticleModifyRequest articleModifyRequest = new ArticleModifyRequest("How to train jongwon", null, null);
         article = articleRegister.modify(author1,
-                article.getSlug().value(),
+                article.getSlug().getValue(),
                 articleModifyRequest);
 
         entityManager.flush();
@@ -93,7 +93,7 @@ class ArticleRegisterTest {
 
         ArticleModifyRequest articleModifyRequest = new ArticleModifyRequest("How to train jongwon", null, null);
 
-        assertThatThrownBy(() -> articleRegister.modify(author2, article.getSlug().value(), articleModifyRequest))
+        assertThatThrownBy(() -> articleRegister.modify(author2, article.getSlug().getValue(), articleModifyRequest))
                 .isInstanceOf(InvalidAuthorException.class);
     }
 
@@ -107,7 +107,7 @@ class ArticleRegisterTest {
 
         ArticleModifyRequest articleModifyRequest = new ArticleModifyRequest("How to train jongwon", null, null);
 
-        assertThatThrownBy(() -> articleRegister.modify(author1, article1.getSlug().value(), articleModifyRequest))
+        assertThatThrownBy(() -> articleRegister.modify(author1, article1.getSlug().getValue(), articleModifyRequest))
                 .isInstanceOf(DuplicateSlugException.class);
     }
 
@@ -119,7 +119,7 @@ class ArticleRegisterTest {
         entityManager.flush();
         entityManager.clear();
 
-        articleRegister.delete(author1, article.getSlug().value());
+        articleRegister.delete(author1, article.getSlug().getValue());
 
         entityManager.flush();
         entityManager.clear();

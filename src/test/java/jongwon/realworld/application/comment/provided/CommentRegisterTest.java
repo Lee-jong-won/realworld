@@ -54,7 +54,7 @@ class CommentRegisterTest {
     void addComment(){
         CommentCreateRequest commentCreateRequest = new CommentCreateRequest("His name was my name too.");
 
-        Comment comment = commentRegister.add(author2, article.getSlug().value(), commentCreateRequest);
+        Comment comment = commentRegister.add(author2, article.getSlug().getValue(), commentCreateRequest);
 
         assertThat(comment.getArticle()).isEqualTo(article);
         assertThat(comment.getAuthor()).isEqualTo(author2);
@@ -63,9 +63,9 @@ class CommentRegisterTest {
     @Test
     void delete(){
         CommentCreateRequest commentCreateRequest = new CommentCreateRequest("His name was my name too.");
-        Comment comment = commentRegister.add(author2, article.getSlug().value(), commentCreateRequest);
+        Comment comment = commentRegister.add(author2, article.getSlug().getValue(), commentCreateRequest);
 
-        commentRegister.delete(author2, article.getSlug().value(), comment.getId());
+        commentRegister.delete(author2, article.getSlug().getValue(), comment.getId());
 
         entityManager.flush();
         entityManager.clear();
@@ -74,9 +74,9 @@ class CommentRegisterTest {
     @Test
     void deleteFailUnauthorized(){
         CommentCreateRequest commentCreateRequest = new CommentCreateRequest("His name was my name too.");
-        Comment comment = commentRegister.add(author2, article.getSlug().value(), commentCreateRequest);
+        Comment comment = commentRegister.add(author2, article.getSlug().getValue(), commentCreateRequest);
 
-        assertThatThrownBy(() -> commentRegister.delete(author1, article.getSlug().value(), comment.getId()));
+        assertThatThrownBy(() -> commentRegister.delete(author1, article.getSlug().getValue(), comment.getId()));
     }
 
 }

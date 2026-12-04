@@ -57,10 +57,10 @@ class CommentFinderTest {
     @Test
     void findByArticle(){
         CommentCreateRequest commentCreateRequest1 = new CommentCreateRequest("His name was my name too.");
-        commentRegister.add(author2, article.getSlug().value(), commentCreateRequest1);
+        commentRegister.add(author2, article.getSlug().getValue(), commentCreateRequest1);
 
         CommentCreateRequest commentCreateRequest2 = new CommentCreateRequest("His name was my name");
-        commentRegister.add(author2, article.getSlug().value(), commentCreateRequest2);
+        commentRegister.add(author2, article.getSlug().getValue(), commentCreateRequest2);
 
         entityManager.flush();
         entityManager.clear();

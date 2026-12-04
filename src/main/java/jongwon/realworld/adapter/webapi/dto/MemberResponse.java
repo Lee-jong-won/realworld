@@ -10,11 +10,11 @@ public record MemberResponse(String email,
 
     public static MemberResponse of(Member member, String token){
         return new MemberResponse(
-                member.getEmail().address(),
+                member.getEmail().getAddress(),
                 token,
                 member.getUsername(),
                 member.getBio(),
-                member.getImage() != null ? member.getImage().url() : null);
+                member.getImage() != null ? member.getImage().getUrl() : null);
     }
 
     public static MemberResponse of(Member member){

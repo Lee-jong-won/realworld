@@ -10,7 +10,7 @@ public record ProfileResponse(String username,
     public static ProfileResponse of(Member member, boolean following){
         return new ProfileResponse(member.getUsername(),
                 member.getBio(),
-                member.getImage() != null ? member.getImage().url() : null,
+                member.getImage() != null ? member.getImage().getUrl() : null,
                 following);
     }
 

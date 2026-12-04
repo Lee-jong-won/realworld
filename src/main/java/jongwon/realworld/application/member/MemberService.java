@@ -67,7 +67,7 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
         if(!member.verifyPassword(loginRequest.password(), passwordEncoder))
             throw new LoginFailedException("잘못된 비밀번호 입니다.");
 
-        String token = tokenProvider.createToken(member.getEmail().address());
+        String token = tokenProvider.createToken(member.getEmail().getAddress());
 
         return new LoginResult(member, token);
     }

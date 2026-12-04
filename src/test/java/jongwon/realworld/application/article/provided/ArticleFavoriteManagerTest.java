@@ -49,28 +49,28 @@ class ArticleFavoriteManagerTest {
 
     @Test
     void favorite(){
-        article = articleFavoriteManager.favorite(author2, article.getSlug().value());
-        article = articleFavoriteManager.favorite(author1, article.getSlug().value());
+        article = articleFavoriteManager.favorite(author2, article.getSlug().getValue());
+        article = articleFavoriteManager.favorite(author1, article.getSlug().getValue());
 
         assertThat(article.getFavoriteCounts()).isEqualTo(2);
     }
 
     @Test
     void favoriteFailAlreadyFavorited(){
-        article = articleFavoriteManager.favorite(author2, article.getSlug().value());
+        article = articleFavoriteManager.favorite(author2, article.getSlug().getValue());
 
-        assertThatThrownBy(() -> articleFavoriteManager.favorite(author2, article.getSlug().value())).
+        assertThatThrownBy(() -> articleFavoriteManager.favorite(author2, article.getSlug().getValue())).
                 isInstanceOf(IllegalStateException.class);
     }
 
     @Test
     void unfavorite(){
-        article = articleFavoriteManager.favorite(author2, article.getSlug().value());
-        article = articleFavoriteManager.favorite(author1, article.getSlug().value());
+        article = articleFavoriteManager.favorite(author2, article.getSlug().getValue());
+        article = articleFavoriteManager.favorite(author1, article.getSlug().getValue());
 
         assertThat(article.getFavoriteCounts()).isEqualTo(2);
 
-        article = articleFavoriteManager.unfavorite(author1, article.getSlug().value());
+        article = articleFavoriteManager.unfavorite(author1, article.getSlug().getValue());
 
         assertThat(article.getFavoriteCounts()).isEqualTo(1);
     }

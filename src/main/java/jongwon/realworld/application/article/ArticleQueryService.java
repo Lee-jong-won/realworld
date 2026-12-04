@@ -5,8 +5,11 @@ import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.Slug;
+import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,4 +23,10 @@ public class ArticleQueryService implements ArticleFinder {
         return articleRepository.findBySlug(new Slug(slug))
                 .orElseThrow( () -> new IllegalArgumentException("Article을 찾을 수 없습니다 Slug : " + slug));
     }
+
+    @Override
+    public List<Article> findFolloweeArticles(Member follower, int offset, int limit) {
+        return List.of();
+    }
+
 }

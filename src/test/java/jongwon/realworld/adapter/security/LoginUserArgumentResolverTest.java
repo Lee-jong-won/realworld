@@ -59,7 +59,7 @@ class LoginUserArgumentResolverTest {
     @Test
     void authentication() throws Exception {
         Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
-        String token = tokenProvider.createToken(member.getEmail().address());
+        String token = tokenProvider.createToken(member.getEmail().getAddress());
 
         request.addHeader("Authorization", "Token " + token);
 

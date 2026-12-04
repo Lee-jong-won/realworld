@@ -84,7 +84,7 @@ public class ArticleModifyService implements ArticleRegister, ArticleFavoriteMan
 
     private void checkDuplicateSlug(Slug slug) {
         if(articleRepository.findBySlug(slug).isPresent()){
-            throw new DuplicateSlugException("이미 사용중인 Slug 입니다: " + slug.value());
+            throw new DuplicateSlugException("이미 사용중인 Slug 입니다: " + slug.getValue());
         }
     }
 }
