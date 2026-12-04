@@ -2,6 +2,7 @@ package jongwon.realworld.domain.article;
 
 import jakarta.persistence.*;
 import jongwon.realworld.domain.AbstractEntity;
+import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.tag.Tag;
 import lombok.AccessLevel;
@@ -98,7 +99,8 @@ public class Article extends AbstractEntity {
         state(this.favorites.contains(target), "좋아요 한 게시물이 아닙니다.");
     }
 
-    public boolean verifyAuthor(Member target){
-        return this.author.equals(target);
+    public void ensureAuthor(Member target){
+        if(!author.equals(target)) throw new InvalidAuthorException("댓글을 작성한 사람이 아닙니다. 멤버 ID : " + target.getId());
     }
+
 }

@@ -1,6 +1,7 @@
 package jongwon.realworld.application.article;
 
 import jakarta.transaction.Transactional;
+import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.application.article.provided.*;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
@@ -51,7 +52,7 @@ public class ArticleModifyService implements ArticleRegister, ArticleFavoriteMan
         Article article = articleFinder.findBySlug(slug);
 
         checkDuplicateSlug(Slug.from(request.title()));
-        checkAuthorization(article, member);
+        article.ensureAuthor(member);
 
         article.updateArticle(request.title(), request.description(), request.body());
 
@@ -62,8 +63,7 @@ public class ArticleModifyService implements ArticleRegister, ArticleFavoriteMan
     public void delete(Member member, String slug) {
         Article article = articleFinder.findBySlug(slug);
 
-        if(!article.verifyAuthor(member))
-            throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + member.getUsername());
+        article.ensureAuthor(member);
 
         articleRepository.delete(article);
     }
@@ -86,10 +86,5 @@ public class ArticleModifyService implements ArticleRegister, ArticleFavoriteMan
         if(articleRepository.findBySlug(slug).isPresent()){
             throw new DuplicateSlugException("이미 사용중인 Slug 입니다: " + slug.value());
         }
-    }
-
-    private void checkAuthorization(Article article, Member target){
-        if(!article.verifyAuthor(target))
-            throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + target.getUsername());
     }
 }

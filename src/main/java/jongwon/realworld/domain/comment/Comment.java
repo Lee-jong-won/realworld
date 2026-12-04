@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
+import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.AbstractEntity;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
@@ -15,6 +16,7 @@ import lombok.ToString;
 import java.time.LocalDateTime;
 
 import static java.util.Objects.requireNonNull;
+import static org.springframework.util.Assert.state;
 
 @Entity
 @Getter
@@ -43,4 +45,11 @@ public class Comment extends AbstractEntity {
         this.modifiedAt = LocalDateTime.now();
     }
 
+    public void ensureAuthor(Member target){
+        if(!author.equals(target)) throw new InvalidAuthorException("댓글을 작성한 사람이 아닙니다. 멤버 ID : " + target.getId());
+    }
+
+    public void ensureArticle(Article target){
+        state(article.equals(target), "이 게시물에 달린 댓글이 아닙니다.");
+    }
 }

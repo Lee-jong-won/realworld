@@ -1,4 +1,4 @@
-package jongwon.realworld.application.article.provided;
+package jongwon.realworld.domain;
 
 public class InvalidAuthorException extends RuntimeException {
     public InvalidAuthorException(String message) {

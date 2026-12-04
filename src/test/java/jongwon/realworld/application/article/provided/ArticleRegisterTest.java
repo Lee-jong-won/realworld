@@ -2,6 +2,7 @@ package jongwon.realworld.application.article.provided;
 
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
+import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.ArticleFixture;
