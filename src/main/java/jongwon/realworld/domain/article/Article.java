@@ -86,6 +86,10 @@ public class Article extends AbstractEntity {
         return this.favorites.size();
     }
 
+    public boolean isFavorited(Member target){
+        return this.favorites.contains(target);
+    }
+
     public void ensureNotFavorited(Member target){
         state(!this.favorites.contains(target), "이미 좋아요 한 게시물 입니다.");
     }

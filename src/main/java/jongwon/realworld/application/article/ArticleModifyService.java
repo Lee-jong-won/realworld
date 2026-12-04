@@ -18,10 +18,11 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
+public class ArticleModifyService implements ArticleRegister, ArticleFavoriteManager {
 
     private final ArticleRepository articleRepository;
     private final TagRepository tagRepository;
+    private final ArticleFinder articleFinder;
 
     @Override
     public Article write(Member member, ArticleCreateRequest request) {
@@ -47,7 +48,7 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
     public Article modify(Member member,
                           String slug,
                           ArticleModifyRequest request) {
-        Article article = find(slug);
+        Article article = articleFinder.findBySlug(slug);
 
         checkDuplicateSlug(Slug.from(request.title()));
         checkAuthorization(article, member);
@@ -59,7 +60,7 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
 
     @Override
     public void delete(Member member, String slug) {
-        Article article = find(slug);
+        Article article = articleFinder.findBySlug(slug);
 
         if(!article.verifyAuthor(member))
             throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + member.getUsername());
@@ -69,21 +70,16 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
 
     @Override
     public Article favorite(Member member, String slug) {
-        Article article = find(slug);
+        Article article = articleFinder.findBySlug(slug);
         article.favorite(member);
         return articleRepository.save(article);
     }
 
     @Override
     public Article unfavorite(Member member, String slug) {
-        Article article = find(slug);
+        Article article = articleFinder.findBySlug(slug);
         article.unfavorite(member);
         return articleRepository.save(article);
-    }
-
-    private Article find(String slug){
-        return articleRepository.findBySlug(new Slug(slug))
-                .orElseThrow( () -> new IllegalArgumentException("Article을 찾을 수 없습니다 Slug : " + slug));
     }
 
     private void checkDuplicateSlug(Slug slug) {

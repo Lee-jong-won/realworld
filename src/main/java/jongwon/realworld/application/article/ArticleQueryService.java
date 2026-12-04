@@ -1,0 +1,23 @@
+package jongwon.realworld.application.article;
+
+import jakarta.transaction.Transactional;
+import jongwon.realworld.application.article.provided.ArticleFinder;
+import jongwon.realworld.application.article.required.ArticleRepository;
+import jongwon.realworld.domain.article.Article;
+import jongwon.realworld.domain.article.Slug;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class ArticleQueryService implements ArticleFinder {
+
+    private final ArticleRepository articleRepository;
+
+    @Override
+    public Article findBySlug(String slug) {
+        return articleRepository.findBySlug(new Slug(slug))
+                .orElseThrow( () -> new IllegalArgumentException("Article을 찾을 수 없습니다 Slug : " + slug));
+    }
+}
