@@ -83,7 +83,7 @@ public class Article extends AbstractEntity {
     }
 
     public int getFavoriteCounts(){
-        return favorites.size();
+        return this.favorites.size();
     }
 
     public void ensureNotFavorited(Member target){

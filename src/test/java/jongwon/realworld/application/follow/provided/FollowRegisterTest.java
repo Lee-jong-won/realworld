@@ -3,8 +3,8 @@ package jongwon.realworld.application.follow.provided;
 
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
-import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.application.follow.required.FollowRepository;
+import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.domain.follow.Follow;
 import jongwon.realworld.domain.member.MemberRegisterRequest;
 import org.junit.jupiter.api.Test;

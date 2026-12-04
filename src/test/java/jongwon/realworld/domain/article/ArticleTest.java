@@ -1,15 +1,12 @@
 package jongwon.realworld.domain.article;
 
 import jongwon.realworld.domain.member.Member;
-import jongwon.realworld.domain.tag.Tag;
 import org.junit.jupiter.api.Test;
-
-import java.util.Set;
 
 import static jongwon.realworld.domain.article.ArticleFixture.createArticle;
 import static jongwon.realworld.domain.member.MemberFixture.createMember;
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ArticleTest {
 

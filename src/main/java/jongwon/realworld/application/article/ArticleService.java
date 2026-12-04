@@ -5,6 +5,7 @@ import jongwon.realworld.application.article.provided.*;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
 import jongwon.realworld.domain.article.Article;
+import jongwon.realworld.domain.article.DuplicateSlugException;
 import jongwon.realworld.domain.article.Slug;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.tag.Tag;
@@ -23,7 +24,9 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
     private final TagRepository tagRepository;
 
     @Override
-    public Article write(Member author, ArticleCreateRequest request) {
+    public Article write(Member member, ArticleCreateRequest request) {
+        checkDuplicateSlug(Slug.from(request.title()));
+
         Set<Tag> tags = request.tagList().stream()
                 .map(tagName -> tagRepository.findByName(tagName)
                         .orElseGet(() -> tagRepository.save(new Tag(tagName))))
@@ -33,7 +36,7 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
                 request.title(),
                 request.description(),
                 request.body(),
-                author,
+                member,
                 tags
         );
 
@@ -41,13 +44,13 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
     }
 
     @Override
-    public Article modify(Member author,
+    public Article modify(Member member,
                           String slug,
                           ArticleModifyRequest request) {
         Article article = find(slug);
 
-        if(!article.verifyAuthor(author))
-            throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + author.getUsername());
+        checkDuplicateSlug(Slug.from(request.title()));
+        checkAuthorization(article, member);
 
         article.updateArticle(request.title(), request.description(), request.body());
 
@@ -55,11 +58,11 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
     }
 
     @Override
-    public void delete(Member author, String slug) {
+    public void delete(Member member, String slug) {
         Article article = find(slug);
 
-        if(!article.verifyAuthor(author))
-            throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + author.getUsername());
+        if(!article.verifyAuthor(member))
+            throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + member.getUsername());
 
         articleRepository.delete(article);
     }
@@ -81,5 +84,16 @@ public class ArticleService implements ArticleRegister, ArticleFavoriteManager {
     private Article find(String slug){
         return articleRepository.findBySlug(new Slug(slug))
                 .orElseThrow( () -> new IllegalArgumentException("Article을 찾을 수 없습니다 Slug : " + slug));
+    }
+
+    private void checkDuplicateSlug(Slug slug) {
+        if(articleRepository.findBySlug(slug).isPresent()){
+            throw new DuplicateSlugException("이미 사용중인 Slug 입니다: " + slug.value());
+        }
+    }
+
+    private void checkAuthorization(Article article, Member target){
+        if(!article.verifyAuthor(target))
+            throw new InvalidAuthorException("이 게시물을 삭제할 권한이 없습니다 Username : " + target.getUsername());
     }
 }

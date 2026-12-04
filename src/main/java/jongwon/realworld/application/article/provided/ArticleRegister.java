@@ -5,7 +5,7 @@ import jongwon.realworld.domain.member.Member;
 
 public interface ArticleRegister {
 
-    Article write(Member author, ArticleCreateRequest request);
-    Article modify(Member author, String slug, ArticleModifyRequest request);
-    void delete(Member author, String slug);
+    Article write(Member member, ArticleCreateRequest request);
+    Article modify(Member member, String slug, ArticleModifyRequest request);
+    void delete(Member member, String slug);
 }
