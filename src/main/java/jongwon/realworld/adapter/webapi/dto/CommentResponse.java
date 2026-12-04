@@ -3,7 +3,6 @@ package jongwon.realworld.adapter.webapi.dto;
 import jongwon.realworld.domain.comment.Comment;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 public record CommentResponse(Long id,
                               LocalDateTime createdAt,

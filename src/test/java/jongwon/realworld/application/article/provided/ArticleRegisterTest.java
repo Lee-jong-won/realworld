@@ -2,8 +2,8 @@ package jongwon.realworld.application.article.provided;
 
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
-import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.application.member.provided.MemberRegister;
+import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.ArticleFixture;
 import jongwon.realworld.domain.article.DuplicateSlugException;
@@ -15,8 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @Transactional

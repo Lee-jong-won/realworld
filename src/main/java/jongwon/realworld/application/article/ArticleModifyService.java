@@ -1,7 +1,6 @@
 package jongwon.realworld.application.article;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.application.article.provided.*;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
