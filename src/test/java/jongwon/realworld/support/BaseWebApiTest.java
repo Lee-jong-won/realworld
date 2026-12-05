@@ -1,19 +1,25 @@
 package jongwon.realworld.support;
 
 import jakarta.transaction.Transactional;
+import jongwon.realworld.application.article.provided.ArticleCreateRequest;
+import jongwon.realworld.application.article.provided.ArticleFavoriteManager;
+import jongwon.realworld.application.article.provided.ArticleRegister;
+import jongwon.realworld.application.follow.provided.FollowRegister;
 import jongwon.realworld.application.member.provided.LoginResult;
 import jongwon.realworld.application.member.provided.MemberAuthenticator;
 import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.member.MemberLoginRequest;
-import jongwon.realworld.domain.member.MemberRegisterRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.List;
+
 import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.springframework.util.Assert.state;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -27,19 +33,47 @@ public abstract class BaseWebApiTest {
     @Autowired protected MockMvcTester mvcTester;
     @Autowired protected MemberRegister memberRegister;
     @Autowired protected MemberAuthenticator memberAuthenticator;
+    @Autowired protected ArticleRegister articleRegister;
+    @Autowired protected FollowRegister followRegister;
+    @Autowired protected ArticleFavoriteManager articleFavoriteManager;
 
     protected String token;
-    protected Member loginMember;
+    protected Member member;
 
-    protected void prepareLoginContext(){
-        MemberRegisterRequest memberRegisterRequest = createMemberRegisterRequest("jongwon", "jongwon@hwapyeong.com");
-        loginMember = memberRegister.register(memberRegisterRequest);
+    protected Member otherMember;
 
-        MemberLoginRequest memberLoginRequest = new MemberLoginRequest(memberRegisterRequest.email(),
-                memberRegisterRequest.password());
-        LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
+    protected void prepareMemberRegister() {
+        member = memberRegister.register(createMemberRegisterRequest("jongwon", "jongwon@hwapyeong.com"));
+    }
 
-        loginMember = loginResult.member();
+    protected void prepareOtherMemberRegister(){
+        otherMember = memberRegister.register(createMemberRegisterRequest("doori", "doori@hwapyeong.com"));
+    }
+
+    protected void prepareLogin(){
+        state(member != null, "멤버를 준비해주세요.");
+
+        LoginResult loginResult = memberAuthenticator.login(new MemberLoginRequest("jongwon@hwapyeong.com","hwapyeong"));
+
         token = loginResult.token();
+    }
+
+    protected void prepareFollowing(){
+        state(member != null, "멤버를 준비해주세요.");
+        state(otherMember != null, "다른 멤버를 준비해주세요.");
+
+        followRegister.follow(member.getUsername(), otherMember.getUsername());
+    }
+
+    protected void prepareArticles(){
+        state(member != null, "멤버를 준비해주세요.");
+        state(otherMember != null, "다른 멤버를 준비해주세요.");
+
+        articleRegister.write(member, new ArticleCreateRequest("Hello Spring", "description", "article body",
+                List.of("AngularJs", "reactJs", "nodeJs")));
+        articleRegister.write(otherMember, new ArticleCreateRequest("Hello Spring2", "description", "article body",
+                List.of("spring", "reactJs")));
+        articleRegister.write(otherMember, new ArticleCreateRequest("Hello Spring3", "description", "article body",
+                List.of("spring", "aop", "jpa")));
     }
 }

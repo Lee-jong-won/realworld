@@ -4,6 +4,7 @@ import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.adapter.security.WrongTokenFormatException;
 import jongwon.realworld.application.member.provided.LoginFailedException;
 import jongwon.realworld.domain.InvalidAuthorException;
+import jongwon.realworld.domain.article.DuplicateSlugException;
 import jongwon.realworld.domain.member.DuplicateEmailException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -20,8 +21,8 @@ public class ApiControllerAdvice {
         return getProblemDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception);
     }
 
-    @ExceptionHandler(DuplicateEmailException.class)
-    public ProblemDetail emailExceptionHandler(DuplicateEmailException exception){
+    @ExceptionHandler({DuplicateEmailException.class, DuplicateSlugException.class})
+    public ProblemDetail emailExceptionHandler(RuntimeException exception){
         return getProblemDetail(HttpStatus.CONFLICT, exception);
     }
 
@@ -31,7 +32,7 @@ public class ApiControllerAdvice {
     }
 
     @ExceptionHandler(InvalidAuthorException.class)
-    public ProblemDetail InvalidAuthorExceptionHandler(InvalidAuthorException exception){
+    public ProblemDetail invalidAuthorExceptionHandler(InvalidAuthorException exception){
         return getProblemDetail(HttpStatus.UNAUTHORIZED, exception);
     }
 

@@ -99,8 +99,8 @@ class MemberApiTest extends BaseWebApiTest {
 
     @Test
     void currentUser(){
-        // 로그인
-        prepareLoginContext();
+        prepareMemberRegister();
+        prepareLogin();
 
         // RequestBody 준비 및 api 실행
         MvcTestResult result = mvcTester.get().uri("/api/user").header(AUTHORIZATION, HEADER_PREFIX + token)
@@ -108,17 +108,17 @@ class MemberApiTest extends BaseWebApiTest {
 
         assertThat(result).apply(print()).hasStatus(HttpStatus.OK)
                 .bodyJson()
-                .hasPathSatisfying("$.email", value -> assertThat(value).isEqualTo(loginMember.getEmail().getAddress()))
+                .hasPathSatisfying("$.email", value -> assertThat(value).isEqualTo(member.getEmail().getAddress()))
                 .hasPathSatisfying("$.token", value -> assertThat(value).isEqualTo(HEADER_PREFIX + token))
-                .hasPathSatisfying("$.username", value -> assertThat(value).isEqualTo(loginMember.getUsername()))
+                .hasPathSatisfying("$.username", value -> assertThat(value).isEqualTo(member.getUsername()))
                 .hasPathSatisfying("$.bio", value -> assertThat(value).isNull())
                 .hasPathSatisfying("$.image", value -> assertThat(value).isNull());
     }
 
     @Test
     void updateUser(){
-        // 로그인
-        prepareLoginContext();
+        prepareMemberRegister();
+        prepareLogin();
 
         // RequestBody 준비 및 api 실행
         MemberInfoUpdateRequest memberInfoUpdateRequest = new MemberInfoUpdateRequest(null, null, null,
@@ -132,9 +132,9 @@ class MemberApiTest extends BaseWebApiTest {
 
         assertThat(result).apply(print()).hasStatus(HttpStatus.OK)
                 .bodyJson()
-                .hasPathSatisfying("$.email", value -> assertThat(value).isEqualTo(loginMember.getEmail().getAddress()))
+                .hasPathSatisfying("$.email", value -> assertThat(value).isEqualTo(member.getEmail().getAddress()))
                 .hasPathSatisfying("$.token", value -> assertThat(value).isEqualTo(HEADER_PREFIX + token))
-                .hasPathSatisfying("$.username", value -> assertThat(value).isEqualTo(loginMember.getUsername()))
+                .hasPathSatisfying("$.username", value -> assertThat(value).isEqualTo(member.getUsername()))
                 .hasPathSatisfying("$.bio", value -> assertThat(value).isEqualTo(memberInfoUpdateRequest.bio()))
                 .hasPathSatisfying("$.image", value -> assertThat(value).isEqualTo(memberInfoUpdateRequest.image()));
     }
