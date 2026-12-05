@@ -2,6 +2,7 @@ package jongwon.realworld.application.article;
 
 import jakarta.transaction.Transactional;
 import jongwon.realworld.application.article.provided.ArticleFinder;
+import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.Slug;
@@ -17,6 +18,7 @@ import java.util.List;
 public class ArticleQueryService implements ArticleFinder {
 
     private final ArticleRepository articleRepository;
+    private final ArticleQueryRepository articleQueryRepository;
 
     @Override
     public Article findBySlug(String slug) {
@@ -26,7 +28,7 @@ public class ArticleQueryService implements ArticleFinder {
 
     @Override
     public List<Article> findFolloweeArticles(Member follower, int offset, int limit) {
-        return List.of();
+        return articleQueryRepository.findFolloweeArticles(follower, offset, limit);
     }
 
 }

@@ -1,10 +1,10 @@
 HELP.md
 .gradle
 build/
+/src/main/generated/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
-!**/src/main/generated/
 
 ### STS ###
 .apt_generated
