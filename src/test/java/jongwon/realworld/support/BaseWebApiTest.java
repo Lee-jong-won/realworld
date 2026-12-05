@@ -4,6 +4,8 @@ import jakarta.transaction.Transactional;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.application.article.provided.ArticleFavoriteManager;
 import jongwon.realworld.application.article.provided.ArticleRegister;
+import jongwon.realworld.application.comment.provided.CommentCreateRequest;
+import jongwon.realworld.application.comment.provided.CommentRegister;
 import jongwon.realworld.application.follow.provided.FollowRegister;
 import jongwon.realworld.application.member.provided.LoginResult;
 import jongwon.realworld.application.member.provided.MemberAuthenticator;
@@ -36,6 +38,7 @@ public abstract class BaseWebApiTest {
     @Autowired protected ArticleRegister articleRegister;
     @Autowired protected FollowRegister followRegister;
     @Autowired protected ArticleFavoriteManager articleFavoriteManager;
+    @Autowired protected CommentRegister commentRegister;
 
     protected String token;
     protected Member member;
@@ -71,8 +74,12 @@ public abstract class BaseWebApiTest {
 
         articleRegister.write(member, new ArticleCreateRequest("Hello Spring", "description", "article body",
                 List.of("AngularJs", "reactJs", "nodeJs")));
+        commentRegister.add(otherMember, "hello-spring", new CommentCreateRequest("GOOD"));
+        commentRegister.add(otherMember, "hello-spring", new CommentCreateRequest("GOOD2"));
+
         articleRegister.write(otherMember, new ArticleCreateRequest("Hello Spring2", "description", "article body",
                 List.of("spring", "reactJs")));
+
         articleRegister.write(otherMember, new ArticleCreateRequest("Hello Spring3", "description", "article body",
                 List.of("spring", "aop", "jpa")));
     }
