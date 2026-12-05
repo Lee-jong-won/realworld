@@ -31,4 +31,9 @@ public class ArticleQueryService implements ArticleFinder {
         return articleQueryRepository.findFolloweeArticles(follower, offset, limit);
     }
 
+    @Override
+    public List<Article> findArticles(String tagName, String authorName, String favoritesName, int offset, int limit) {
+        return articleQueryRepository.findArticles(tagName, authorName, favoritesName, offset, limit);
+    }
+
 }

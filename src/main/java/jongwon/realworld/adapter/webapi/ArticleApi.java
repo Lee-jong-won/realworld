@@ -10,6 +10,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 public class ArticleApi {
@@ -23,26 +26,33 @@ public class ArticleApi {
     public ArticleResponse getArticle(@LoginMember Member loginMember,
                                       @PathVariable String slug){
         Article article = articleFinder.findBySlug("slug");
-        Member author = article.getAuthor();
+        return createArticleResponse(loginMember, article);
+    }
 
-        boolean following = followFinder.findFollow(
-                loginMember.getUsername(),
-                author.getUsername()).isPresent();
-        boolean favorited = article.isFavorited(loginMember);
+    @GetMapping("/api/articles/feed")
+    public List<ArticleResponse> feedArticles(@LoginMember Member loginMember,
+                                              @RequestParam(value = "offset", defaultValue = "0") int offset,
+                                              @RequestParam(value = "limit", defaultValue = "20") int limit){
+        List<Article> articles = articleFinder.findFolloweeArticles(loginMember, offset, limit);
+        return createArticleResponses(loginMember, articles);
+    }
 
-        return ArticleResponse.of(article, favorited, following);
+    @GetMapping("/api/articles")
+    public List<ArticleResponse> findArticles(@LoginMember Member loginMember,
+                                              @RequestParam(defaultValue = "") String tagName,
+                                              @RequestParam(defaultValue = "") String authorName,
+                                              @RequestParam(defaultValue = "") String favoritesName,
+                                              @RequestParam(defaultValue = "0") int offset,
+                                              @RequestParam(defaultValue = "20") int limit){
+        List<Article> articles = articleFinder.findArticles(tagName, authorName, favoritesName, offset, limit);
+        return createArticleResponses(loginMember, articles);
     }
 
     @PostMapping("/api/articles")
     public ArticleResponse createArticle(@LoginMember Member loginMember,
                                          @RequestBody ArticleCreateRequest articleCreateRequest){
         Article article = articleRegister.write(loginMember, articleCreateRequest);
-        Member author = article.getAuthor();
-
-        boolean following = followFinder.findFollow(loginMember.getUsername(), author.getUsername()).isPresent();
-        boolean favorited = article.isFavorited(loginMember);
-
-        return ArticleResponse.of(article, favorited, following);
+        return createArticleResponse(loginMember, article);
     }
 
     @PutMapping("/api/articles/{slug}")
@@ -50,40 +60,39 @@ public class ArticleApi {
                                          @PathVariable String slug,
                                          @RequestBody ArticleModifyRequest articleModifyRequest){
         Article article = articleRegister.modify(loginMember, slug, articleModifyRequest);
-        Member author = article.getAuthor();
-
-        boolean following = followFinder.findFollow(loginMember.getUsername(), author.getUsername()).isPresent();
-        boolean favorited = article.isFavorited(loginMember);
-
-        return ArticleResponse.of(article, favorited, following);
+        return createArticleResponse(loginMember, article);
     }
 
     @DeleteMapping("/api/articles/{slug}")
     public ResponseEntity<Void> deleteArticle(@LoginMember Member loginMember, @PathVariable String slug){
         articleRegister.delete(loginMember, slug);
-
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/api/articles/{slug}/favorite")
     public ArticleResponse favoriteArticle(@LoginMember Member loginMember, @PathVariable String slug){
         Article article = articleFavoriteManager.favorite(loginMember, slug);
-        Member author = article.getAuthor();
-
-        boolean following = followFinder.findFollow(loginMember.getUsername(), author.getUsername()).isPresent();
-        boolean favorited = article.isFavorited(loginMember);
-
-        return ArticleResponse.of(article, favorited, following);
+        return createArticleResponse(loginMember, article);
     }
 
     @DeleteMapping("/api/articles/{slug}/favorite")
     public ArticleResponse unfavoriteArticle(@LoginMember Member loginMember, @PathVariable String slug){
         Article article = articleFavoriteManager.unfavorite(loginMember, slug);
-        Member author = article.getAuthor();
+        return createArticleResponse(loginMember, article);
+    }
 
+    private List<ArticleResponse> createArticleResponses(Member loginMember, List<Article> articles){
+        List<ArticleResponse> articleResponses = new ArrayList<>();
+        for(Article article : articles){
+            articleResponses.add(createArticleResponse(loginMember, article));
+        }
+        return articleResponses;
+    }
+
+    private ArticleResponse createArticleResponse(Member loginMember, Article article){
+        Member author = article.getAuthor();
         boolean following = followFinder.findFollow(loginMember.getUsername(), author.getUsername()).isPresent();
         boolean favorited = article.isFavorited(loginMember);
-
         return ArticleResponse.of(article, favorited, following);
     }
 
