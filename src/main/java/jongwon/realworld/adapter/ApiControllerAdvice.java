@@ -3,6 +3,7 @@ package jongwon.realworld.adapter;
 import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.adapter.security.WrongTokenFormatException;
 import jongwon.realworld.application.member.provided.LoginFailedException;
+import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.member.DuplicateEmailException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -26,7 +27,12 @@ public class ApiControllerAdvice {
 
     @ExceptionHandler(LoginFailedException.class)
     public ProblemDetail loginFailedExceptionHandler(LoginFailedException exception){
-        return getProblemDetail(HttpStatus.BAD_REQUEST,exception);
+        return getProblemDetail(HttpStatus.BAD_REQUEST, exception);
+    }
+
+    @ExceptionHandler(InvalidAuthorException.class)
+    public ProblemDetail InvalidAuthorExceptionHandler(InvalidAuthorException exception){
+        return getProblemDetail(HttpStatus.UNAUTHORIZED, exception);
     }
 
     @ExceptionHandler(ExpiredTokenException.class)
