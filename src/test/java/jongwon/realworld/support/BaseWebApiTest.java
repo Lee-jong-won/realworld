@@ -15,6 +15,7 @@ import jongwon.realworld.domain.member.MemberLoginRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import tools.jackson.databind.ObjectMapper;
 
@@ -26,6 +27,7 @@ import static org.springframework.util.Assert.state;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
+// @ActiveProfiles("test")
 public abstract class BaseWebApiTest {
 
     protected static final String AUTHORIZATION = "Authorization";

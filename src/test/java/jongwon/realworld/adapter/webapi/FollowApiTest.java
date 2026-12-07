@@ -1,11 +1,8 @@
 package jongwon.realworld.adapter.webapi;
 
-import jakarta.transaction.Transactional;
 import jongwon.realworld.support.BaseWebApiTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 

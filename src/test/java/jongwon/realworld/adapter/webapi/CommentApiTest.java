@@ -1,12 +1,10 @@
 package jongwon.realworld.adapter.webapi;
 
-import jakarta.transaction.Transactional;
 import jongwon.realworld.application.comment.provided.CommentCreateRequest;
+import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.support.BaseWebApiTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
@@ -50,11 +48,13 @@ class CommentApiTest extends BaseWebApiTest {
 
     @Test
     void deleteComment(){
-        /* MvcTestResult result = mvcTester.delete().uri("/api/articles/hello-spring/comments/1")
+        Comment comment = commentRegister.add(member, "hello-spring", new CommentCreateRequest("comment33"));
+
+         MvcTestResult result = mvcTester.delete().uri("/api/articles/hello-spring/comments/" + comment.getId())
                 .header(AUTHORIZATION, HEADER_PREFIX + token)
                 .exchange();
 
-        assertThat(result).apply(print()).hasStatus(HttpStatus.NO_CONTENT);*/
+        assertThat(result).apply(print()).hasStatus(HttpStatus.NO_CONTENT);
     }
 
 

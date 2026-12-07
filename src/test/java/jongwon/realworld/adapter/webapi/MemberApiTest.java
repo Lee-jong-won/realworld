@@ -1,13 +1,10 @@
 package jongwon.realworld.adapter.webapi;
 
-import jakarta.transaction.Transactional;
 import jongwon.realworld.domain.member.MemberInfoUpdateRequest;
 import jongwon.realworld.domain.member.MemberLoginRequest;
 import jongwon.realworld.domain.member.MemberRegisterRequest;
 import jongwon.realworld.support.BaseWebApiTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
