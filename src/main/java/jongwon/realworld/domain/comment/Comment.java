@@ -33,9 +33,6 @@ public class Comment extends AbstractEntity {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Member author;
 
-    private LocalDateTime createdAt;
-    private LocalDateTime modifiedAt;
-
     public Comment(String body, Article article, Member author){
         this.body = requireNonNull(body);
         this.article = requireNonNull(article);

@@ -26,8 +26,6 @@ public class Article extends AbstractEntity {
     private String title;
     private String description;
     private String body;
-    private LocalDateTime createdAt;
-    private LocalDateTime modifiedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Member author;

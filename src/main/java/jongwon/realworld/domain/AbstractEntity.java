@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.ToString;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 @MappedSuperclass
@@ -16,7 +17,9 @@ public class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Getter
-    private Long id;
+    protected Long id;
+    protected LocalDateTime createdAt;
+    protected LocalDateTime modifiedAt;
 
     @Override
     public final boolean equals(Object o) {
