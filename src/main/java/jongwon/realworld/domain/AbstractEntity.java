@@ -13,10 +13,10 @@ import java.util.Objects;
 
 @MappedSuperclass
 @ToString
+@Getter
 public class AbstractEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Getter
     protected Long id;
     protected LocalDateTime createdAt;
     protected LocalDateTime modifiedAt;
