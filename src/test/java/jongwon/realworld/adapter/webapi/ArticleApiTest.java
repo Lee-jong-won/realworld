@@ -18,9 +18,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@Transactional
 class ArticleApiTest extends BaseWebApiTest {
 
     @BeforeEach

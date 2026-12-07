@@ -5,6 +5,7 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: update
+    open-in-view: false
 token:
   expiration: 60
   signKey: jongwonSignKey20261201jongwonSignKey20261201jongwonSignKey20261201

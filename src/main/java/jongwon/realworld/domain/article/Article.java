@@ -8,7 +8,6 @@ import jongwon.realworld.domain.tag.Tag;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -20,7 +19,6 @@ import static org.springframework.util.Assert.state;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@ToString(callSuper = true, exclude = {"tags", "favorites"})
 public class Article extends AbstractEntity {
 
     @Embedded
@@ -31,7 +29,7 @@ public class Article extends AbstractEntity {
     private LocalDateTime createdAt;
     private LocalDateTime modifiedAt;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Member author;
 
     @ManyToMany

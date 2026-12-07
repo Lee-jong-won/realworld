@@ -16,9 +16,6 @@ import static jongwon.realworld.domain.member.MemberFixture.createMemberRegister
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@Transactional
 class MemberApiTest extends BaseWebApiTest {
 
     @Test
