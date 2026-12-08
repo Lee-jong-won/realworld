@@ -1,6 +1,7 @@
 package jongwon.realworld.application.article;
 
-import jakarta.transaction.Transactional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import jongwon.realworld.application.article.provided.*;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
@@ -12,78 +13,72 @@ import jongwon.realworld.domain.tag.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Set;
-import java.util.stream.Collectors;
-
 @Service
 @RequiredArgsConstructor
-//@Transactional
+// @Transactional
 public class ArticleModifyService implements ArticleRegister, ArticleFavoriteManager {
 
-    private final ArticleRepository articleRepository;
-    private final TagRepository tagRepository;
-    private final ArticleFinder articleFinder;
+  private final ArticleRepository articleRepository;
+  private final TagRepository tagRepository;
+  private final ArticleFinder articleFinder;
 
-    @Override
-    public Article write(Member member, ArticleCreateRequest request) {
-        checkDuplicateSlug(Slug.from(request.title()));
+  @Override
+  public Article write(Member member, ArticleCreateRequest request) {
+    checkDuplicateSlug(Slug.from(request.title()));
 
-        Set<Tag> tags = request.tagList().stream()
-                .map(tagName -> tagRepository.findByName(tagName)
+    Set<Tag> tags =
+        request.tagList().stream()
+            .map(
+                tagName ->
+                    tagRepository
+                        .findByName(tagName)
                         .orElseGet(() -> tagRepository.save(new Tag(tagName))))
-                .collect(Collectors.toSet());
+            .collect(Collectors.toSet());
 
-        Article article = new Article(
-                request.title(),
-                request.description(),
-                request.body(),
-                member,
-                tags
-        );
+    Article article =
+        new Article(request.title(), request.description(), request.body(), member, tags);
 
-        return articleRepository.save(article);
+    return articleRepository.save(article);
+  }
+
+  @Override
+  public Article modify(Member member, String slug, ArticleModifyRequest request) {
+    Article article = articleFinder.findBySlug(slug);
+
+    checkDuplicateSlug(Slug.from(request.title()));
+    article.ensureAuthor(member);
+
+    article.updateArticle(request.title(), request.description(), request.body());
+
+    return articleRepository.save(article);
+  }
+
+  @Override
+  public void delete(Member member, String slug) {
+    Article article = articleFinder.findBySlug(slug);
+
+    article.ensureAuthor(member);
+
+    articleRepository.delete(article);
+  }
+
+  @Override
+  public Article favorite(Member member, String slug) {
+    Article article = articleFinder.findBySlug(slug);
+    article.favorite(member);
+    return articleRepository.save(article);
+  }
+
+  @Override
+  public Article unfavorite(Member member, String slug) {
+    Article article = articleFinder.findBySlug(slug);
+    article.unfavorite(member);
+    return articleRepository.save(article);
+  }
+
+  private void checkDuplicateSlug(Slug slug) {
+    if (articleRepository.findBySlug(slug).isPresent()) {
+      throw new DuplicateSlugException("이미 사용중인 Slug 입니다: " + slug.getValue());
     }
-
-    @Override
-    public Article modify(Member member,
-                          String slug,
-                          ArticleModifyRequest request) {
-        Article article = articleFinder.findBySlug(slug);
-
-        checkDuplicateSlug(Slug.from(request.title()));
-        article.ensureAuthor(member);
-
-        article.updateArticle(request.title(), request.description(), request.body());
-
-        return articleRepository.save(article);
-    }
-
-    @Override
-    public void delete(Member member, String slug) {
-        Article article = articleFinder.findBySlug(slug);
-
-        article.ensureAuthor(member);
-
-        articleRepository.delete(article);
-    }
-
-    @Override
-    public Article favorite(Member member, String slug) {
-        Article article = articleFinder.findBySlug(slug);
-        article.favorite(member);
-        return articleRepository.save(article);
-    }
-
-    @Override
-    public Article unfavorite(Member member, String slug) {
-        Article article = articleFinder.findBySlug(slug);
-        article.unfavorite(member);
-        return articleRepository.save(article);
-    }
-
-    private void checkDuplicateSlug(Slug slug) {
-        if(articleRepository.findBySlug(slug).isPresent()){
-            throw new DuplicateSlugException("이미 사용중인 Slug 입니다: " + slug.getValue());
-        }
-    }
+  }
 }

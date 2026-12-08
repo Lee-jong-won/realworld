@@ -3,6 +3,8 @@ plugins {
     id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.asciidoctor.jvm.convert") version "4.0.1"
+    id("com.diffplug.spotless") version "6.25.0"
+
 }
 
 group = "jongwon"
@@ -24,6 +26,7 @@ configurations {
 
 repositories {
     mavenCentral()
+    gradlePluginPortal()
 }
 
 extra["snippetsDir"] = file("build/generated-snippets")
@@ -74,13 +77,29 @@ sourceSets {
 
 tasks.withType<JavaCompile> {
     options.generatedSourceOutputDirectory = file(querydslDir)
-
-    // 위의 설정이 안되면 아래 설정 사용
-    // options.generatedSourceOutputDirectory.set(file(querydslDir))
 }
+
 
 tasks.named("clean") {
     doLast {
         file(querydslDir).deleteRecursively()
+    }
+}
+
+tasks.named("build"){
+    dependsOn ("spotlessApply")
+}
+
+spotless {
+    java {
+        // 쿼리 dsl 파일 검사 항목에서 제거
+        targetExclude("**/generated/**")
+
+        importOrder("java", "javax", "jakarta", "org", "com")
+        googleJavaFormat()
+        formatAnnotations()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
     }
 }

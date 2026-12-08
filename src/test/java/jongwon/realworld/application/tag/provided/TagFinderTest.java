@@ -1,6 +1,9 @@
 package jongwon.realworld.application.tag.provided;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import jakarta.transaction.Transactional;
+import java.util.List;
 import jongwon.realworld.application.tag.required.TagRepository;
 import jongwon.realworld.domain.tag.Tag;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,33 +12,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
 @SpringBootTest
 @Transactional
 @ActiveProfiles("test")
 class TagFinderTest {
 
-    @Autowired
-    TagRepository tagRepository;
+  @Autowired TagRepository tagRepository;
 
-    @Autowired
-    TagFinder tagFinder;
+  @Autowired TagFinder tagFinder;
 
-    @BeforeEach
-    void setUp(){
-        tagRepository.save(new Tag("Spring"));
-        tagRepository.save(new Tag("JPA"));
-        tagRepository.save(new Tag("MyBatis"));
-    }
+  @BeforeEach
+  void setUp() {
+    tagRepository.save(new Tag("Spring"));
+    tagRepository.save(new Tag("JPA"));
+    tagRepository.save(new Tag("MyBatis"));
+  }
 
-    @Test
-    void findAll(){
-        List<Tag> tags = tagFinder.findAll();
+  @Test
+  void findAll() {
+    List<Tag> tags = tagFinder.findAll();
 
-        assertThat(tags.size()).isEqualTo(3);
-    }
-
+    assertThat(tags.size()).isEqualTo(3);
+  }
 }

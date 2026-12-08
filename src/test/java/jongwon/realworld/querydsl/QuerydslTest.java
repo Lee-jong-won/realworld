@@ -1,5 +1,7 @@
 package jongwon.realworld.querydsl;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
@@ -11,27 +13,23 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 @SpringBootTest
 @Transactional
 @ActiveProfiles("test")
 public class QuerydslTest {
 
-    @Autowired
-    EntityManager em;
+  @Autowired EntityManager em;
 
-    @Test
-    void queryDsl(){
-        Member member = MemberFixture.createMember();
-        em.persist(member);
+  @Test
+  void queryDsl() {
+    Member member = MemberFixture.createMember();
+    em.persist(member);
 
-        JPAQueryFactory query = new JPAQueryFactory(em);
-        QMember qMember = new QMember("m");
+    JPAQueryFactory query = new JPAQueryFactory(em);
+    QMember qMember = new QMember("m");
 
-        Member result = query.selectFrom(qMember).fetchOne();
+    Member result = query.selectFrom(qMember).fetchOne();
 
-        assertThat(result).isEqualTo(member);
-    }
-
+    assertThat(result).isEqualTo(member);
+  }
 }

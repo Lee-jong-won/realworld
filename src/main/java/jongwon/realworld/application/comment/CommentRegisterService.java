@@ -17,27 +17,26 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CommentRegisterService implements CommentRegister {
 
-    private final CommentRepository commentRepository;
-    private final ArticleFinder articleFinder;
-    private final CommentFinder commentFinder;
+  private final CommentRepository commentRepository;
+  private final ArticleFinder articleFinder;
+  private final CommentFinder commentFinder;
 
-    @Override
-    public Comment add(Member member, String slug, CommentCreateRequest commentCreateRequest) {
-        Article article = articleFinder.findBySlug(slug);
-        Comment comment = new Comment(commentCreateRequest.body(), article, member);
+  @Override
+  public Comment add(Member member, String slug, CommentCreateRequest commentCreateRequest) {
+    Article article = articleFinder.findBySlug(slug);
+    Comment comment = new Comment(commentCreateRequest.body(), article, member);
 
-        return commentRepository.save(comment);
-    }
+    return commentRepository.save(comment);
+  }
 
-    @Override
-    public void delete(Member member, String slug, Long commentId) {
-        Article article = articleFinder.findBySlug(slug);
-        Comment comment = commentFinder.find(commentId);
+  @Override
+  public void delete(Member member, String slug, Long commentId) {
+    Article article = articleFinder.findBySlug(slug);
+    Comment comment = commentFinder.find(commentId);
 
-        comment.ensureArticle(article);
-        comment.ensureAuthor(member);
+    comment.ensureArticle(article);
+    comment.ensureAuthor(member);
 
-        commentRepository.delete(comment);
-    }
-
+    commentRepository.delete(comment);
+  }
 }

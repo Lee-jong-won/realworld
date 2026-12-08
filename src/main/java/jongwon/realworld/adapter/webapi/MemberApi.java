@@ -16,29 +16,32 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class MemberApi {
 
-    private final MemberRegister memberRegister;
-    private final MemberAuthenticator memberAuthenticator;
+  private final MemberRegister memberRegister;
+  private final MemberAuthenticator memberAuthenticator;
 
-    @PostMapping("/api/users")
-    public MemberResponse register(@RequestBody MemberRegisterRequest memberRegisterRequest){
-        return MemberResponse.of(memberRegister.register(memberRegisterRequest));
-    }
+  @PostMapping("/api/users")
+  public MemberResponse register(@RequestBody MemberRegisterRequest memberRegisterRequest) {
+    return MemberResponse.of(memberRegister.register(memberRegisterRequest));
+  }
 
-    @GetMapping("/api/users/login")
-    public MemberResponse login(@RequestBody MemberLoginRequest memberLoginRequest){
-        LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
-        return MemberResponse.of(loginResult.member(), loginResult.token());
-    }
+  @GetMapping("/api/users/login")
+  public MemberResponse login(@RequestBody MemberLoginRequest memberLoginRequest) {
+    LoginResult loginResult = memberAuthenticator.login(memberLoginRequest);
+    return MemberResponse.of(loginResult.member(), loginResult.token());
+  }
 
-    @GetMapping("/api/user")
-    public MemberResponse currentUser(@LoginMember Member member, @RequestHeader("Authorization") String authorization){
-        return MemberResponse.of(member, authorization);
-    }
+  @GetMapping("/api/user")
+  public MemberResponse currentUser(
+      @LoginMember Member member, @RequestHeader("Authorization") String authorization) {
+    return MemberResponse.of(member, authorization);
+  }
 
-    @PutMapping("/api/user")
-    public MemberResponse updateUser(@LoginMember Member member,
-                                     @RequestBody MemberInfoUpdateRequest memberInfoUpdateRequest,
-                                     @RequestHeader("Authorization") String authorization){
-        return MemberResponse.of(memberRegister.updateInfo(member.getId(), memberInfoUpdateRequest), authorization);
-    }
+  @PutMapping("/api/user")
+  public MemberResponse updateUser(
+      @LoginMember Member member,
+      @RequestBody MemberInfoUpdateRequest memberInfoUpdateRequest,
+      @RequestHeader("Authorization") String authorization) {
+    return MemberResponse.of(
+        memberRegister.updateInfo(member.getId(), memberInfoUpdateRequest), authorization);
+  }
 }

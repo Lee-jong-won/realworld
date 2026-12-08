@@ -1,6 +1,9 @@
 package jongwon.realworld.application.article.required;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import jakarta.transaction.Transactional;
+import java.util.List;
 import jongwon.realworld.application.follow.required.FollowRepository;
 import jongwon.realworld.application.member.required.MemberRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
@@ -16,61 +19,50 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
 @SpringBootTest
 @Transactional
 @ActiveProfiles("test")
 class ArticleQueryRepositoryTest {
 
-    @Autowired
-    MemberRepository memberRepository;
+  @Autowired MemberRepository memberRepository;
 
-    @Autowired
-    ArticleRepository articleRepository;
+  @Autowired ArticleRepository articleRepository;
 
-    @Autowired
-    FollowRepository followRepository;
+  @Autowired FollowRepository followRepository;
 
-    @Autowired
-    TagRepository tagRepository;
+  @Autowired TagRepository tagRepository;
 
-    @Autowired
-    ArticleQueryRepository articleQueryRepository;
+  @Autowired ArticleQueryRepository articleQueryRepository;
 
-    Member jongwon;
-    Member doori;
+  Member jongwon;
+  Member doori;
 
-    @BeforeEach
-    void setUp(){
-        jongwon = memberRepository.save(MemberFixture.createMember("jongwon@realworld.app"));
-        doori = memberRepository.save(MemberFixture.createMember("doori@realworld.app"));
+  @BeforeEach
+  void setUp() {
+    jongwon = memberRepository.save(MemberFixture.createMember("jongwon@realworld.app"));
+    doori = memberRepository.save(MemberFixture.createMember("doori@realworld.app"));
 
-        Article article = ArticleFixture.createArticle("Hello Spring", doori);
-        for(Tag tag : article.getTags()){
-            tagRepository.save(tag);
-        }
-
-        articleRepository.save(article);
+    Article article = ArticleFixture.createArticle("Hello Spring", doori);
+    for (Tag tag : article.getTags()) {
+      tagRepository.save(tag);
     }
 
-    @Test
-    void findFollowingArticles(){
-        followRepository.save(new Follow(jongwon, doori));
+    articleRepository.save(article);
+  }
 
-        List<Article> articles = articleQueryRepository.findFolloweeArticles(jongwon, 0, 2);
+  @Test
+  void findFollowingArticles() {
+    followRepository.save(new Follow(jongwon, doori));
 
-        assertThat(articles.size()).isEqualTo(1);
-    }
+    List<Article> articles = articleQueryRepository.findFolloweeArticles(jongwon, 0, 2);
 
-    @Test
-    void findArticles(){
-        articleQueryRepository.findArticles("",
-                null, null, 0, 20);
-        articleQueryRepository.findArticles("angularjs", "jongwon", "doori", 0, 20);
-        articleQueryRepository.findArticles(null, "jongwon", "doori", 0, 20);
-    }
+    assertThat(articles.size()).isEqualTo(1);
+  }
 
+  @Test
+  void findArticles() {
+    articleQueryRepository.findArticles("", null, null, 0, 20);
+    articleQueryRepository.findArticles("angularjs", "jongwon", "doori", 0, 20);
+    articleQueryRepository.findArticles(null, "jongwon", "doori", 0, 20);
+  }
 }
