@@ -15,8 +15,13 @@ import jongwon.realworld.domain.member.MemberLoginRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.core.MethodParameter;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import org.springframework.web.bind.support.WebDataBinderFactory;
+import org.springframework.web.context.request.NativeWebRequest;
+import org.springframework.web.method.support.ModelAndViewContainer;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
@@ -27,8 +32,8 @@ import static org.springframework.util.Assert.state;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-// @ActiveProfiles("test")
-public abstract class BaseWebApiTest {
+@ActiveProfiles("test")
+public abstract class IntegrationTest {
 
     protected static final String AUTHORIZATION = "Authorization";
     protected static final String HEADER_PREFIX = "Token ";
@@ -41,6 +46,10 @@ public abstract class BaseWebApiTest {
     @Autowired protected FollowRegister followRegister;
     @Autowired protected ArticleFavoriteManager articleFavoriteManager;
     @Autowired protected CommentRegister commentRegister;
+    @MockitoBean protected MethodParameter parameter;
+    @MockitoBean protected ModelAndViewContainer mavContainer;
+    @MockitoBean protected NativeWebRequest webRequest;
+    @MockitoBean protected WebDataBinderFactory binderFactory;
 
     protected String token;
     protected Member member;

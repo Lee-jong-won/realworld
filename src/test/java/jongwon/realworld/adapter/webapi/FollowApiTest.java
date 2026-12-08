@@ -1,6 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
-import jongwon.realworld.support.BaseWebApiTest;
+import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
 
-class FollowApiTest extends BaseWebApiTest {
+class FollowApiTest extends IntegrationTest {
 
     @BeforeEach
     void setUp(){

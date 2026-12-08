@@ -5,6 +5,7 @@ import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.application.member.required.TokenProvider;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.member.MemberFixture;
+import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,9 +22,8 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest
-@Transactional
-class LoginUserArgumentResolverTest {
+
+class LoginUserArgumentResolverTest extends IntegrationTest {
 
     @Autowired
     LoginUserArgumentResolver loginUserArgumentResolver;
@@ -33,18 +33,6 @@ class LoginUserArgumentResolverTest {
 
     @Autowired
     TokenProvider tokenProvider;
-
-    @MockitoBean
-    private MethodParameter parameter;
-
-    @MockitoBean
-    private ModelAndViewContainer mavContainer;
-
-    @MockitoBean
-    private NativeWebRequest webRequest;
-
-    @MockitoBean
-    private WebDataBinderFactory binderFactory;
 
     private MockHttpServletRequest request;
     private MockHttpServletResponse response;

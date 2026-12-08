@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
+//@Transactional
 public class ArticleModifyService implements ArticleRegister, ArticleFavoriteManager {
 
     private final ArticleRepository articleRepository;

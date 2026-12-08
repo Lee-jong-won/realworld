@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @Transactional
+@ActiveProfiles("test")
 class ArticleRegisterTest {
 
     @Autowired
@@ -34,6 +35,8 @@ class ArticleRegisterTest {
 
     Member author1;
     Member author2;
+    @Autowired
+    private ArticleFinder articleFinder;
 
     @BeforeEach
     void setUp(){

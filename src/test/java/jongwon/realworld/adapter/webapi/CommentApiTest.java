@@ -2,7 +2,7 @@ package jongwon.realworld.adapter.webapi;
 
 import jongwon.realworld.application.comment.provided.CommentCreateRequest;
 import jongwon.realworld.domain.comment.Comment;
-import jongwon.realworld.support.BaseWebApiTest;
+import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
 
-class CommentApiTest extends BaseWebApiTest {
+class CommentApiTest extends IntegrationTest {
 
     @BeforeEach
     void setUp(){

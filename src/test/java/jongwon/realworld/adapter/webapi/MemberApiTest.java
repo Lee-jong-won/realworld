@@ -3,7 +3,7 @@ package jongwon.realworld.adapter.webapi;
 import jongwon.realworld.domain.member.MemberInfoUpdateRequest;
 import jongwon.realworld.domain.member.MemberLoginRequest;
 import jongwon.realworld.domain.member.MemberRegisterRequest;
-import jongwon.realworld.support.BaseWebApiTest;
+import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -13,7 +13,7 @@ import static jongwon.realworld.domain.member.MemberFixture.createMemberRegister
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
-class MemberApiTest extends BaseWebApiTest {
+class MemberApiTest extends IntegrationTest {
 
     @Test
     void register(){

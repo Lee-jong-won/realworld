@@ -3,7 +3,7 @@ package jongwon.realworld.adapter.webapi;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.application.article.provided.ArticleModifyRequest;
 import jongwon.realworld.domain.article.Article;
-import jongwon.realworld.support.BaseWebApiTest;
+import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -15,7 +15,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
-class ArticleApiTest extends BaseWebApiTest {
+class ArticleApiTest extends IntegrationTest {
 
     @BeforeEach
     void setUp(){
