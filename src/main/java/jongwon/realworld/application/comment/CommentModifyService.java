@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class CommentRegisterService implements CommentRegister {
+public class CommentModifyService implements CommentRegister {
 
   private final CommentRepository commentRepository;
   private final ArticleFinder articleFinder;

@@ -13,11 +13,11 @@ import org.springframework.validation.annotation.Validated;
 @RequiredArgsConstructor
 @Validated
 @Transactional
-public class MemberService implements MemberRegister, MemberFinder, MemberAuthenticator {
+public class MemberModifyService implements MemberRegister {
 
   private final MemberRepository memberRepository;
   private final PasswordEncoder passwordEncoder;
-  private final TokenProvider tokenProvider;
+  private final MemberFinder memberFinder;
 
   @Override
   public Member register(MemberRegisterRequest memberRegisterRequest) {
@@ -32,7 +32,7 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
 
   @Override
   public Member updateInfo(Long memberId, MemberInfoUpdateRequest memberInfoUpdateRequest) {
-    Member member = find(memberId);
+    Member member = memberFinder.find(memberId);
 
     if (memberInfoUpdateRequest.email() != null)
       checkDuplicateEmail(memberInfoUpdateRequest.email());
@@ -45,34 +45,5 @@ public class MemberService implements MemberRegister, MemberFinder, MemberAuthen
   private void checkDuplicateEmail(String email) {
     if (memberRepository.findByEmail(new Email(email)).isPresent())
       throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + email);
-  }
-
-  @Override
-  public Member find(Long memberId) {
-    return memberRepository
-        .findById(memberId)
-        .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. id : " + memberId));
-  }
-
-  @Override
-  public Member findByUsername(String username) {
-    return memberRepository
-        .findByUsername(username)
-        .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. username : " + username));
-  }
-
-  @Override
-  public LoginResult login(MemberLoginRequest loginRequest) throws LoginFailedException {
-    Member member =
-        memberRepository
-            .findByEmail(new Email(loginRequest.email()))
-            .orElseThrow(() -> new LoginFailedException("이메일이 존재하지 않습니다."));
-
-    if (!member.verifyPassword(loginRequest.password(), passwordEncoder))
-      throw new LoginFailedException("잘못된 비밀번호 입니다.");
-
-    String token = tokenProvider.createToken(member.getEmail().getAddress());
-
-    return new LoginResult(member, token);
   }
 }

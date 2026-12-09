@@ -1,6 +1,5 @@
 package jongwon.realworld.application.article;
 
-import jakarta.transaction.Transactional;
 import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
@@ -10,10 +9,11 @@ import jongwon.realworld.domain.article.Slug;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
+@Transactional(readOnly = true)
 public class ArticleQueryService implements ArticleFinder {
 
   private final ArticleRepository articleRepository;

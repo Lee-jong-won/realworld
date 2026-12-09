@@ -1,16 +1,16 @@
 package jongwon.realworld.application.comment;
 
-import jakarta.transaction.Transactional;
 import java.util.List;
 import jongwon.realworld.application.comment.provided.CommentFinder;
 import jongwon.realworld.application.comment.required.CommentRepository;
 import jongwon.realworld.domain.comment.Comment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class CommentQueryService implements CommentFinder {
 
   private final CommentRepository commentRepository;

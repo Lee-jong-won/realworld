@@ -14,17 +14,11 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class FollowService implements FollowFinder, FollowRegister {
+public class FollowModifyService implements FollowRegister {
 
-  private final MemberFinder memberFinder;
+  private final FollowFinder followFinder;
   private final FollowRepository followRepository;
-
-  @Override
-  public Optional<Follow> findFollow(String followingUsername, String followeeUsername) {
-    return followRepository.findByFollowerAndFollowee(
-        memberFinder.findByUsername(followingUsername),
-        memberFinder.findByUsername(followeeUsername));
-  }
+  private final MemberFinder memberFinder;
 
   @Override
   public Follow follow(String followingUsername, String followeeUsername) {
@@ -39,7 +33,7 @@ public class FollowService implements FollowFinder, FollowRegister {
   @Override
   public Member unFollow(String followingUsername, String followeeUsername) {
     Follow follow =
-        findFollow(followingUsername, followeeUsername)
+        followFinder.findFollow(followingUsername, followeeUsername)
             .orElseThrow(() -> new IllegalArgumentException("Follow가 존재하지 않습니다."));
     followRepository.delete(follow);
     return follow.getFollowee();
