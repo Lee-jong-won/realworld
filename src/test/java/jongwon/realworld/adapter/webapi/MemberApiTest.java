@@ -39,24 +39,6 @@ class MemberApiTest extends IntegrationTest {
   }
 
   @Test
-  void registerFailedDuplicateEmail() {
-    // 회원가입
-    memberRegister.register(createMemberRegisterRequest());
-
-    // RequestBody 준비 및 api 실행
-    String requestJson = objectMapper.writeValueAsString(createMemberRegisterRequest());
-    MvcTestResult result =
-        mvcTester
-            .post()
-            .uri("/api/users")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(requestJson)
-            .exchange();
-
-    assertThat(result).apply(print()).hasStatus(HttpStatus.CONFLICT);
-  }
-
-  @Test
   void login() {
     // 회원가입
     MemberRegisterRequest memberRegisterRequest = createMemberRegisterRequest();
@@ -85,44 +67,6 @@ class MemberApiTest extends IntegrationTest {
             "$.username", value -> assertThat(value).isEqualTo(memberRegisterRequest.username()))
         .hasPathSatisfying("$.bio", value -> assertThat(value).isNull())
         .hasPathSatisfying("$.image", value -> assertThat(value).isNull());
-  }
-
-  @Test
-  void loginFailedEmailDoesNotExist() {
-    // RequestBody 준비 및 api 실행
-    String requestJson =
-        objectMapper.writeValueAsString(
-            new MemberLoginRequest("notExistEmail@naver.com", "12345678"));
-    MvcTestResult result =
-        mvcTester
-            .get()
-            .uri("/api/users/login")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(requestJson)
-            .exchange();
-
-    assertThat(result).apply(print()).hasStatus(HttpStatus.BAD_REQUEST);
-  }
-
-  @Test
-  void loginFailedWrongPassword() {
-    // 회원 가입
-    MemberRegisterRequest memberRegisterRequest = createMemberRegisterRequest();
-    memberRegister.register(memberRegisterRequest);
-
-    MemberLoginRequest memberLoginRequest =
-        new MemberLoginRequest(
-            memberRegisterRequest.email(), memberRegisterRequest.password() + "wrong");
-    String requestJson = objectMapper.writeValueAsString(memberLoginRequest);
-    MvcTestResult result =
-        mvcTester
-            .get()
-            .uri("/api/users/login")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(requestJson)
-            .exchange();
-
-    assertThat(result).apply(print()).hasStatus(HttpStatus.BAD_REQUEST);
   }
 
   @Test

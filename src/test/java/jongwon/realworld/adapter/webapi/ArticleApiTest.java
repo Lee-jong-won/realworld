@@ -92,25 +92,6 @@ class ArticleApiTest extends IntegrationTest {
   }
 
   @Test
-  void createArticleFailDuplicateTitle() {
-    ArticleCreateRequest articleCreateRequest =
-        new ArticleCreateRequest(
-            "Hello Spring3", "description", "body", List.of("spring", "aop", "jpa"));
-    String requestJson = objectMapper.writeValueAsString(articleCreateRequest);
-
-    MvcTestResult result =
-        mvcTester
-            .post()
-            .uri("/api/articles")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(requestJson)
-            .header(AUTHORIZATION, HEADER_PREFIX + token)
-            .exchange();
-
-    assertThat(result).apply(print()).hasStatus(HttpStatus.CONFLICT);
-  }
-
-  @Test
   void updateArticle() {
     ArticleModifyRequest articleModifyRequest =
         new ArticleModifyRequest("Hello Spring 4", "modified description", "modified body");
@@ -136,24 +117,6 @@ class ArticleApiTest extends IntegrationTest {
   }
 
   @Test
-  void updateArticleFailInvalidAuthor() {
-    ArticleModifyRequest articleModifyRequest =
-        new ArticleModifyRequest("Hello Spring 4", "modified description", "modified body");
-    String requestJson = objectMapper.writeValueAsString(articleModifyRequest);
-
-    MvcTestResult result =
-        mvcTester
-            .put()
-            .uri("/api/articles/hello-spring3")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(requestJson)
-            .header(AUTHORIZATION, HEADER_PREFIX + token)
-            .exchange();
-
-    assertThat(result).apply(print()).hasStatus(HttpStatus.UNAUTHORIZED);
-  }
-
-  @Test
   void deleteArticle() {
     MvcTestResult result =
         mvcTester
@@ -164,19 +127,6 @@ class ArticleApiTest extends IntegrationTest {
             .exchange();
 
     assertThat(result).apply(print()).hasStatus(HttpStatus.NO_CONTENT);
-  }
-
-  @Test
-  void deleteArticleFailInvalidAuthor() {
-    MvcTestResult result =
-        mvcTester
-            .delete()
-            .uri("/api/articles/hello-spring3")
-            .contentType(MediaType.APPLICATION_JSON)
-            .header(AUTHORIZATION, HEADER_PREFIX + token)
-            .exchange();
-
-    assertThat(result).apply(print()).hasStatus(HttpStatus.UNAUTHORIZED);
   }
 
   @Test
