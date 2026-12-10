@@ -1,7 +1,5 @@
 package jongwon.realworld;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
@@ -9,6 +7,8 @@ import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.domain.follow.Follow;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class LazyLoadingTest {
 

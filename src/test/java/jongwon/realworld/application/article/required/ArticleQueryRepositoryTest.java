@@ -1,9 +1,6 @@
 package jongwon.realworld.application.article.required;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import jakarta.transaction.Transactional;
-import java.util.List;
 import jongwon.realworld.application.follow.required.FollowRepository;
 import jongwon.realworld.application.member.required.MemberRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
@@ -18,6 +15,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Transactional

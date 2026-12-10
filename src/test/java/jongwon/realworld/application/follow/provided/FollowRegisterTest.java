@@ -1,11 +1,7 @@
 package jongwon.realworld.application.follow.provided;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.assertj.core.api.Assertions.assertThat;
-
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
-import java.util.Optional;
 import jongwon.realworld.application.follow.required.FollowRepository;
 import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.domain.follow.Follow;
@@ -14,6 +10,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+
+import java.util.Optional;
+
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Transactional

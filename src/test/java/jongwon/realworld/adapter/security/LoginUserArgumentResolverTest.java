@@ -1,62 +1,72 @@
 package jongwon.realworld.adapter.security;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import jongwon.realworld.application.member.provided.MemberRegister;
+import jongwon.realworld.application.member.required.MemberRepository;
 import jongwon.realworld.application.member.required.TokenProvider;
+import jongwon.realworld.domain.member.Email;
 import jongwon.realworld.domain.member.Member;
-import jongwon.realworld.domain.member.MemberFixture;
-import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.MethodParameter;
 import org.springframework.mock.web.MockHttpServletRequest;
-import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.context.request.ServletWebRequest;
 
-class LoginUserArgumentResolverTest extends IntegrationTest {
+import java.util.Optional;
 
-  @Autowired LoginUserArgumentResolver loginUserArgumentResolver;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
 
-  @Autowired MemberRegister memberRegister;
+@ExtendWith(MockitoExtension.class)
+class LoginUserArgumentResolverTest{
 
-  @Autowired TokenProvider tokenProvider;
+  @Mock MemberRepository memberRepository;
+  @Mock TokenProvider tokenProvider;
+
+  @Mock MethodParameter methodParameter;
+
+  @InjectMocks LoginUserArgumentResolver loginUserArgumentResolver;
 
   private MockHttpServletRequest request;
-  private MockHttpServletResponse response;
+  private ServletWebRequest webRequest;
 
   @BeforeEach
   void setUp() {
     request = new MockHttpServletRequest();
-    response = new MockHttpServletResponse();
-    webRequest = new ServletWebRequest(request, response);
+    webRequest = new ServletWebRequest(request);
+    request.addHeader("Authorization", "Token test-token");
   }
 
   @Test
   void authentication() throws Exception {
-    Member member = memberRegister.register(MemberFixture.createMemberRegisterRequest());
-    String token = tokenProvider.createToken(member.getEmail().getAddress());
+    String email = "jongwon@hwapyeong.com";
+    Member member = mock(Member.class);
 
-    request.addHeader("Authorization", "Token " + token);
+    given(tokenProvider.verifyToken("test-token")).willReturn(email);
+    given(memberRepository.findByEmail(new Email(email)))
+            .willReturn(Optional.of(member));
 
     Object argument =
         loginUserArgumentResolver.resolveArgument(
-            parameter, mavContainer, webRequest, binderFactory);
+            methodParameter, null, webRequest, null);
 
-    assertThat(argument).isInstanceOf(Member.class);
+    assertThat(argument).isSameAs(member);
   }
 
   @Test
   void authenticationFailNotExistMember() {
-    String token = tokenProvider.createToken("jongwon@hwapyeong.com");
+    String email = "jongwon@hwapyeong.com";
 
-    request.addHeader("Authorization", "Token " + token);
+    given(tokenProvider.verifyToken("test-token")).willReturn(email);
+    given(memberRepository.findByEmail(new Email(email)))
+            .willReturn(Optional.empty());
 
     assertThatThrownBy(
-            () ->
-                loginUserArgumentResolver.resolveArgument(
-                    parameter, mavContainer, webRequest, binderFactory))
-        .isInstanceOf(IllegalArgumentException.class);
+            () -> loginUserArgumentResolver.resolveArgument(methodParameter, null, webRequest, null))
+            .isInstanceOf(IllegalArgumentException.class);
   }
 }

@@ -1,10 +1,6 @@
 package jongwon.realworld.support;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.springframework.util.Assert.state;
-
 import jakarta.transaction.Transactional;
-import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.application.article.provided.ArticleFavoriteManager;
 import jongwon.realworld.application.article.provided.ArticleRegister;
@@ -28,6 +24,11 @@ import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.ModelAndViewContainer;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.List;
+
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.springframework.util.Assert.state;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -45,10 +46,6 @@ public abstract class IntegrationTest {
   @Autowired protected FollowRegister followRegister;
   @Autowired protected ArticleFavoriteManager articleFavoriteManager;
   @Autowired protected CommentRegister commentRegister;
-  @MockitoBean protected MethodParameter parameter;
-  @MockitoBean protected ModelAndViewContainer mavContainer;
-  @MockitoBean protected NativeWebRequest webRequest;
-  @MockitoBean protected WebDataBinderFactory binderFactory;
 
   protected String token;
   protected Member member;
