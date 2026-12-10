@@ -1,7 +1,5 @@
 package jongwon.realworld.adapter.webapi;
 
-import java.util.ArrayList;
-import java.util.List;
 import jongwon.realworld.adapter.security.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
@@ -12,6 +10,9 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor

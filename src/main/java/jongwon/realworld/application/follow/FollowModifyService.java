@@ -1,7 +1,6 @@
 package jongwon.realworld.application.follow;
 
 import jakarta.transaction.Transactional;
-import java.util.Optional;
 import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.application.follow.provided.FollowRegister;
 import jongwon.realworld.application.follow.required.FollowRepository;

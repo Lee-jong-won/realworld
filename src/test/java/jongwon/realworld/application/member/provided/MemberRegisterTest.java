@@ -1,25 +1,15 @@
 package jongwon.realworld.application.member.provided;
 
-import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import jongwon.realworld.domain.member.*;
+import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringBootTest
-@Transactional
-@ActiveProfiles("test")
-class MemberRegisterTest {
 
-  @Autowired private MemberRegister memberRegister;
-
-  @Autowired private EntityManager entityManager;
+class MemberRegisterTest extends IntegrationTest {
 
   @Test
   void register() {

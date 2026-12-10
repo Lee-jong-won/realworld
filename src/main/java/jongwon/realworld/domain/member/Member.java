@@ -2,13 +2,14 @@ package jongwon.realworld.domain.member;
 
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
-import java.util.Objects;
 import jongwon.realworld.domain.AbstractEntity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.hibernate.annotations.NaturalId;
+
+import java.util.Objects;
 
 @Entity
 @Getter

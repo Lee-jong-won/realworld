@@ -1,27 +1,27 @@
 package jongwon.realworld.support;
 
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.application.article.provided.ArticleFavoriteManager;
+import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.provided.ArticleRegister;
 import jongwon.realworld.application.comment.provided.CommentCreateRequest;
+import jongwon.realworld.application.comment.provided.CommentFinder;
 import jongwon.realworld.application.comment.provided.CommentRegister;
 import jongwon.realworld.application.follow.provided.FollowRegister;
 import jongwon.realworld.application.member.provided.LoginResult;
 import jongwon.realworld.application.member.provided.MemberAuthenticator;
+import jongwon.realworld.application.member.provided.MemberFinder;
 import jongwon.realworld.application.member.provided.MemberRegister;
+import jongwon.realworld.application.tag.provided.TagFinder;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.member.MemberLoginRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.core.MethodParameter;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
-import org.springframework.web.bind.support.WebDataBinderFactory;
-import org.springframework.web.context.request.NativeWebRequest;
-import org.springframework.web.method.support.ModelAndViewContainer;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
@@ -40,12 +40,22 @@ public abstract class IntegrationTest {
 
   @Autowired protected ObjectMapper objectMapper;
   @Autowired protected MockMvcTester mvcTester;
+  @Autowired protected EntityManager entityManager;
+
   @Autowired protected MemberRegister memberRegister;
+  @Autowired protected MemberFinder memberFinder;
   @Autowired protected MemberAuthenticator memberAuthenticator;
+
   @Autowired protected ArticleRegister articleRegister;
-  @Autowired protected FollowRegister followRegister;
   @Autowired protected ArticleFavoriteManager articleFavoriteManager;
+  @Autowired protected ArticleFinder articleFinder;
+
+  @Autowired protected FollowRegister followRegister;
+
   @Autowired protected CommentRegister commentRegister;
+  @Autowired protected CommentFinder commentFinder;
+
+  @Autowired protected TagFinder tagFinder;
 
   protected String token;
   protected Member member;

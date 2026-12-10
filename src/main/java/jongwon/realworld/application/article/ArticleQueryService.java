@@ -1,6 +1,5 @@
 package jongwon.realworld.application.article;
 
-import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.ArticleRepository;
@@ -10,6 +9,8 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor

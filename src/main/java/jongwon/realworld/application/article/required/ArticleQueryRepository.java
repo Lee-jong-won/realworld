@@ -1,8 +1,9 @@
 package jongwon.realworld.application.article.required;
 
-import java.util.List;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
+
+import java.util.List;
 
 public interface ArticleQueryRepository {
 

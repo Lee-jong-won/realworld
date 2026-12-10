@@ -1,67 +1,43 @@
 package jongwon.realworld.application.follow.provided;
 
-import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 import jongwon.realworld.application.follow.required.FollowRepository;
-import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.domain.follow.Follow;
-import jongwon.realworld.domain.member.MemberRegisterRequest;
+import jongwon.realworld.support.IntegrationTest;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 
 import java.util.Optional;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest
-@Transactional
-@ActiveProfiles("test")
-class FollowRegisterTest {
+class FollowRegisterTest extends IntegrationTest {
 
-  @Autowired MemberRegister memberRegister;
+  @Autowired
+  FollowRepository followRepository;
 
-  @Autowired FollowRegister followRegister;
-
-  @Autowired FollowRepository followRepository;
-
-  @Autowired EntityManager entityManager;
+  @BeforeEach
+  void setUp(){
+    prepareMemberRegister();
+    prepareOtherMemberRegister();
+  }
 
   @Test
   void follow() {
-    MemberRegisterRequest memberRegisterRequest1 =
-        createMemberRegisterRequest("jongwon", "jongwon@hwapyeong.com");
-    memberRegister.register(memberRegisterRequest1);
-
-    MemberRegisterRequest memberRegisterRequest2 =
-        createMemberRegisterRequest("doori", "doori@hwapyeong.com");
-    memberRegister.register(memberRegisterRequest2);
-
     Follow follow =
-        followRegister.follow(memberRegisterRequest1.username(), memberRegisterRequest2.username());
+        followRegister.follow(member.getUsername(), otherMember.getUsername());
 
     assertThat(follow.getId()).isNotNull();
   }
 
   @Test
   void unfollow() {
-    MemberRegisterRequest memberRegisterRequest1 =
-        createMemberRegisterRequest("jongwon", "jongwon@hwapyeong.com");
-    memberRegister.register(memberRegisterRequest1);
-
-    MemberRegisterRequest memberRegisterRequest2 =
-        createMemberRegisterRequest("doori", "doori@hwapyeong.com");
-    memberRegister.register(memberRegisterRequest2);
-
     Follow follow =
-        followRegister.follow(memberRegisterRequest1.username(), memberRegisterRequest2.username());
+        followRegister.follow(member.getUsername(), otherMember.getUsername());
     entityManager.flush();
-    ;
     entityManager.clear();
 
-    followRegister.unFollow(memberRegisterRequest1.username(), memberRegisterRequest2.username());
+    followRegister.unFollow(member.getUsername(), otherMember.getUsername());
     entityManager.flush();
     entityManager.clear();
 

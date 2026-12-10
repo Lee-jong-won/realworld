@@ -1,9 +1,9 @@
 package jongwon.realworld.application.member;
 
 import jakarta.transaction.Transactional;
-import jongwon.realworld.application.member.provided.*;
+import jongwon.realworld.application.member.provided.MemberFinder;
+import jongwon.realworld.application.member.provided.MemberRegister;
 import jongwon.realworld.application.member.required.MemberRepository;
-import jongwon.realworld.application.member.required.TokenProvider;
 import jongwon.realworld.domain.member.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

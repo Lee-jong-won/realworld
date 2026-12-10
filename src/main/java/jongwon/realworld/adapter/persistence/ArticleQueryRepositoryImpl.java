@@ -2,7 +2,6 @@ package jongwon.realworld.adapter.persistence;
 
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
-import java.util.List;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.QArticle;
@@ -12,6 +11,8 @@ import jongwon.realworld.domain.member.QMember;
 import jongwon.realworld.domain.tag.QTag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
