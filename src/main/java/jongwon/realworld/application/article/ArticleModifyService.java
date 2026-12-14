@@ -13,10 +13,12 @@ import jongwon.realworld.domain.tag.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Validated
 public class ArticleModifyService implements ArticleRegister, ArticleFavoriteManager {
 
   private final ArticleRepository articleRepository;

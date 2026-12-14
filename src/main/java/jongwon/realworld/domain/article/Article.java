@@ -23,7 +23,7 @@ public class Article extends AbstractEntity {
   @Embedded private Slug slug;
   private String title;
   private String description;
-  private String body;
+  @Lob private String body;
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   private Member author;
@@ -44,7 +44,7 @@ public class Article extends AbstractEntity {
 
   public Article(String title, String description, String body, Member author, Set<Tag> tags) {
     this.title = requireNonNull(title);
-    this.slug = Slug.from(title);
+    this.slug = Slug.from(requireNonNull(title));
     this.description = requireNonNull(description);
     this.body = requireNonNull(body);
     this.author = requireNonNull(author);
@@ -55,12 +55,11 @@ public class Article extends AbstractEntity {
   }
 
   public void updateArticle(String title, String description, String body) {
-    if (title != null) {
-      this.title = title;
-      this.slug = Slug.from(title);
-    }
-    if (description != null) this.description = description;
-    if (body != null) this.body = body;
+    this.title = requireNonNull(title);
+    this.slug = Slug.from(requireNonNull(title));
+    this.description = requireNonNull(description);
+    this.body = requireNonNull(body);
+    this.modifiedAt = LocalDateTime.now();
   }
 
   public void favorite(Member target) {

@@ -1,3 +1,5 @@
 package jongwon.realworld.application.article.provided;
 
-public record ArticleModifyRequest(String title, String description, String body) {}
+import jakarta.validation.constraints.NotNull;
+
+public record ArticleModifyRequest(@NotNull String title, @NotNull String description,@NotNull String body) {}

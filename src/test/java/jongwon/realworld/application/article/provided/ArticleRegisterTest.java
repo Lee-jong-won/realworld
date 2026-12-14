@@ -1,12 +1,15 @@
 package jongwon.realworld.application.article.provided;
 
 import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
+import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import jakarta.validation.ConstraintViolationException;
 import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.DuplicateSlugException;
+import jongwon.realworld.domain.article.Slug;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -47,10 +50,10 @@ class ArticleRegisterTest extends IntegrationTest {
         articleRegister.modify(
             member,
             article.getSlug().getValue(),
-            new ArticleModifyRequest("How to train jongwon", null, null));
+            new ArticleModifyRequest("How to train jongwon", article.getDescription(), article.getBody()));
 
-    assertThat(article.getSlug()).isNotNull();
-    assertThat(article.getTitle()).isNotNull();
+    assertThat(article.getSlug()).isEqualTo(new Slug("how-to-train-jongwon"));
+    assertThat(article.getTitle()).isEqualTo("How to train jongwon");
   }
 
   @Test
@@ -66,7 +69,7 @@ class ArticleRegisterTest extends IntegrationTest {
                 articleRegister.modify(
                     otherMember,
                     article.getSlug().getValue(),
-                    new ArticleModifyRequest("How to train jongwon", null, null)))
+                    new ArticleModifyRequest("How to train jongwon", article.getDescription(), article.getBody())))
         .isInstanceOf(InvalidAuthorException.class);
   }
 
@@ -82,8 +85,20 @@ class ArticleRegisterTest extends IntegrationTest {
                 articleRegister.modify(
                     member,
                     article1.getSlug().getValue(),
-                    new ArticleModifyRequest("How to train jongwon", null, null)))
+                    new ArticleModifyRequest(article2.getTitle(), article1.getDescription(), article2.getBody())))
         .isInstanceOf(DuplicateSlugException.class);
+  }
+
+  @Test
+  void modifyFailInvalidRequestValue(){
+    Article article =
+            articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
+
+    assertThatThrownBy(
+            () ->
+                    articleRegister.modify(member,
+                            "how-to-train-dragon", new ArticleModifyRequest(null, null, null))
+    ).isInstanceOf(ConstraintViolationException.class);
   }
 
   @Test
