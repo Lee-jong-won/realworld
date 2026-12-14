@@ -11,10 +11,12 @@ import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
 
 @Service
 @Transactional
 @RequiredArgsConstructor
+@Validated
 public class CommentModifyService implements CommentRegister {
 
   private final CommentRepository commentRepository;

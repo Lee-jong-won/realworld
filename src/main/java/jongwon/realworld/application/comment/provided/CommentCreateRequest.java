@@ -1,3 +1,5 @@
 package jongwon.realworld.application.comment.provided;
 
-public record CommentCreateRequest(String body) {}
+import jakarta.validation.constraints.NotNull;
+
+public record CommentCreateRequest(@NotNull String body) {}

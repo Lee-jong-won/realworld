@@ -1,9 +1,11 @@
 package jongwon.realworld.application.comment.provided;
 
 import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
+import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import jakarta.validation.ConstraintViolationException;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.support.IntegrationTest;
@@ -31,6 +33,14 @@ class CommentRegisterTest extends IntegrationTest {
 
     assertThat(comment.getArticle()).isEqualTo(article);
     assertThat(comment.getAuthor()).isEqualTo(otherMember);
+  }
+
+  @Test
+  void addCommentFailInvalidRequestValue(){
+    assertThatThrownBy(() -> commentRegister.add(
+            otherMember,
+            article.getSlug().getValue(),
+            new CommentCreateRequest(null))).isInstanceOf(ConstraintViolationException.class);
   }
 
   @Test
