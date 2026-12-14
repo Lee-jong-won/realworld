@@ -1,8 +1,13 @@
 package jongwon.realworld.adapter.persistence;
 
+import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
+import java.util.List;
+import java.util.Optional;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
+import jongwon.realworld.application.article.required.query.ArticleSummary;
+import jongwon.realworld.application.article.required.query.QArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.QArticle;
 import jongwon.realworld.domain.follow.QFollow;
@@ -11,8 +16,6 @@ import jongwon.realworld.domain.member.QMember;
 import jongwon.realworld.domain.tag.QTag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
@@ -56,6 +59,35 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
         .orderBy(qArticle.createdAt.desc())
         .stream()
         .toList();
+  }
+
+  @Override
+  public Optional<ArticleSummary> findDetailBySlug(String slug, Long viewerId) {
+    QArticleView view = QArticleView.articleView;
+    QArticle article = QArticle.article;
+    QMember favoriteMember = new QMember("favoriteMember");
+    QFollow follow = QFollow.follow;
+
+    return Optional.ofNullable(
+            jpaQueryFactory
+                    .select(Projections.constructor(
+                            ArticleSummary.class,
+                            view,
+                            favoriteMember.id.isNotNull(),
+                            follow.id.isNotNull()
+                    ))
+                    .from(view)
+                    .join(article).on(article.id.eq(view.id))
+                    .leftJoin(article.favorites, favoriteMember)
+                    .on(favoriteMember.id.eq(viewerId))
+                    .leftJoin(follow)
+                    .on(
+                            follow.follower.id.eq(viewerId),
+                            follow.followee.id.eq(view.authorId)
+                    )
+                    .where(view.slug.eq(slug))
+                    .fetchOne()
+    );
   }
 
   private BooleanExpression tagNameEq(String tagName) {

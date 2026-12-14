@@ -32,7 +32,8 @@ public class FollowModifyService implements FollowRegister {
   @Override
   public Member unFollow(String followingUsername, String followeeUsername) {
     Follow follow =
-        followFinder.findFollow(followingUsername, followeeUsername)
+        followFinder
+            .findFollow(followingUsername, followeeUsername)
             .orElseThrow(() -> new IllegalArgumentException("Follow가 존재하지 않습니다."));
     followRepository.delete(follow);
     return follow.getFollowee();

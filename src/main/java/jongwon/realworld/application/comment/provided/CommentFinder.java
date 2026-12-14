@@ -1,8 +1,7 @@
 package jongwon.realworld.application.comment.provided;
 
-import jongwon.realworld.domain.comment.Comment;
-
 import java.util.List;
+import jongwon.realworld.domain.comment.Comment;
 
 public interface CommentFinder {
 

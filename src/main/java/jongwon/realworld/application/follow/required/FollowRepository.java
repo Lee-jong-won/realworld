@@ -1,10 +1,9 @@
 package jongwon.realworld.application.follow.required;
 
+import java.util.Optional;
 import jongwon.realworld.domain.follow.Follow;
 import jongwon.realworld.domain.member.Member;
 import org.springframework.data.repository.Repository;
-
-import java.util.Optional;
 
 public interface FollowRepository extends Repository<Follow, Long> {
 
@@ -14,5 +13,9 @@ public interface FollowRepository extends Repository<Follow, Long> {
 
   Optional<Follow> findByFollowerAndFollowee(Member follower, Member followee);
 
+  Optional<Follow> findByFollowerIdAndFolloweeId(Long followerId, Long followeeId);
+
   void delete(Follow follow);
+
+  void deleteAll();
 }

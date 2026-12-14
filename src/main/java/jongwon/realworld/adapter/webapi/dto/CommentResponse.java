@@ -1,8 +1,7 @@
 package jongwon.realworld.adapter.webapi.dto;
 
-import jongwon.realworld.domain.comment.Comment;
-
 import java.time.LocalDateTime;
+import jongwon.realworld.domain.comment.Comment;
 
 public record CommentResponse(
     Long id,

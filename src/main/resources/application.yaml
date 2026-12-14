@@ -4,7 +4,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    open-in-view: false
+  sql:
+    init:
+      mode: never
 token:
   expiration: 60
   signKey: jongwonSignKey20261201jongwonSignKey20261201jongwonSignKey20261201

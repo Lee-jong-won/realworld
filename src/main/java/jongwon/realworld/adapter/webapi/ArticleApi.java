@@ -1,5 +1,7 @@
 package jongwon.realworld.adapter.webapi;
 
+import java.util.ArrayList;
+import java.util.List;
 import jongwon.realworld.adapter.security.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
@@ -10,9 +12,6 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -100,7 +99,7 @@ public class ArticleApi {
   private ArticleResponse createArticleResponse(Member loginMember, Article article) {
     Member author = article.getAuthor();
     boolean following =
-        followFinder.findFollow(loginMember.getUsername(), author.getUsername()).isPresent();
+        followFinder.findFollow(loginMember.getId(), author.getId()).isPresent();
     boolean favorited = article.isFavorited(loginMember);
     return ArticleResponse.of(article, favorited, following);
   }

@@ -37,6 +37,7 @@ dependencies {
     implementation("org.springframework.security:spring-security-core")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    implementation("org.openapitools:jackson-databind-nullable:0.2.13")
     implementation("io.jsonwebtoken:jjwt-api:0.11.5")
 
     compileOnly("org.projectlombok:lombok")

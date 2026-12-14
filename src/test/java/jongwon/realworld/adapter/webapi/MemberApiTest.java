@@ -1,5 +1,9 @@
 package jongwon.realworld.adapter.webapi;
 
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+
 import jongwon.realworld.domain.member.MemberInfoUpdateRequest;
 import jongwon.realworld.domain.member.MemberLoginRequest;
 import jongwon.realworld.domain.member.MemberRegisterRequest;
@@ -8,10 +12,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
-
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
 class MemberApiTest extends IntegrationTest {
 
@@ -98,7 +98,7 @@ class MemberApiTest extends IntegrationTest {
     // RequestBody 준비 및 api 실행
     MemberInfoUpdateRequest memberInfoUpdateRequest =
         new MemberInfoUpdateRequest(
-            null, null, null, "https://i.stack.imgur.com/xHWG8.jpg", "My name is jongwon");
+            member.getEmail().getAddress(), member.getUsername(), "hwapyeong", "https://i.stack.imgur.com/xHWG8.jpg", "My name is jongwon");
     String requestJson = objectMapper.writeValueAsString(memberInfoUpdateRequest);
     MvcTestResult result =
         mvcTester

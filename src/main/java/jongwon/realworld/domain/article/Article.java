@@ -1,6 +1,12 @@
 package jongwon.realworld.domain.article;
 
+import static java.util.Objects.requireNonNull;
+import static org.springframework.util.Assert.state;
+
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import jongwon.realworld.domain.AbstractEntity;
 import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.member.Member;
@@ -8,13 +14,6 @@ import jongwon.realworld.domain.tag.Tag;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
-
-import static java.util.Objects.requireNonNull;
-import static org.springframework.util.Assert.state;
 
 @Entity
 @Getter
@@ -40,7 +39,7 @@ public class Article extends AbstractEntity {
   @JoinTable(
       name = "article_favorite",
       joinColumns = @JoinColumn(name = "article_id"),
-      inverseJoinColumns = @JoinColumn(name = "memder_id"))
+      inverseJoinColumns = @JoinColumn(name = "member_id"))
   private Set<Member> favorites = new HashSet<>();
 
   public Article(String title, String description, String body, Member author, Set<Tag> tags) {

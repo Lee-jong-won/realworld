@@ -1,13 +1,13 @@
 package jongwon.realworld.application.article.provided;
 
+import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ArticleFavoriteManagerTest extends IntegrationTest {
 
@@ -36,7 +36,8 @@ class ArticleFavoriteManagerTest extends IntegrationTest {
   void favoriteFailAlreadyFavorited() {
     article = articleFavoriteManager.favorite(otherMember, article.getSlug().getValue());
 
-    assertThatThrownBy(() -> articleFavoriteManager.favorite(otherMember, article.getSlug().getValue()))
+    assertThatThrownBy(
+            () -> articleFavoriteManager.favorite(otherMember, article.getSlug().getValue()))
         .isInstanceOf(IllegalStateException.class);
   }
 

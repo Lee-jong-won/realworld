@@ -2,6 +2,7 @@ package jongwon.realworld.domain.member;
 
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+import java.util.Objects;
 import jongwon.realworld.domain.AbstractEntity;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -9,7 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.hibernate.annotations.NaturalId;
 
-import java.util.Objects;
+import static java.util.Objects.requireNonNull;
 
 @Entity
 @Getter
@@ -31,9 +32,9 @@ public class Member extends AbstractEntity {
       MemberRegisterRequest createRequest, PasswordEncoder passwordEncoder) {
     Member member = new Member();
 
-    member.username = Objects.requireNonNull(createRequest.username());
-    member.email = new Email(Objects.requireNonNull(createRequest.email()));
-    member.passwordHash = Objects.requireNonNull(passwordEncoder.encode(createRequest.password()));
+    member.username = requireNonNull(createRequest.username());
+    member.email = new Email(requireNonNull(createRequest.email()));
+    member.passwordHash = requireNonNull(passwordEncoder.encode(createRequest.password()));
 
     return member;
   }
@@ -44,32 +45,10 @@ public class Member extends AbstractEntity {
 
   public void updateInfo(
       MemberInfoUpdateRequest memberInfoUpdateRequest, PasswordEncoder passwordEncoder) {
-    if (memberInfoUpdateRequest.email() != null) changeEmail(memberInfoUpdateRequest.email());
-    if (memberInfoUpdateRequest.image() != null) changeImage(memberInfoUpdateRequest.image());
-    if (memberInfoUpdateRequest.bio() != null) changeBio(memberInfoUpdateRequest.bio());
-    if (memberInfoUpdateRequest.password() != null)
-      changePassword(memberInfoUpdateRequest.password(), passwordEncoder);
-    if (memberInfoUpdateRequest.username() != null)
-      changeUsername(memberInfoUpdateRequest.username());
-  }
-
-  public void changeUsername(String username) {
-    this.username = Objects.requireNonNull(username);
-  }
-
-  public void changeEmail(String email) {
-    this.email = new Email(Objects.requireNonNull(email));
-  }
-
-  public void changePassword(String password, PasswordEncoder passwordEncoder) {
-    this.passwordHash = passwordEncoder.encode(Objects.requireNonNull(password));
-  }
-
-  public void changeImage(String image) {
-    this.image = new Image(Objects.requireNonNull(image));
-  }
-
-  public void changeBio(String bio) {
-    this.bio = Objects.requireNonNull(bio);
+    this.email = new Email(requireNonNull(memberInfoUpdateRequest.email()));
+    this.passwordHash = passwordEncoder.encode(requireNonNull(memberInfoUpdateRequest.password()));
+    this.username = requireNonNull(memberInfoUpdateRequest.username());
+    this.image = memberInfoUpdateRequest.image() == null ? null : new Image(memberInfoUpdateRequest.image());
+    this.bio = memberInfoUpdateRequest.bio() == null ? null : memberInfoUpdateRequest.bio();
   }
 }

@@ -1,5 +1,8 @@
 package jongwon.realworld.adapter;
 
+import java.time.LocalDateTime;
+
+import jakarta.validation.ConstraintViolationException;
 import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.adapter.security.WrongTokenFormatException;
 import jongwon.realworld.application.member.provided.LoginFailedException;
@@ -11,14 +14,17 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import java.time.LocalDateTime;
-
 @ControllerAdvice
 public class ApiControllerAdvice {
 
   @ExceptionHandler(Exception.class)
   public ProblemDetail handleException(Exception exception) {
     return getProblemDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception);
+  }
+
+  @ExceptionHandler(ConstraintViolationException.class)
+  public ProblemDetail handleConstraintViolationException(ConstraintViolationException exception){
+    return getProblemDetail(HttpStatus.BAD_REQUEST, exception);
   }
 
   @ExceptionHandler({DuplicateEmailException.class, DuplicateSlugException.class})

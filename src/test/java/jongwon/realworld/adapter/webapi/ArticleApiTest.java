@@ -1,5 +1,9 @@
 package jongwon.realworld.adapter.webapi;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+
+import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.application.article.provided.ArticleModifyRequest;
 import jongwon.realworld.domain.article.Article;
@@ -9,11 +13,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
-
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 class ArticleApiTest extends IntegrationTest {
 

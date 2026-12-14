@@ -1,5 +1,11 @@
 package jongwon.realworld.adapter.security;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
+
+import java.util.Optional;
 import jongwon.realworld.application.member.required.MemberRepository;
 import jongwon.realworld.application.member.required.TokenProvider;
 import jongwon.realworld.domain.member.Email;
@@ -14,15 +20,8 @@ import org.springframework.core.MethodParameter;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.context.request.ServletWebRequest;
 
-import java.util.Optional;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
-
 @ExtendWith(MockitoExtension.class)
-class LoginUserArgumentResolverTest{
+class LoginUserArgumentResolverTest {
 
   @Mock MemberRepository memberRepository;
   @Mock TokenProvider tokenProvider;
@@ -47,12 +46,10 @@ class LoginUserArgumentResolverTest{
     Member member = mock(Member.class);
 
     given(tokenProvider.verifyToken("test-token")).willReturn(email);
-    given(memberRepository.findByEmail(new Email(email)))
-            .willReturn(Optional.of(member));
+    given(memberRepository.findByEmail(new Email(email))).willReturn(Optional.of(member));
 
     Object argument =
-        loginUserArgumentResolver.resolveArgument(
-            methodParameter, null, webRequest, null);
+        loginUserArgumentResolver.resolveArgument(methodParameter, null, webRequest, null);
 
     assertThat(argument).isSameAs(member);
   }
@@ -62,11 +59,11 @@ class LoginUserArgumentResolverTest{
     String email = "jongwon@hwapyeong.com";
 
     given(tokenProvider.verifyToken("test-token")).willReturn(email);
-    given(memberRepository.findByEmail(new Email(email)))
-            .willReturn(Optional.empty());
+    given(memberRepository.findByEmail(new Email(email))).willReturn(Optional.empty());
 
     assertThatThrownBy(
-            () -> loginUserArgumentResolver.resolveArgument(methodParameter, null, webRequest, null))
-            .isInstanceOf(IllegalArgumentException.class);
+            () ->
+                loginUserArgumentResolver.resolveArgument(methodParameter, null, webRequest, null))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 }
