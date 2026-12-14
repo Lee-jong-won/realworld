@@ -14,6 +14,8 @@ import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 class ArticleRegisterTest extends IntegrationTest {
 
   @BeforeEach
@@ -24,10 +26,11 @@ class ArticleRegisterTest extends IntegrationTest {
 
   @Test
   void write() {
-    Article article =
-        articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
+    Article article1 = articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
+    Article article2 = articleRegister.write(member, new ArticleCreateRequest("jongwon is great student", "description1", "body1", null));
 
-    assertThat(article.getId()).isNotNull();
+    assertThat(article1.getId()).isNotNull();
+    assertThat(article2.getId()).isNotNull();
   }
 
   @Test
