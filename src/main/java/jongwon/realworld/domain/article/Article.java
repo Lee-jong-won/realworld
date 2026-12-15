@@ -3,7 +3,10 @@ package jongwon.realworld.domain.article;
 import static java.util.Objects.requireNonNull;
 import static org.springframework.util.Assert.state;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -23,24 +26,13 @@ public class Article extends AbstractEntity {
   @Embedded private Slug slug;
   private String title;
   private String description;
-  @Lob private String body;
+  private String body;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  private Member author;
+  @ManyToOne private Member author;
 
-  @ManyToMany
-  @JoinTable(
-      name = "article_tag",
-      joinColumns = @JoinColumn(name = "article_id"),
-      inverseJoinColumns = @JoinColumn(name = "tag_id"))
-  private Set<Tag> tags = new HashSet<>();
+  @ManyToMany private Set<Tag> tags = new HashSet<>();
 
-  @ManyToMany
-  @JoinTable(
-      name = "article_favorite",
-      joinColumns = @JoinColumn(name = "article_id"),
-      inverseJoinColumns = @JoinColumn(name = "member_id"))
-  private Set<Member> favorites = new HashSet<>();
+  @ManyToMany private Set<Member> favorites = new HashSet<>();
 
   public Article(String title, String description, String body, Member author, Set<Tag> tags) {
     this.title = requireNonNull(title);
@@ -49,9 +41,6 @@ public class Article extends AbstractEntity {
     this.body = requireNonNull(body);
     this.author = requireNonNull(author);
     this.tags.addAll(tags);
-
-    this.createdAt = LocalDateTime.now();
-    this.modifiedAt = LocalDateTime.now();
   }
 
   public void updateArticle(String title, String description, String body) {

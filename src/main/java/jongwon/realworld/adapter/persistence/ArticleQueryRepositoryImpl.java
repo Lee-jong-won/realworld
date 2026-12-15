@@ -1,13 +1,15 @@
 package jongwon.realworld.adapter.persistence;
 
+import com.querydsl.core.Tuple;
 import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.BooleanExpression;
+import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
-import jongwon.realworld.application.article.required.query.ArticleSummary;
-import jongwon.realworld.application.article.required.query.QArticleView;
+import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.QArticle;
 import jongwon.realworld.domain.follow.QFollow;
@@ -62,32 +64,90 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
   }
 
   @Override
-  public Optional<ArticleSummary> findDetailBySlug(String slug, Long viewerId) {
-    QArticleView view = QArticleView.articleView;
+  public Optional<ArticleView> findArticleViewBySlug(String slug, Long viewerId) {
     QArticle article = QArticle.article;
-    QMember favoriteMember = new QMember("favoriteMember");
-    QFollow follow = QFollow.follow;
+    QMember author = new QMember("author");
+    QTag tag = new QTag("tag");
 
-    return Optional.ofNullable(
-            jpaQueryFactory
-                    .select(Projections.constructor(
-                            ArticleSummary.class,
-                            view,
-                            favoriteMember.id.isNotNull(),
-                            follow.id.isNotNull()
-                    ))
-                    .from(view)
-                    .join(article).on(article.id.eq(view.id))
-                    .leftJoin(article.favorites, favoriteMember)
-                    .on(favoriteMember.id.eq(viewerId))
-                    .leftJoin(follow)
-                    .on(
-                            follow.follower.id.eq(viewerId),
-                            follow.followee.id.eq(view.authorId)
-                    )
-                    .where(view.slug.eq(slug))
-                    .fetchOne()
-    );
+    QArticle favoriteArticle = new QArticle("favoriteArticle");
+    QMember favoriteMember = new QMember("favoriteMember");
+    QFollow follow = new QFollow("viewerFollow");
+
+    var favoritesCount = JPAExpressions
+            .select(favoriteMember.id.count())
+            .from(favoriteArticle)
+            .join(favoriteArticle.favorites, favoriteMember)
+            .where(favoriteArticle.id.eq(article.id));
+
+    var favorited = JPAExpressions
+            .selectOne()
+            .from(favoriteArticle)
+            .join(favoriteArticle.favorites, favoriteMember)
+            .where(
+                    favoriteArticle.id.eq(article.id),
+                    favoriteMember.id.eq(viewerId)
+            )
+            .exists();
+
+    var following = JPAExpressions
+            .selectOne()
+            .from(follow)
+            .where(
+                    follow.follower.id.eq(viewerId),
+                    follow.followee.id.eq(author.id)
+            )
+            .exists();
+
+    List<Tuple> rows = jpaQueryFactory
+            .select(
+                    article.slug.value,
+                    article.title,
+                    article.description,
+                    article.body,
+                    article.createdAt,
+                    article.modifiedAt,
+                    author.username,
+                    author.bio,
+                    author.image.url,
+                    favoritesCount,
+                    favorited,
+                    following,
+                    tag.name
+            )
+            .from(article)
+            .join(article.author, author)
+            .leftJoin(article.tags, tag)
+            .where(article.slug.value.eq(slug))
+            .orderBy(tag.name.asc())
+            .fetch();
+
+    if (rows.isEmpty()) {
+      return Optional.empty();
+    }
+
+    List<String> tags = rows.stream()
+            .map(row -> row.get(tag.name))
+            .filter(Objects::nonNull)
+            .distinct()
+            .toList();
+
+    Tuple first = rows.getFirst();
+
+    return Optional.of(new ArticleView(
+            first.get(article.slug.value),
+            first.get(article.title),
+            first.get(article.description),
+            first.get(article.body),
+            tags,
+            first.get(article.createdAt),
+            first.get(article.modifiedAt),
+            first.get(favorited),
+            first.get(favoritesCount),
+            first.get(author.username),
+            first.get(author.bio),
+            first.get(author.image.url),
+            first.get(following)
+    ));
   }
 
   private BooleanExpression tagNameEq(String tagName) {

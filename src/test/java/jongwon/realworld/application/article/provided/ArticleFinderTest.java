@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 
-import jongwon.realworld.application.article.required.query.ArticleSummary;
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.support.IntegrationTest;
@@ -32,22 +31,29 @@ class ArticleFinderTest extends IntegrationTest {
   }
 
   @Test
-  void findDetailBySlug(){
-    ArticleSummary articleSummary = articleFinder.findDetailBySlug("hello-spring", member.getId());
+  void findBySlug(){
+    Article article = articleFinder.findBySlug("hello-spring");
+  }
+
+  @Test
+  void findDetailBySlug() {
+
+    ArticleView articleView = articleFinder.findArticleViewBySlug("hello-spring", member.getId());
 
     // articleView 정보 검증
-    ArticleView articleView = articleSummary.articleView();
+    assertThat(articleView.slug()).isEqualTo("hello-spring");
+    assertThat(articleView.title()).isEqualTo("Hello Spring");
+    assertThat(articleView.body()).isEqualTo("article body");
+    assertThat(articleView.favoritesCount()).isEqualTo(2);
 
-    assertThat(articleView.getSlug()).isEqualTo("hello-spring");
-    assertThat(articleView.getTitle()).isEqualTo("Hello Spring");
-    assertThat(articleView.getBody()).isEqualTo("article body");
-    assertThat(articleView.getFavoritesCount()).isEqualTo(2);
-
-    assertThat(articleView.getAuthorName()).isEqualTo("jongwon");
-    assertThat(articleView.getBio()).isEqualTo(null);
+    assertThat(articleView.authorName()).isEqualTo("jongwon");
+    assertThat(articleView.bio()).isEqualTo(null);
 
     // 개인화 데이터 검증
-    assertThat(articleSummary.favorited()).isTrue();
-    assertThat(articleSummary.following()).isFalse();
+    assertThat(articleView.favorited()).isTrue();
+    assertThat(articleView.following()).isFalse();
   }
+
+
+
 }

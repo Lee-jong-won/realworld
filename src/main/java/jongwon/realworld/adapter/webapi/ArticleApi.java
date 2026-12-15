@@ -6,6 +6,7 @@ import jongwon.realworld.adapter.security.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
 import jongwon.realworld.application.article.provided.*;
+import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequiredArgsConstructor
 public class ArticleApi {
-  // OSIV
 
   private final FollowFinder followFinder;
   private final ArticleRegister articleRegister;
@@ -25,8 +25,7 @@ public class ArticleApi {
 
   @GetMapping("/api/articles/{slug}")
   public ArticleResponse getArticle(@LoginMember Member loginMember, @PathVariable String slug) {
-    Article article = articleFinder.findBySlug(slug);
-    return createArticleResponse(loginMember, article);
+    return ArticleResponse.of(articleFinder.findArticleViewBySlug(slug, loginMember.getId()));
   }
 
   @GetMapping("/api/articles/feed")
@@ -98,8 +97,7 @@ public class ArticleApi {
 
   private ArticleResponse createArticleResponse(Member loginMember, Article article) {
     Member author = article.getAuthor();
-    boolean following =
-        followFinder.findFollow(loginMember.getId(), author.getId()).isPresent();
+    boolean following = followFinder.findFollow(loginMember.getId(), author.getId()).isPresent();
     boolean favorited = article.isFavorited(loginMember);
     return ArticleResponse.of(article, favorited, following);
   }

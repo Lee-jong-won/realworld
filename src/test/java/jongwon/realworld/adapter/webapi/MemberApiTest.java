@@ -98,7 +98,11 @@ class MemberApiTest extends IntegrationTest {
     // RequestBody 준비 및 api 실행
     MemberInfoUpdateRequest memberInfoUpdateRequest =
         new MemberInfoUpdateRequest(
-            member.getEmail().getAddress(), member.getUsername(), "hwapyeong", "https://i.stack.imgur.com/xHWG8.jpg", "My name is jongwon");
+            member.getEmail().getAddress(),
+            member.getUsername(),
+            "hwapyeong",
+            "https://i.stack.imgur.com/xHWG8.jpg",
+            "My name is jongwon");
     String requestJson = objectMapper.writeValueAsString(memberInfoUpdateRequest);
     MvcTestResult result =
         mvcTester

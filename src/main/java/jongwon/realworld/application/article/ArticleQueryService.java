@@ -4,15 +4,13 @@ import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.ArticleRepository;
-import jongwon.realworld.application.article.required.query.ArticleSummary;
+import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.Slug;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import static org.eclipse.jdt.internal.compiler.problem.ProblemSeverities.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -30,10 +28,10 @@ public class ArticleQueryService implements ArticleFinder {
   }
 
   @Override
-  public ArticleSummary findDetailBySlug(String slug, Long viewerId) {
+  public ArticleView findArticleViewBySlug(String slug, Long viewerId) {
     return articleQueryRepository
-            .findDetailBySlug(slug, viewerId)
-            .orElseThrow(() -> new IllegalArgumentException("Article을 찾을 수 없습니다 Slug : " + slug));
+        .findArticleViewBySlug(slug, viewerId)
+        .orElseThrow(() -> new IllegalArgumentException("Article을 찾을 수 없습니다 Slug : " + slug));
   }
 
   @Override

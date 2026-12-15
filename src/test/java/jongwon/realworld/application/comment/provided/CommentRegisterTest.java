@@ -36,11 +36,12 @@ class CommentRegisterTest extends IntegrationTest {
   }
 
   @Test
-  void addCommentFailInvalidRequestValue(){
-    assertThatThrownBy(() -> commentRegister.add(
-            otherMember,
-            article.getSlug().getValue(),
-            new CommentCreateRequest(null))).isInstanceOf(ConstraintViolationException.class);
+  void addCommentFailInvalidRequestValue() {
+    assertThatThrownBy(
+            () ->
+                commentRegister.add(
+                    otherMember, article.getSlug().getValue(), new CommentCreateRequest(null)))
+        .isInstanceOf(ConstraintViolationException.class);
   }
 
   @Test

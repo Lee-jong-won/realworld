@@ -14,7 +14,8 @@ class ArticleTest {
   void updateArticle() {
     Article article = createArticle();
 
-    article.updateArticle("Did you train your dragon?", article.getDescription(), article.getBody());
+    article.updateArticle(
+        "Did you train your dragon?", article.getDescription(), article.getBody());
 
     assertThat(article.getSlug()).isEqualTo(Slug.from("did-you-train-your-dragon?"));
     assertThat(article.getTitle()).isEqualTo("Did you train your dragon?");

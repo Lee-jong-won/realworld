@@ -1,7 +1,5 @@
 package jongwon.realworld.domain;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import java.time.LocalDateTime;
@@ -13,13 +11,16 @@ import org.hibernate.proxy.HibernateProxy;
 @MappedSuperclass
 @ToString
 @Getter
-public class AbstractEntity {
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  protected Long id;
+public abstract class AbstractEntity {
+  @Id protected Long id;
 
   protected LocalDateTime createdAt;
   protected LocalDateTime modifiedAt;
+
+  protected AbstractEntity() {
+    this.createdAt = LocalDateTime.now();
+    this.modifiedAt = LocalDateTime.now();
+  }
 
   @Override
   public final boolean equals(Object o) {

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence/orm https://jakarta.ee/xml/ns/persistence/orm/orm_3_2.xsd"
+                 version="3.2">
+    <!-- Supplement annotations with the column and constraint definitions in schema.sql. -->
+    <mapped-superclass class="jongwon.realworld.domain.AbstractEntity" access="FIELD">
+        <attributes>
+            <id name="id">
+                <column name="id"/>
+                <generated-value strategy="IDENTITY"/>
+            </id>
+            <basic name="createdAt">
+                <column name="created_at" nullable="false" second-precision="6"/>
+            </basic>
+            <basic name="modifiedAt">
+                <column name="modified_at" nullable="false" second-precision="6"/>
+            </basic>
+        </attributes>
+    </mapped-superclass>
+
+    <entity class="jongwon.realworld.domain.member.Member" access="FIELD">
+        <table name="member">
+            <unique-constraint name="uk_member_address">
+                <column-name>address</column-name>
+            </unique-constraint>
+        </table>
+        <attributes>
+            <basic name="passwordHash">
+                <column name="password_hash" nullable="false" length="255"/>
+            </basic>
+            <basic name="username">
+                <column name="username" nullable="false" length="255"/>
+            </basic>
+            <basic name="bio">
+                <column name="bio" length="255"/>
+            </basic>
+            <embedded name="email">
+                <attribute-override name="address">
+                    <column name="address" nullable="false" length="255"/>
+                </attribute-override>
+            </embedded>
+            <embedded name="image">
+                <attribute-override name="url">
+                    <column name="url" length="255"/>
+                </attribute-override>
+            </embedded>
+        </attributes>
+    </entity>
+
+    <entity class="jongwon.realworld.domain.tag.Tag" access="FIELD">
+        <table name="tag">
+            <unique-constraint name="uk_tag_name">
+                <column-name>name</column-name>
+            </unique-constraint>
+        </table>
+        <attributes>
+            <basic name="name">
+                <column name="name" nullable="false" unique="false" length="255"/>
+            </basic>
+        </attributes>
+    </entity>
+
+    <entity class="jongwon.realworld.domain.article.Article" access="FIELD">
+        <table name="article">
+            <unique-constraint name="uk_article_slug">
+                <column-name>slug</column-name>
+            </unique-constraint>
+        </table>
+        <attributes>
+            <basic name="title">
+                <column name="title" nullable="false" length="255"/>
+            </basic>
+            <basic name="description">
+                <column name="description" nullable="false" length="255"/>
+            </basic>
+            <basic name="body">
+                <column name="body" nullable="false" column-definition="TEXT"/>
+            </basic>
+            <many-to-one name="author" fetch="LAZY" optional="false">
+                <join-column name="author_id" referenced-column-name="id" nullable="false"/>
+                <foreign-key name="fk_article_author"/>
+            </many-to-one>
+            <many-to-many name="tags" fetch="LAZY">
+                <!-- Hibernate generates the composite primary key for this Set association. -->
+                <join-table name="article_tag">
+                    <join-column name="article_id" referenced-column-name="id" nullable="false"/>
+                    <foreign-key name="fk_article_tag_article"/>
+                    <inverse-join-column name="tag_id" referenced-column-name="id" nullable="false"/>
+                    <inverse-foreign-key name="fk_article_tag_tag"/>
+                </join-table>
+            </many-to-many>
+            <many-to-many name="favorites" fetch="LAZY">
+                <join-table name="article_favorite">
+                    <join-column name="article_id" referenced-column-name="id" nullable="false"/>
+                    <foreign-key name="fk_article_favorite_article"/>
+                    <inverse-join-column name="member_id" referenced-column-name="id" nullable="false"/>
+                    <inverse-foreign-key name="fk_article_favorite_member"/>
+                </join-table>
+            </many-to-many>
+            <embedded name="slug">
+                <attribute-override name="value">
+                    <column name="slug" nullable="false" unique="false" length="255"/>
+                </attribute-override>
+            </embedded>
+        </attributes>
+    </entity>
+
+    <entity class="jongwon.realworld.domain.comment.Comment" access="FIELD">
+        <table name="comment"/>
+        <attributes>
+            <basic name="body">
+                <column name="body" nullable="false" length="255"/>
+            </basic>
+            <many-to-one name="article" fetch="LAZY" optional="false">
+                <join-column name="article_id" referenced-column-name="id" nullable="false"/>
+                <foreign-key name="fk_comment_article"/>
+            </many-to-one>
+            <many-to-one name="author" fetch="LAZY" optional="false">
+                <join-column name="author_id" referenced-column-name="id" nullable="false"/>
+                <foreign-key name="fk_comment_author"/>
+            </many-to-one>
+        </attributes>
+    </entity>
+
+    <entity class="jongwon.realworld.domain.follow.Follow" access="FIELD">
+        <table name="follow">
+            <unique-constraint name="UK_FOLLOWER_ID_FOLLOWEE_ID">
+                <column-name>follower_id</column-name>
+                <column-name>followee_id</column-name>
+            </unique-constraint>
+        </table>
+        <attributes>
+            <many-to-one name="follower" fetch="LAZY" optional="false">
+                <join-column name="follower_id" referenced-column-name="id" nullable="false"/>
+                <foreign-key name="fk_follow_follower"/>
+            </many-to-one>
+            <many-to-one name="followee" fetch="LAZY" optional="false">
+                <join-column name="followee_id" referenced-column-name="id" nullable="false"/>
+                <foreign-key name="fk_follow_followee"/>
+            </many-to-one>
+        </attributes>
+    </entity>
+</entity-mappings>

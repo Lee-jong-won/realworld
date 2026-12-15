@@ -46,12 +46,12 @@ public class MemberModifyService implements MemberRegister {
   }
 
   private void checkDuplicateEmailForUpdate(String email, String requestedEmail) {
-    if(!email.equals(requestedEmail)){
+    if (!email.equals(requestedEmail)) {
       checkDuplicateEmail(requestedEmail);
     }
   }
 
-  private void checkDuplicateEmail(String email){
+  private void checkDuplicateEmail(String email) {
     if (memberRepository.findByEmail(new Email(email)).isPresent())
       throw new DuplicateEmailException("이미 사용중인 이메일입니다: " + email);
   }

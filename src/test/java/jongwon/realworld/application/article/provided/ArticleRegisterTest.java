@@ -14,8 +14,6 @@ import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 class ArticleRegisterTest extends IntegrationTest {
 
   @BeforeEach
@@ -26,8 +24,12 @@ class ArticleRegisterTest extends IntegrationTest {
 
   @Test
   void write() {
-    Article article1 = articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
-    Article article2 = articleRegister.write(member, new ArticleCreateRequest("jongwon is great student", "description1", "body1", null));
+    Article article1 =
+        articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
+    Article article2 =
+        articleRegister.write(
+            member,
+            new ArticleCreateRequest("jongwon is great student", "description1", "body1", null));
 
     assertThat(article1.getId()).isNotNull();
     assertThat(article2.getId()).isNotNull();
@@ -53,7 +55,8 @@ class ArticleRegisterTest extends IntegrationTest {
         articleRegister.modify(
             member,
             article.getSlug().getValue(),
-            new ArticleModifyRequest("How to train jongwon", article.getDescription(), article.getBody()));
+            new ArticleModifyRequest(
+                "How to train jongwon", article.getDescription(), article.getBody()));
 
     assertThat(article.getSlug()).isEqualTo(new Slug("how-to-train-jongwon"));
     assertThat(article.getTitle()).isEqualTo("How to train jongwon");
@@ -72,7 +75,8 @@ class ArticleRegisterTest extends IntegrationTest {
                 articleRegister.modify(
                     otherMember,
                     article.getSlug().getValue(),
-                    new ArticleModifyRequest("How to train jongwon", article.getDescription(), article.getBody())))
+                    new ArticleModifyRequest(
+                        "How to train jongwon", article.getDescription(), article.getBody())))
         .isInstanceOf(InvalidAuthorException.class);
   }
 
@@ -88,20 +92,21 @@ class ArticleRegisterTest extends IntegrationTest {
                 articleRegister.modify(
                     member,
                     article1.getSlug().getValue(),
-                    new ArticleModifyRequest(article2.getTitle(), article1.getDescription(), article2.getBody())))
+                    new ArticleModifyRequest(
+                        article2.getTitle(), article1.getDescription(), article2.getBody())))
         .isInstanceOf(DuplicateSlugException.class);
   }
 
   @Test
-  void modifyFailInvalidRequestValue(){
+  void modifyFailInvalidRequestValue() {
     Article article =
-            articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
+        articleRegister.write(member, createArticleCreateRequest("How to train dragon"));
 
     assertThatThrownBy(
             () ->
-                    articleRegister.modify(member,
-                            "how-to-train-dragon", new ArticleModifyRequest(null, null, null))
-    ).isInstanceOf(ConstraintViolationException.class);
+                articleRegister.modify(
+                    member, "how-to-train-dragon", new ArticleModifyRequest(null, null, null)))
+        .isInstanceOf(ConstraintViolationException.class);
   }
 
   @Test

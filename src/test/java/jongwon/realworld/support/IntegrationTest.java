@@ -13,6 +13,7 @@ import jongwon.realworld.application.article.provided.ArticleRegister;
 import jongwon.realworld.application.comment.provided.CommentCreateRequest;
 import jongwon.realworld.application.comment.provided.CommentFinder;
 import jongwon.realworld.application.comment.provided.CommentRegister;
+import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.application.follow.provided.FollowRegister;
 import jongwon.realworld.application.member.provided.LoginResult;
 import jongwon.realworld.application.member.provided.MemberAuthenticator;
@@ -50,6 +51,7 @@ public abstract class IntegrationTest {
   @Autowired protected ArticleFinder articleFinder;
 
   @Autowired protected FollowRegister followRegister;
+  @Autowired protected FollowFinder followFinder;
 
   @Autowired protected CommentRegister commentRegister;
   @Autowired protected CommentFinder commentFinder;
@@ -94,7 +96,10 @@ public abstract class IntegrationTest {
     articleRegister.write(
         member,
         new ArticleCreateRequest(
-            "Hello Spring", "description", "article body", List.of("AngularJs", "reactJs", "nodeJs")));
+            "Hello Spring",
+            "description",
+            "article body",
+            List.of("AngularJs", "reactJs", "nodeJs")));
     commentRegister.add(otherMember, "hello-spring", new CommentCreateRequest("GOOD"));
     commentRegister.add(otherMember, "hello-spring", new CommentCreateRequest("GOOD2"));
 

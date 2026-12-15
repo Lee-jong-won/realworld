@@ -3,11 +3,8 @@ package jongwon.realworld.domain.comment;
 import static java.util.Objects.requireNonNull;
 import static org.springframework.util.Assert.state;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
-import java.time.LocalDateTime;
 import jongwon.realworld.domain.AbstractEntity;
 import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.article.Article;
@@ -25,22 +22,16 @@ import lombok.ToString;
     exclude = {"article", "author"})
 public class Comment extends AbstractEntity {
 
-  @Column(nullable = false)
   private String body;
 
-  @ManyToOne(optional = false, fetch = FetchType.LAZY)
-  private Article article;
+  @ManyToOne private Article article;
 
-  @ManyToOne(optional = false, fetch = FetchType.LAZY)
-  private Member author;
+  @ManyToOne private Member author;
 
   public Comment(String body, Article article, Member author) {
     this.body = requireNonNull(body);
     this.article = requireNonNull(article);
     this.author = requireNonNull(author);
-
-    this.createdAt = LocalDateTime.now();
-    this.modifiedAt = LocalDateTime.now();
   }
 
   public void ensureAuthor(Member target) {

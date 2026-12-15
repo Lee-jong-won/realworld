@@ -1,6 +1,7 @@
 package jongwon.realworld.domain.follow;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 import jongwon.realworld.domain.AbstractEntity;
 import jongwon.realworld.domain.member.Member;
 import lombok.AccessLevel;
@@ -15,19 +16,11 @@ import org.springframework.util.Assert;
 @ToString(
     callSuper = true,
     exclude = {"follower", "followee"})
-@Table(
-    uniqueConstraints = {
-      @UniqueConstraint(
-          name = "UK_FOLLOWER_ID_FOLLOWEE_ID",
-          columnNames = {"follower_id", "followee_id"})
-    })
 public class Follow extends AbstractEntity {
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  private Member follower;
+  @ManyToOne private Member follower;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  private Member followee;
+  @ManyToOne private Member followee;
 
   public Follow(Member follower, Member followee) {
     Assert.state(!follower.equals(followee), "자기 자신을 팔로우 할 수 없습니다");

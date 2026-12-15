@@ -1,6 +1,5 @@
 package jongwon.realworld.domain.article;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.Locale;
 import java.util.Objects;
@@ -16,7 +15,6 @@ public final class Slug {
 
   private static final Pattern SLUG_PATTERN = Pattern.compile("^[a-z0-9]+(?:-[a-z0-9]+)*$");
 
-  @Column(name = "slug", unique = true)
   private final String value;
 
   public Slug(String value) {

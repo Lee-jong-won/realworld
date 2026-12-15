@@ -1,16 +1,15 @@
 package jongwon.realworld.domain.member;
 
+import static java.util.Objects.requireNonNull;
+
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
-import java.util.Objects;
 import jongwon.realworld.domain.AbstractEntity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.hibernate.annotations.NaturalId;
-
-import static java.util.Objects.requireNonNull;
 
 @Entity
 @Getter
@@ -48,7 +47,8 @@ public class Member extends AbstractEntity {
     this.email = new Email(requireNonNull(memberInfoUpdateRequest.email()));
     this.passwordHash = passwordEncoder.encode(requireNonNull(memberInfoUpdateRequest.password()));
     this.username = requireNonNull(memberInfoUpdateRequest.username());
-    this.image = memberInfoUpdateRequest.image() == null ? null : new Image(memberInfoUpdateRequest.image());
+    this.image =
+        memberInfoUpdateRequest.image() == null ? null : new Image(memberInfoUpdateRequest.image());
     this.bio = memberInfoUpdateRequest.bio() == null ? null : memberInfoUpdateRequest.bio();
   }
 }

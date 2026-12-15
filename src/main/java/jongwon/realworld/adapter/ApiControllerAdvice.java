@@ -1,8 +1,7 @@
 package jongwon.realworld.adapter;
 
-import java.time.LocalDateTime;
-
 import jakarta.validation.ConstraintViolationException;
+import java.time.LocalDateTime;
 import jongwon.realworld.adapter.security.ExpiredTokenException;
 import jongwon.realworld.adapter.security.WrongTokenFormatException;
 import jongwon.realworld.application.member.provided.LoginFailedException;
@@ -23,7 +22,7 @@ public class ApiControllerAdvice {
   }
 
   @ExceptionHandler(ConstraintViolationException.class)
-  public ProblemDetail handleConstraintViolationException(ConstraintViolationException exception){
+  public ProblemDetail handleConstraintViolationException(ConstraintViolationException exception) {
     return getProblemDetail(HttpStatus.BAD_REQUEST, exception);
   }
 

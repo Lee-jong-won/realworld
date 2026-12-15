@@ -62,10 +62,10 @@ class MemberRegisterTest extends IntegrationTest {
             member.getId(),
             new MemberInfoUpdateRequest(
                 member.getEmail().getAddress(),
-                    member.getUsername(),
-                    "hwaypeong",
-                    "https://i.stack.imgur.com/xHWG8.jpg",
-                    "안녕하세요, 이종원이라고 합니다"));
+                member.getUsername(),
+                "hwaypeong",
+                "https://i.stack.imgur.com/xHWG8.jpg",
+                "안녕하세요, 이종원이라고 합니다"));
     entityManager.flush();
     entityManager.clear();
 
@@ -76,7 +76,8 @@ class MemberRegisterTest extends IntegrationTest {
   @Test
   void updateInfoFailDuplicateEmail() {
     Member member = memberRegister.register(createMemberRegisterRequest("jongwon@hwapyeong.com"));
-    Member otherMember = memberRegister.register(createMemberRegisterRequest("doori@hwapyeong.com"));
+    Member otherMember =
+        memberRegister.register(createMemberRegisterRequest("doori@hwapyeong.com"));
 
     entityManager.flush();
     entityManager.clear();
@@ -98,13 +99,10 @@ class MemberRegisterTest extends IntegrationTest {
   void updateInfoFailInvalidRequestValue() {
     Member member = memberRegister.register(createMemberRegisterRequest("jongwon@hwapyeong.com"));
 
-    assertThatThrownBy(() ->
-            memberRegister.updateInfo(member.getId(),
-            new MemberInfoUpdateRequest(null, null, null, null, null))).
-            isInstanceOf(ConstraintViolationException.class);
+    assertThatThrownBy(
+            () ->
+                memberRegister.updateInfo(
+                    member.getId(), new MemberInfoUpdateRequest(null, null, null, null, null)))
+        .isInstanceOf(ConstraintViolationException.class);
   }
-
-
-
-
 }
