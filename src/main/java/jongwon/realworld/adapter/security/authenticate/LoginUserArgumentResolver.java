@@ -1,6 +1,6 @@
-package jongwon.realworld.adapter.security;
+package jongwon.realworld.adapter.security.authenticate;
 
-import static jongwon.realworld.adapter.security.TokenExtractor.extractToken;
+import static jongwon.realworld.adapter.security.authenticate.TokenExtractor.extractToken;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jongwon.realworld.application.member.required.MemberRepository;

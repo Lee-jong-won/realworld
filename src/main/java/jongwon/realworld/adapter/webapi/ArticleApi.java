@@ -2,11 +2,10 @@ package jongwon.realworld.adapter.webapi;
 
 import java.util.ArrayList;
 import java.util.List;
-import jongwon.realworld.adapter.security.LoginMember;
+import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
 import jongwon.realworld.application.article.provided.*;
-import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;

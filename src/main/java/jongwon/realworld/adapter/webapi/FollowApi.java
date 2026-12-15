@@ -1,6 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
-import jongwon.realworld.adapter.security.LoginMember;
+import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ProfileResponse;
 import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.application.follow.provided.FollowRegister;

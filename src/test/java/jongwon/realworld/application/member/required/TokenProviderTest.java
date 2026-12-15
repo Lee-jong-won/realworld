@@ -3,9 +3,9 @@ package jongwon.realworld.application.member.required;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import jongwon.realworld.adapter.security.ExpiredTokenException;
-import jongwon.realworld.adapter.security.JwtTokenProvider;
-import jongwon.realworld.adapter.security.WrongTokenFormatException;
+import jongwon.realworld.adapter.security.authenticate.ExpiredTokenException;
+import jongwon.realworld.adapter.security.authenticate.JwtTokenProvider;
+import jongwon.realworld.adapter.security.authenticate.WrongTokenFormatException;
 import org.junit.jupiter.api.Test;
 
 class TokenProviderTest {

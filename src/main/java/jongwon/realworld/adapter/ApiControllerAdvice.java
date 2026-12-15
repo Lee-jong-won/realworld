@@ -2,8 +2,8 @@ package jongwon.realworld.adapter;
 
 import jakarta.validation.ConstraintViolationException;
 import java.time.LocalDateTime;
-import jongwon.realworld.adapter.security.ExpiredTokenException;
-import jongwon.realworld.adapter.security.WrongTokenFormatException;
+import jongwon.realworld.adapter.security.authenticate.ExpiredTokenException;
+import jongwon.realworld.adapter.security.authenticate.WrongTokenFormatException;
 import jongwon.realworld.application.member.provided.LoginFailedException;
 import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.article.DuplicateSlugException;

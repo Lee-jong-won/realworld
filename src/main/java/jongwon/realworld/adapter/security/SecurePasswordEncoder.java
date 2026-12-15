@@ -1,9 +1,11 @@
 package jongwon.realworld.adapter.security;
 
 import jongwon.realworld.domain.member.PasswordEncoder;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("!local")
 public class SecurePasswordEncoder implements PasswordEncoder {
 
   private final org.springframework.security.crypto.password.PasswordEncoder bCryptPasswordEncoder;

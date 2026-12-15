@@ -1,6 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
-import jongwon.realworld.adapter.security.LoginMember;
+import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.MemberResponse;
 import jongwon.realworld.application.member.provided.LoginResult;
 import jongwon.realworld.application.member.provided.MemberAuthenticator;

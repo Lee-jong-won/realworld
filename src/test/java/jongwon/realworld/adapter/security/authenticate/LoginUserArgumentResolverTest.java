@@ -1,4 +1,4 @@
-package jongwon.realworld.adapter.security;
+package jongwon.realworld.adapter.security.authenticate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -6,6 +6,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 
 import java.util.Optional;
+
 import jongwon.realworld.application.member.required.MemberRepository;
 import jongwon.realworld.application.member.required.TokenProvider;
 import jongwon.realworld.domain.member.Email;
@@ -28,7 +29,8 @@ class LoginUserArgumentResolverTest {
 
   @Mock MethodParameter methodParameter;
 
-  @InjectMocks LoginUserArgumentResolver loginUserArgumentResolver;
+  @InjectMocks
+  LoginUserArgumentResolver loginUserArgumentResolver;
 
   private MockHttpServletRequest request;
   private ServletWebRequest webRequest;

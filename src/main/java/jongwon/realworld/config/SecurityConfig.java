@@ -1,7 +1,7 @@
 package jongwon.realworld.config;
 
 import java.util.List;
-import jongwon.realworld.adapter.security.LoginUserArgumentResolver;
+import jongwon.realworld.adapter.security.authenticate.LoginUserArgumentResolver;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

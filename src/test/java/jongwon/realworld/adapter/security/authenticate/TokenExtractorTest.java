@@ -1,4 +1,4 @@
-package jongwon.realworld.adapter.security;
+package jongwon.realworld.adapter.security.authenticate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

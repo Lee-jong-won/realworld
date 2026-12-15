@@ -1,4 +1,4 @@
-package jongwon.realworld.adapter.security;
+package jongwon.realworld.adapter.security.authenticate;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

@@ -2,7 +2,7 @@ package jongwon.realworld.adapter.webapi;
 
 import java.util.ArrayList;
 import java.util.List;
-import jongwon.realworld.adapter.security.LoginMember;
+import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.CommentResponse;
 import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.comment.provided.CommentCreateRequest;
