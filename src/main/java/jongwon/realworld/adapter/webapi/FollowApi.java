@@ -21,10 +21,7 @@ public class FollowApi {
   @GetMapping("/api/profiles/{username}")
   public ProfileResponse getProfile(
       @LoginMember Member member, @PathVariable("username") String username) {
-    Member targetMember = memberFinder.findByUsername(username);
-    boolean following =
-        followFinder.findFollow(member.getUsername(), targetMember.getUsername()).isPresent();
-    return ProfileResponse.of(targetMember, following);
+    return ProfileResponse.of(memberFinder.findMemberViewByUsername(username, member.getId()));
   }
 
   @PostMapping("/api/profiles/{username}/follow")

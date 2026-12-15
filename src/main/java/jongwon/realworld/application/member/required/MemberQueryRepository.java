@@ -7,7 +7,6 @@ import java.util.Optional;
 
 public interface MemberQueryRepository {
 
-    Optional<MemberView> findByUsername(String username);
-
+    Optional<MemberView> findMemberViewByUsername(String username, Long viewerId);
 
 }

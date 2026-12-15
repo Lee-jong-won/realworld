@@ -20,6 +20,8 @@ class FollowApiTest extends IntegrationTest {
 
   @Test
   void getProfile() {
+    prepareFollowing();
+
     MvcTestResult result =
         mvcTester
             .get()
@@ -35,7 +37,7 @@ class FollowApiTest extends IntegrationTest {
             "$.username", value -> assertThat(value).isEqualTo(otherMember.getUsername()))
         .hasPathSatisfying("$.bio", value -> assertThat(value).isNull())
         .hasPathSatisfying("$.image", value -> assertThat(value).isNull())
-        .hasPathSatisfying("$.following", value -> assertThat(value).isEqualTo(false));
+        .hasPathSatisfying("$.following", value -> assertThat(value).isEqualTo(true));
   }
 
   @Test
