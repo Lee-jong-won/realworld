@@ -14,6 +14,4 @@ public interface CommentRepository extends Repository<Comment, Long> {
   void delete(Comment comment);
 
   List<Comment> findByArticleId(Long articleId);
-
-  void deleteAll();
 }
