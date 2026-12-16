@@ -1,12 +1,12 @@
 package jongwon.realworld.application.member.provided;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import jongwon.realworld.domain.member.MemberLoginRequest;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class MemberAuthenticatorTest extends IntegrationTest {
 

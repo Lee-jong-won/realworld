@@ -1,14 +1,15 @@
 package jongwon.realworld.application.follow.provided;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import java.util.Optional;
 import jongwon.realworld.application.follow.required.FollowRepository;
 import jongwon.realworld.domain.follow.Follow;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class FollowRegisterTest extends IntegrationTest {
 

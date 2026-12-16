@@ -1,10 +1,5 @@
 package jongwon.realworld.application.article.provided;
 
-import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
-import static org.assertj.core.api.Assertions.*;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import jakarta.validation.ConstraintViolationException;
 import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.article.Article;
@@ -13,6 +8,10 @@ import jongwon.realworld.domain.article.Slug;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ArticleRegisterTest extends IntegrationTest {
 

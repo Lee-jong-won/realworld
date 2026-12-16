@@ -1,14 +1,15 @@
 package jongwon.realworld.application.article.provided;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import java.util.List;
-
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class ArticleFinderTest extends IntegrationTest {
 
@@ -21,23 +22,12 @@ class ArticleFinderTest extends IntegrationTest {
   }
 
   @Test
-  void findFolloweeArticles() {
-    List<Article> articlesOfMemberFollowee = articleFinder.findFolloweeArticles(member, 0, 3);
-    List<Article> articlesByOtherMemberFollowee =
-        articleFinder.findFolloweeArticles(otherMember, 0, 3);
-
-    assertThat(articlesOfMemberFollowee.size()).isEqualTo(2);
-    assertThat(articlesByOtherMemberFollowee.size()).isEqualTo(0);
-  }
-
-  @Test
   void findBySlug(){
     Article article = articleFinder.findBySlug("hello-spring");
   }
 
   @Test
   void findDetailBySlug() {
-
     ArticleView articleView = articleFinder.findArticleViewBySlug("hello-spring", member.getId());
 
     // articleView 정보 검증
@@ -52,6 +42,29 @@ class ArticleFinderTest extends IntegrationTest {
     // 개인화 데이터 검증
     assertThat(articleView.favorited()).isTrue();
     assertThat(articleView.following()).isFalse();
+  }
+
+  @Test
+  void findArticleViews(){
+    List<ArticleView> articleViews = articleFinder.findArticleViews(
+            null, null, null, 0, 3, member.getId());
+    assertThat(articleViews.size()).isEqualTo(3);
+
+    articleViews = articleFinder.findArticleViews("spring", null, null, 0, 3, member.getId());
+    assertThat(articleViews.size()).isEqualTo(2);
+
+    articleViews = articleFinder.findArticleViews("spring", null, "jongwon", 0, 3, member.getId());
+    assertThat(articleViews.size()).isEqualTo(0);
+
+    articleViews = articleFinder.findArticleViews(null, null, "jongwon", 0, 3, member.getId());
+    assertThat(articleViews.size()).isEqualTo(1);
+  }
+
+  @Test
+  void findFolloweeArticleViews(){
+    List<ArticleView> articlesOfMemberFolloweeViews = articleFinder.findFolloweeArticleViews(member, 0, 3);
+
+    assertThat(articlesOfMemberFolloweeViews.size()).isEqualTo(2);
   }
 
 

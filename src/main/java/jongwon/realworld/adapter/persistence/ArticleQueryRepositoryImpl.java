@@ -1,13 +1,9 @@
 package jongwon.realworld.adapter.persistence;
 
 import com.querydsl.core.Tuple;
-import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
@@ -19,6 +15,12 @@ import jongwon.realworld.domain.tag.QTag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 @Repository
 @RequiredArgsConstructor
 public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
@@ -26,41 +28,107 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
   private final JPAQueryFactory jpaQueryFactory;
 
   @Override
-  public List<Article> findFolloweeArticles(Member follower, int offset, int limit) {
-    QFollow qFollow = QFollow.follow;
-    QArticle qArticle = QArticle.article;
+  public List<ArticleView> findArticleViews(
+      String tagName, String authorName, String favoritesName, int offset, int limit, Long viewerId) {
+    QArticle article = QArticle.article;
+    QMember author = new QMember("author");
 
-    return jpaQueryFactory
-        .select(qArticle)
-        .from(qFollow)
-        .innerJoin(qArticle)
-        .on(qArticle.author.eq(qFollow.followee))
-        .where(qFollow.follower.eq(follower))
-        .offset(offset)
-        .limit(limit)
-        .orderBy(qArticle.createdAt.desc())
-        .stream()
-        .toList();
-  }
+    QArticle favoriteArticle = new QArticle("favoriteArticle");
+    QMember favoriteMember = new QMember("favoriteMember");
+    QFollow follow = new QFollow("viewerFollow");
 
-  @Override
-  public List<Article> findArticles(
-      String tagName, String authorName, String favoritesName, int offset, int limit) {
-    QMember qMember = QMember.member;
-    QArticle qArticle = QArticle.article;
-    QTag qTag = QTag.tag;
+    var favoritesCount = JPAExpressions
+            .select(favoriteMember.id.count())
+            .from(favoriteArticle)
+            .join(favoriteArticle.favorites, favoriteMember)
+            .where(favoriteArticle.id.eq(article.id));
 
-    return jpaQueryFactory
-        .selectDistinct(qArticle)
-        .from(qArticle)
-        .leftJoin(qArticle.tags, qTag)
-        .leftJoin(qArticle.favorites, qMember)
-        .where(tagNameEq(tagName), favoritesNameEq(favoritesName), authorNameEq(authorName))
-        .offset(offset)
-        .limit(limit)
-        .orderBy(qArticle.createdAt.desc())
-        .stream()
-        .toList();
+    var favorited = JPAExpressions
+            .selectOne()
+            .from(favoriteArticle)
+            .join(favoriteArticle.favorites, favoriteMember)
+            .where(
+                    favoriteArticle.id.eq(article.id),
+                    favoriteMember.id.eq(viewerId))
+            .exists();
+
+    var following = JPAExpressions
+            .selectOne()
+            .from(follow)
+            .where(
+                    follow.follower.id.eq(viewerId),
+                    follow.followee.id.eq(author.id))
+            .exists();
+
+    // 1. 게시글 단위로 검색 및 페이징
+    List<Tuple> rows = jpaQueryFactory
+            .select(
+                    article.id,
+                    article.slug.value,
+                    article.title,
+                    article.description,
+                    article.body,
+                    article.createdAt,
+                    article.modifiedAt,
+                    author.username,
+                    author.bio,
+                    author.image.url,
+                    favoritesCount,
+                    favorited,
+                    following)
+            .from(article)
+            .join(article.author, author)
+            .where(
+                    tagNameEq(tagName),
+                    authorNameEq(authorName),
+                    favoritesNameEq(favoritesName))
+            .orderBy(article.createdAt.desc())
+            .offset(offset)
+            .limit(limit)
+            .fetch();
+
+    if (rows.isEmpty()) {
+      return List.of();
+    }
+
+    List<Long> articleIds = rows.stream()
+            .map(row -> row.get(article.id))
+            .toList();
+
+    // 2. 현재 페이지 게시글의 전체 태그 조회
+    QTag tag = new QTag("resultTag");
+
+    List<Tuple> tagRows = jpaQueryFactory
+            .select(article.id, tag.name)
+            .from(article)
+            .join(article.tags, tag)
+            .where(article.id.in(articleIds))
+            .orderBy(tag.name.asc())
+            .fetch();
+
+    Map<Long, List<String>> tagsByArticleId = tagRows.stream()
+            .collect(Collectors.groupingBy(
+                    row -> row.get(article.id),
+                    Collectors.mapping(
+                            row -> row.get(tag.name),
+                            Collectors.toList())));
+
+    return rows.stream()
+            .map(row -> new ArticleView(
+                    row.get(article.slug.value),
+                    row.get(article.title),
+                    row.get(article.description),
+                    row.get(article.body),
+                    tagsByArticleId.getOrDefault(row.get(article.id), List.of()),
+                    row.get(article.createdAt),
+                    row.get(article.modifiedAt),
+                    Boolean.TRUE.equals(row.get(favorited)),
+                    Objects.requireNonNull(row.get(favoritesCount)),
+                    row.get(author.username),
+                    row.get(author.bio),
+                    row.get(author.image.url),
+                    Boolean.TRUE.equals(row.get(following))))
+            .toList();
   }
 
   @Override
@@ -150,14 +218,138 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
     ));
   }
 
+  @Override
+  public List<ArticleView> findFolloweeArticleViews(Member follower, int offset, int limit) {
+    QArticle article = QArticle.article;
+    QMember author = new QMember("author");
+    QFollow follow = new QFollow("feedFollow");
+
+    QArticle favoriteArticle = new QArticle("favoriteArticle");
+    QMember favoriteMember = new QMember("favoriteMember");
+
+    Long viewerId = follower.getId();
+
+    var followsAuthor = JPAExpressions
+            .selectOne()
+            .from(follow)
+            .where(
+                    follow.follower.id.eq(viewerId),
+                    follow.followee.id.eq(author.id))
+            .exists();
+
+    var favoritesCount = JPAExpressions
+            .select(favoriteMember.id.count())
+            .from(favoriteArticle)
+            .join(favoriteArticle.favorites, favoriteMember)
+            .where(favoriteArticle.id.eq(article.id));
+
+    var favorited = JPAExpressions
+            .selectOne()
+            .from(favoriteArticle)
+            .join(favoriteArticle.favorites, favoriteMember)
+            .where(
+                    favoriteArticle.id.eq(article.id),
+                    favoriteMember.id.eq(viewerId)
+            )
+            .exists();
+
+    // 태그 조인 없이 게시글 단위로 페이징
+    List<Tuple> rows = jpaQueryFactory
+            .select(
+                    article.id,
+                    article.slug.value,
+                    article.title,
+                    article.description,
+                    article.body,
+                    article.createdAt,
+                    article.modifiedAt,
+                    author.username,
+                    author.bio,
+                    author.image.url,
+                    favoritesCount,
+                    favorited)
+            .from(article)
+            .join(article.author, author)
+            .where(followsAuthor)
+            .orderBy(article.createdAt.desc())
+            .offset(offset)
+            .limit(limit)
+            .fetch();
+
+    if (rows.isEmpty()) {
+      return List.of();
+    }
+
+    List<Long> articleIds = rows.stream()
+            .map(row -> row.get(article.id))
+            .toList();
+
+    // 현재 페이지에 포함된 게시글의 태그만 일괄 조회
+    QTag tag = new QTag("feedTag");
+
+    List<Tuple> tagRows = jpaQueryFactory
+            .select(article.id, tag.name)
+            .from(article)
+            .join(article.tags, tag)
+            .where(article.id.in(articleIds))
+            .orderBy(tag.name.asc())
+            .fetch();
+
+    Map<Long, List<String>> tagsByArticleId = tagRows.stream()
+            .collect(Collectors.groupingBy(row -> row.get(article.id),
+                    Collectors.mapping(
+                            row -> row.get(tag.name),
+                            Collectors.toList())));
+
+    // 첫 번째 쿼리의 게시글 정렬 순서 유지
+    return rows.stream()
+            .map(row -> new ArticleView(
+                    row.get(article.slug.value),
+                    row.get(article.title),
+                    row.get(article.description),
+                    row.get(article.body),
+                    tagsByArticleId.getOrDefault(row.get(article.id), List.of()),
+                    row.get(article.createdAt),
+                    row.get(article.modifiedAt),
+                    Boolean.TRUE.equals(row.get(favorited)),
+                    Objects.requireNonNull(row.get(favoritesCount)),
+                    row.get(author.username),
+                    row.get(author.bio),
+                    row.get(author.image.url),
+                    true))
+            .toList();
+  }
+
   private BooleanExpression tagNameEq(String tagName) {
     if (isEmpty(tagName)) return null;
-    return QTag.tag.name.eq(tagName);
+
+    QArticle tagArticle = new QArticle("tagArticle");
+    QTag filterTag = new QTag("filterTag");
+
+    return JPAExpressions
+            .selectOne()
+            .from(tagArticle)
+            .join(tagArticle.tags, filterTag)
+            .where(
+                    tagArticle.id.eq(QArticle.article.id),
+                    filterTag.name.eq(tagName))
+            .exists();
   }
 
   private BooleanExpression favoritesNameEq(String favoriteName) {
     if (isEmpty(favoriteName)) return null;
-    return QMember.member.username.eq(favoriteName);
+
+    QArticle likedArticle = new QArticle("likedArticle");
+    QMember likedMember = new QMember("likedMember");
+
+    return JPAExpressions
+            .selectOne()
+            .from(likedArticle)
+            .join(likedArticle.favorites, likedMember)
+            .where(
+                    likedArticle.id.eq(QArticle.article.id),
+                    likedMember.username.eq(favoriteName))
+            .exists();
   }
 
   private BooleanExpression authorNameEq(String authorName) {
@@ -168,4 +360,5 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
   private boolean isEmpty(String condition) {
     return condition == null || condition.isBlank();
   }
+
 }

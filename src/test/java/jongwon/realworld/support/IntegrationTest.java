@@ -1,11 +1,7 @@
 package jongwon.realworld.support;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.springframework.util.Assert.state;
-
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
-import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.application.article.provided.ArticleFavoriteManager;
 import jongwon.realworld.application.article.provided.ArticleFinder;
@@ -28,6 +24,11 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import tools.jackson.databind.ObjectMapper;
+
+import java.util.List;
+
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.springframework.util.Assert.state;
 
 @SpringBootTest
 @AutoConfigureMockMvc

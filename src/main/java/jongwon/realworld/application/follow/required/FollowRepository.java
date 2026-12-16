@@ -1,9 +1,10 @@
 package jongwon.realworld.application.follow.required;
 
-import java.util.Optional;
 import jongwon.realworld.domain.follow.Follow;
 import jongwon.realworld.domain.member.Member;
 import org.springframework.data.repository.Repository;
+
+import java.util.Optional;
 
 public interface FollowRepository extends Repository<Follow, Long> {
 

@@ -1,14 +1,13 @@
 package jongwon.realworld.application.member.provided;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.assertj.core.api.Assertions.*;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import jakarta.validation.ConstraintViolationException;
 import jongwon.realworld.domain.member.*;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
+
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class MemberRegisterTest extends IntegrationTest {
 

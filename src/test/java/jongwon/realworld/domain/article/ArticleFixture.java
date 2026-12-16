@@ -1,12 +1,13 @@
 package jongwon.realworld.domain.article;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMember;
-
-import java.util.List;
-import java.util.Set;
 import jongwon.realworld.application.article.provided.ArticleCreateRequest;
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.tag.Tag;
+
+import java.util.List;
+import java.util.Set;
+
+import static jongwon.realworld.domain.member.MemberFixture.createMember;
 
 public class ArticleFixture {
 

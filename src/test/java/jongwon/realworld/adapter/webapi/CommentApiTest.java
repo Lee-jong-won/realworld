@@ -1,8 +1,5 @@
 package jongwon.realworld.adapter.webapi;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-
 import jongwon.realworld.application.comment.provided.CommentCreateRequest;
 import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.support.IntegrationTest;
@@ -11,6 +8,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
 class CommentApiTest extends IntegrationTest {
 

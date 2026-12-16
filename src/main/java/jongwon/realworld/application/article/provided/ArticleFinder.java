@@ -1,10 +1,10 @@
 package jongwon.realworld.application.article.provided;
 
-import java.util.List;
-
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
+
+import java.util.List;
 
 public interface ArticleFinder {
 
@@ -12,8 +12,7 @@ public interface ArticleFinder {
 
   ArticleView findArticleViewBySlug(String slug, Long viewerId);
 
-  List<Article> findFolloweeArticles(Member follower, int offset, int limit);
+  List<ArticleView> findArticleViews(String tagName, String authorName, String favoritesName, int offset, int limit, Long viewerId);
 
-  List<Article> findArticles(
-      String tagName, String authorName, String favoritesName, int offset, int limit);
+  List<ArticleView> findFolloweeArticleViews(Member follower, int offset, int limit);
 }

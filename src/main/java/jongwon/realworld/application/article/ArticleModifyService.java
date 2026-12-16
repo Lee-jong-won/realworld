@@ -1,7 +1,5 @@
 package jongwon.realworld.application.article;
 
-import java.util.Set;
-import java.util.stream.Collectors;
 import jongwon.realworld.application.article.provided.*;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.application.tag.required.TagRepository;
@@ -14,6 +12,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

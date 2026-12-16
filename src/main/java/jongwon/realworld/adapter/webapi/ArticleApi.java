@@ -1,11 +1,10 @@
 package jongwon.realworld.adapter.webapi;
 
-import java.util.ArrayList;
-import java.util.List;
 import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
 import jongwon.realworld.application.article.provided.*;
+import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
@@ -13,11 +12,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 public class ArticleApi {
 
-  private final FollowFinder followFinder;
   private final ArticleRegister articleRegister;
   private final ArticleFinder articleFinder;
   private final ArticleFavoriteManager articleFavoriteManager;
@@ -32,8 +33,13 @@ public class ArticleApi {
       @LoginMember Member loginMember,
       @RequestParam(value = "offset", defaultValue = "0") int offset,
       @RequestParam(value = "limit", defaultValue = "20") int limit) {
-    List<Article> articles = articleFinder.findFolloweeArticles(loginMember, offset, limit);
-    return createArticlesResponse(loginMember, articles);
+    List<ArticleResponse> responses =
+            articleFinder
+                    .findFolloweeArticleViews(loginMember, offset, limit)
+                      .stream()
+                        .map(ArticleResponse::of)
+                          .toList();
+    return new ArticlesResponse(responses, responses.size());
   }
 
   @GetMapping("/api/articles")
@@ -44,16 +50,20 @@ public class ArticleApi {
       @RequestParam(defaultValue = "") String favoritesName,
       @RequestParam(defaultValue = "0") int offset,
       @RequestParam(defaultValue = "20") int limit) {
-    List<Article> articles =
-        articleFinder.findArticles(tagName, authorName, favoritesName, offset, limit);
-    return createArticlesResponse(loginMember, articles);
+    List<ArticleResponse> responses =
+            articleFinder
+              .findArticleViews(tagName, authorName, favoritesName, offset, limit, loginMember.getId())
+                .stream()
+                  .map(ArticleResponse::of)
+                    .toList();
+    return new ArticlesResponse(responses, responses.size());
   }
 
   @PostMapping("/api/articles")
   public ArticleResponse createArticle(
       @LoginMember Member loginMember, @RequestBody ArticleCreateRequest articleCreateRequest) {
     Article article = articleRegister.write(loginMember, articleCreateRequest);
-    return createArticleResponse(loginMember, article);
+    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 
   @PutMapping("/api/articles/{slug}")
@@ -62,7 +72,7 @@ public class ArticleApi {
       @PathVariable String slug,
       @RequestBody ArticleModifyRequest articleModifyRequest) {
     Article article = articleRegister.modify(loginMember, slug, articleModifyRequest);
-    return createArticleResponse(loginMember, article);
+    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 
   @DeleteMapping("/api/articles/{slug}")
@@ -76,28 +86,13 @@ public class ArticleApi {
   public ArticleResponse favoriteArticle(
       @LoginMember Member loginMember, @PathVariable String slug) {
     Article article = articleFavoriteManager.favorite(loginMember, slug);
-    return createArticleResponse(loginMember, article);
+    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 
   @DeleteMapping("/api/articles/{slug}/favorite")
   public ArticleResponse unfavoriteArticle(
       @LoginMember Member loginMember, @PathVariable String slug) {
     Article article = articleFavoriteManager.unfavorite(loginMember, slug);
-    return createArticleResponse(loginMember, article);
-  }
-
-  private ArticlesResponse createArticlesResponse(Member loginMember, List<Article> articles) {
-    List<ArticleResponse> articleResponses = new ArrayList<>();
-    for (Article article : articles) {
-      articleResponses.add(createArticleResponse(loginMember, article));
-    }
-    return new ArticlesResponse(articleResponses, articleResponses.size());
-  }
-
-  private ArticleResponse createArticleResponse(Member loginMember, Article article) {
-    Member author = article.getAuthor();
-    boolean following = followFinder.findFollow(loginMember.getId(), author.getId()).isPresent();
-    boolean favorited = article.isFavorited(loginMember);
-    return ArticleResponse.of(article, favorited, following);
+    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 }

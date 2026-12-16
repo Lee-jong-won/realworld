@@ -1,8 +1,5 @@
 package jongwon.realworld.domain.comment;
 
-import static java.util.Objects.requireNonNull;
-import static org.springframework.util.Assert.state;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jongwon.realworld.domain.AbstractEntity;
@@ -13,6 +10,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+
+import static java.util.Objects.requireNonNull;
+import static org.springframework.util.Assert.state;
 
 @Entity
 @Getter

@@ -1,15 +1,9 @@
 package jongwon.realworld.domain.article;
 
-import static java.util.Objects.requireNonNull;
-import static org.springframework.util.Assert.state;
-
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
-import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 import jongwon.realworld.domain.AbstractEntity;
 import jongwon.realworld.domain.InvalidAuthorException;
 import jongwon.realworld.domain.member.Member;
@@ -17,6 +11,13 @@ import jongwon.realworld.domain.tag.Tag;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
+import static java.util.Objects.requireNonNull;
+import static org.springframework.util.Assert.state;
 
 @Entity
 @Getter

@@ -1,6 +1,5 @@
 package jongwon.realworld.application.article;
 
-import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.ArticleRepository;
@@ -11,6 +10,8 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -35,13 +36,13 @@ public class ArticleQueryService implements ArticleFinder {
   }
 
   @Override
-  public List<Article> findFolloweeArticles(Member follower, int offset, int limit) {
-    return articleQueryRepository.findFolloweeArticles(follower, offset, limit);
+  public List<ArticleView> findArticleViews(
+      String tagName, String authorName, String favoritesName, int offset, int limit, Long viewerId) {
+    return articleQueryRepository.findArticleViews(tagName, authorName, favoritesName, offset, limit, viewerId);
   }
 
   @Override
-  public List<Article> findArticles(
-      String tagName, String authorName, String favoritesName, int offset, int limit) {
-    return articleQueryRepository.findArticles(tagName, authorName, favoritesName, offset, limit);
+  public List<ArticleView> findFolloweeArticleViews(Member follower, int offset, int limit) {
+    return articleQueryRepository.findFolloweeArticleViews(follower, offset, limit);
   }
 }

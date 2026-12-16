@@ -1,14 +1,12 @@
 package jongwon.realworld.application.member.provided;
 
-import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
-import static org.assertj.core.api.Assertions.*;
-import static org.assertj.core.api.Assertions.assertThat;
-
 import jongwon.realworld.application.member.required.query.MemberView;
 import jongwon.realworld.domain.member.Member;
-import jongwon.realworld.domain.member.MemberFixture;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
+
+import static jongwon.realworld.domain.member.MemberFixture.createMemberRegisterRequest;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class MemberFinderTest extends IntegrationTest {
 

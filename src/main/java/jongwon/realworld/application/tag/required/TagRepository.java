@@ -1,9 +1,10 @@
 package jongwon.realworld.application.tag.required;
 
-import java.util.List;
-import java.util.Optional;
 import jongwon.realworld.domain.tag.Tag;
 import org.springframework.data.repository.Repository;
+
+import java.util.List;
+import java.util.Optional;
 
 public interface TagRepository extends Repository<Tag, Long> {
 

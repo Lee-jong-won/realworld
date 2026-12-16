@@ -1,11 +1,12 @@
 package jongwon.realworld.domain.member;
 
 import jakarta.persistence.Embeddable;
-import java.util.Objects;
-import java.util.regex.Pattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.Objects;
+import java.util.regex.Pattern;
 
 @Embeddable
 @Getter

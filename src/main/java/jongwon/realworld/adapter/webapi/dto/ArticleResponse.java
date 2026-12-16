@@ -1,12 +1,11 @@
 package jongwon.realworld.adapter.webapi.dto;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Locale;
-
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.tag.Tag;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 public record ArticleResponse(
     String slug,

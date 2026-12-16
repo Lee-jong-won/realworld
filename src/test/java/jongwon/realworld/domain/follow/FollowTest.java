@@ -1,10 +1,10 @@
 package jongwon.realworld.domain.follow;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import jongwon.realworld.domain.member.Member;
 import jongwon.realworld.domain.member.MemberFixture;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class FollowTest {
 
