@@ -1,6 +1,7 @@
 package jongwon.realworld.application.article;
 
 import jongwon.realworld.application.article.provided.ArticleFinder;
+import jongwon.realworld.application.article.provided.ArticleSearchCondition;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.ArticleRepository;
 import jongwon.realworld.application.article.required.query.ArticleView;
@@ -37,8 +38,8 @@ public class ArticleQueryService implements ArticleFinder {
 
   @Override
   public List<ArticleView> findArticleViews(
-      String tagName, String authorName, String favoritesName, int offset, int limit, Long viewerId) {
-    return articleQueryRepository.findArticleViews(tagName, authorName, favoritesName, offset, limit, viewerId);
+          ArticleSearchCondition articleSearchCondition, Long viewerId) {
+    return articleQueryRepository.findArticleViews(articleSearchCondition, viewerId);
   }
 
   @Override

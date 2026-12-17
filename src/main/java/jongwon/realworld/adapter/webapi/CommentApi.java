@@ -7,7 +7,6 @@ import jongwon.realworld.application.comment.provided.CommentCreateRequest;
 import jongwon.realworld.application.comment.provided.CommentFinder;
 import jongwon.realworld.application.comment.provided.CommentRegister;
 import jongwon.realworld.application.comment.required.query.CommentView;
-import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.domain.member.Member;
@@ -15,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController

@@ -4,15 +4,12 @@ import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
 import jongwon.realworld.application.article.provided.*;
-import jongwon.realworld.application.article.required.query.ArticleView;
-import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -52,7 +49,7 @@ public class ArticleApi {
       @RequestParam(defaultValue = "20") int limit) {
     List<ArticleResponse> responses =
             articleFinder
-              .findArticleViews(tagName, authorName, favoritesName, offset, limit, loginMember.getId())
+              .findArticleViews(new ArticleSearchCondition(tagName, authorName, favoritesName, offset, limit), loginMember.getId())
                 .stream()
                   .map(ArticleResponse::of)
                     .toList();

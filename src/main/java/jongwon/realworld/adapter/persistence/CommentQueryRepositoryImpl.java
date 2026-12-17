@@ -2,7 +2,6 @@ package jongwon.realworld.adapter.persistence;
 
 import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.BooleanExpression;
-import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import jongwon.realworld.application.comment.required.CommentQueryRepository;

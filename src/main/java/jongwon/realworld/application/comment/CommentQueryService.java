@@ -1,9 +1,9 @@
 package jongwon.realworld.application.comment;
 
-import jongwon.realworld.application.comment.required.CommentQueryRepository;
-import jongwon.realworld.application.comment.required.query.CommentView;
 import jongwon.realworld.application.comment.provided.CommentFinder;
+import jongwon.realworld.application.comment.required.CommentQueryRepository;
 import jongwon.realworld.application.comment.required.CommentRepository;
+import jongwon.realworld.application.comment.required.query.CommentView;
 import jongwon.realworld.domain.comment.Comment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

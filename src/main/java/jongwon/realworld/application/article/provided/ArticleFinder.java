@@ -12,7 +12,7 @@ public interface ArticleFinder {
 
   ArticleView findArticleViewBySlug(String slug, Long viewerId);
 
-  List<ArticleView> findArticleViews(String tagName, String authorName, String favoritesName, int offset, int limit, Long viewerId);
+  List<ArticleView> findArticleViews(ArticleSearchCondition articleSearchCondition, Long viewerId);
 
   List<ArticleView> findFolloweeArticleViews(Member follower, int offset, int limit);
 }

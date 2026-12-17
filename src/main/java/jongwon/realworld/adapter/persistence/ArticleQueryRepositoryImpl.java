@@ -4,9 +4,9 @@ import com.querydsl.core.Tuple;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
+import jongwon.realworld.application.article.provided.ArticleSearchCondition;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.query.ArticleView;
-import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.article.QArticle;
 import jongwon.realworld.domain.follow.QFollow;
 import jongwon.realworld.domain.member.Member;
@@ -29,7 +29,7 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
 
   @Override
   public List<ArticleView> findArticleViews(
-      String tagName, String authorName, String favoritesName, int offset, int limit, Long viewerId) {
+          ArticleSearchCondition articleSearchCondition, Long viewerId) {
     QArticle article = QArticle.article;
     QMember author = new QMember("author");
 
@@ -79,12 +79,12 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
             .from(article)
             .join(article.author, author)
             .where(
-                    tagNameEq(tagName),
-                    authorNameEq(authorName),
-                    favoritesNameEq(favoritesName))
+                    tagNameEq(articleSearchCondition.tagName()),
+                    authorNameEq(articleSearchCondition.authorName()),
+                    favoritesNameEq(articleSearchCondition.favoritesName()))
             .orderBy(article.createdAt.desc())
-            .offset(offset)
-            .limit(limit)
+            .offset(articleSearchCondition.offset())
+            .limit(articleSearchCondition.limit())
             .fetch();
 
     if (rows.isEmpty()) {
