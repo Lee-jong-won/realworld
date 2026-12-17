@@ -19,20 +19,6 @@ public record ArticleResponse(
     long favoritesCount,
     ProfileResponse authorProfileResponseResponse) {
 
-  public static ArticleResponse of(Article article, boolean favorited, boolean following) {
-    return new ArticleResponse(
-        article.getSlug().getValue(),
-        article.getTitle(),
-        article.getDescription(),
-        article.getBody(),
-        article.getTags().stream().map(Tag::getName).toList(),
-        article.getCreatedAt(),
-        article.getModifiedAt(),
-        favorited,
-        article.getFavoriteCounts(),
-        ProfileResponse.of(article.getAuthor(), following));
-  }
-
   public static ArticleResponse of(ArticleView articleView){
     return new ArticleResponse(
             articleView.slug(),

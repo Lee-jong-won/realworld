@@ -12,15 +12,6 @@ public record CommentResponse(
     String body,
     ProfileResponse authorProfileResponseResponse) {
 
-  public static CommentResponse of(Comment comment, boolean following) {
-    return new CommentResponse(
-        comment.getId(),
-        comment.getCreatedAt(),
-        comment.getModifiedAt(),
-        comment.getBody(),
-        ProfileResponse.of(comment.getAuthor(), following));
-  }
-
   public static CommentResponse of(CommentView commentView){
     return new CommentResponse(
             commentView.id(),
