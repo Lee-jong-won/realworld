@@ -10,7 +10,8 @@ CREATE TABLE member (
     created_at DATETIME(6) NOT NULL,
     modified_at DATETIME(6) NOT NULL,
 
-    CONSTRAINT uk_member_address UNIQUE (address)
+    CONSTRAINT uk_member_address UNIQUE (address),
+    INDEX idx_member_username (username)
 );
 
 CREATE TABLE tag (

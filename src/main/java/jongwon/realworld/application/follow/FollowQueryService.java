@@ -1,5 +1,6 @@
 package jongwon.realworld.application.follow;
 
+import java.util.Optional;
 import jongwon.realworld.application.follow.provided.FollowFinder;
 import jongwon.realworld.application.follow.required.FollowRepository;
 import jongwon.realworld.application.member.provided.MemberFinder;
@@ -7,8 +8,6 @@ import jongwon.realworld.domain.follow.Follow;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

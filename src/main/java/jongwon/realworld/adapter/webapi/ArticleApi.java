@@ -1,5 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
+import java.util.List;
 import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
@@ -9,8 +10,6 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -31,11 +30,9 @@ public class ArticleApi {
       @RequestParam(value = "offset", defaultValue = "0") int offset,
       @RequestParam(value = "limit", defaultValue = "20") int limit) {
     List<ArticleResponse> responses =
-            articleFinder
-                    .findFolloweeArticleViews(loginMember, offset, limit)
-                      .stream()
-                        .map(ArticleResponse::of)
-                          .toList();
+        articleFinder.findFolloweeArticleViews(loginMember, offset, limit).stream()
+            .map(ArticleResponse::of)
+            .toList();
     return new ArticlesResponse(responses, responses.size());
   }
 
@@ -48,11 +45,13 @@ public class ArticleApi {
       @RequestParam(defaultValue = "0") int offset,
       @RequestParam(defaultValue = "20") int limit) {
     List<ArticleResponse> responses =
-            articleFinder
-              .findArticleViews(new ArticleSearchCondition(tagName, authorName, favoritesName, offset, limit), loginMember.getId())
-                .stream()
-                  .map(ArticleResponse::of)
-                    .toList();
+        articleFinder
+            .findArticleViews(
+                new ArticleSearchCondition(tagName, authorName, favoritesName, offset, limit),
+                loginMember.getId())
+            .stream()
+            .map(ArticleResponse::of)
+            .toList();
     return new ArticlesResponse(responses, responses.size());
   }
 
@@ -60,7 +59,8 @@ public class ArticleApi {
   public ArticleResponse createArticle(
       @LoginMember Member loginMember, @RequestBody ArticleCreateRequest articleCreateRequest) {
     Article article = articleRegister.write(loginMember, articleCreateRequest);
-    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
+    return ArticleResponse.of(
+        articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 
   @PutMapping("/api/articles/{slug}")
@@ -69,7 +69,8 @@ public class ArticleApi {
       @PathVariable String slug,
       @RequestBody ArticleModifyRequest articleModifyRequest) {
     Article article = articleRegister.modify(loginMember, slug, articleModifyRequest);
-    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
+    return ArticleResponse.of(
+        articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 
   @DeleteMapping("/api/articles/{slug}")
@@ -83,13 +84,15 @@ public class ArticleApi {
   public ArticleResponse favoriteArticle(
       @LoginMember Member loginMember, @PathVariable String slug) {
     Article article = articleFavoriteManager.favorite(loginMember, slug);
-    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
+    return ArticleResponse.of(
+        articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 
   @DeleteMapping("/api/articles/{slug}/favorite")
   public ArticleResponse unfavoriteArticle(
       @LoginMember Member loginMember, @PathVariable String slug) {
     Article article = articleFavoriteManager.unfavorite(loginMember, slug);
-    return ArticleResponse.of(articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
+    return ArticleResponse.of(
+        articleFinder.findArticleViewBySlug(article.getSlug().getValue(), loginMember.getId()));
   }
 }

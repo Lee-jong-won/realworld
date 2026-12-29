@@ -1,5 +1,7 @@
 package jongwon.realworld.domain.member;
 
+import static java.util.Objects.requireNonNull;
+
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jongwon.realworld.domain.AbstractEntity;
@@ -8,8 +10,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.hibernate.annotations.NaturalId;
-
-import static java.util.Objects.requireNonNull;
 
 @Entity
 @Getter

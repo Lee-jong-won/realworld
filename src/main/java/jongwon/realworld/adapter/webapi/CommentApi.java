@@ -1,5 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
+import java.util.List;
 import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.CommentResponse;
 import jongwon.realworld.application.article.provided.ArticleFinder;
@@ -13,8 +14,6 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -30,7 +29,8 @@ public class CommentApi {
       @RequestBody CommentCreateRequest commentCreateRequest,
       @PathVariable String slug) {
     Comment comment = commentRegister.add(loginMember, slug, commentCreateRequest);
-    return CommentResponse.of(commentFinder.findCommentViewById(comment.getId(), loginMember.getId()));
+    return CommentResponse.of(
+        commentFinder.findCommentViewById(comment.getId(), loginMember.getId()));
   }
 
   @GetMapping("/api/articles/{slug}/comments")
@@ -38,7 +38,7 @@ public class CommentApi {
       @LoginMember Member loginMember, @PathVariable String slug) {
     Article article = articleFinder.findBySlug(slug);
     List<CommentView> commentViews =
-            commentFinder.findCommentViewsByArticle(article.getId(), loginMember.getId());
+        commentFinder.findCommentViewsByArticle(article.getId(), loginMember.getId());
     return commentViews.stream().map(CommentResponse::of).toList();
   }
 

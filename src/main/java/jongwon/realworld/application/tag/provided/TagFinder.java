@@ -1,8 +1,7 @@
 package jongwon.realworld.application.tag.provided;
 
-import jongwon.realworld.domain.tag.Tag;
-
 import java.util.List;
+import jongwon.realworld.domain.tag.Tag;
 
 public interface TagFinder {
 

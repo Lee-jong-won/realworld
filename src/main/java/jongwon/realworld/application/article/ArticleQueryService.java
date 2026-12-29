@@ -1,5 +1,6 @@
 package jongwon.realworld.application.article;
 
+import java.util.List;
 import jongwon.realworld.application.article.provided.ArticleFinder;
 import jongwon.realworld.application.article.provided.ArticleSearchCondition;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
@@ -11,8 +12,6 @@ import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -38,7 +37,7 @@ public class ArticleQueryService implements ArticleFinder {
 
   @Override
   public List<ArticleView> findArticleViews(
-          ArticleSearchCondition articleSearchCondition, Long viewerId) {
+      ArticleSearchCondition articleSearchCondition, Long viewerId) {
     return articleQueryRepository.findArticleViews(articleSearchCondition, viewerId);
   }
 

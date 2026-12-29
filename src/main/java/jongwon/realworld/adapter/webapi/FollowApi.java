@@ -26,7 +26,8 @@ public class FollowApi {
   public ProfileResponse followUser(
       @LoginMember Member member, @PathVariable("username") String username) {
     Follow follow = followRegister.follow(member.getUsername(), username);
-    return ProfileResponse.of(memberFinder.findMemberViewByUsername(follow.getFollowee().getUsername(), member.getId()));
+    return ProfileResponse.of(
+        memberFinder.findMemberViewByUsername(follow.getFollowee().getUsername(), member.getId()));
   }
 
   @DeleteMapping("/api/profiles/{username}/follow")
@@ -34,6 +35,6 @@ public class FollowApi {
       @LoginMember Member member, @PathVariable("username") String username) {
     Member unfollowedMember = followRegister.unFollow(member.getUsername(), username);
     return ProfileResponse.of(
-            memberFinder.findMemberViewByUsername(unfollowedMember.getUsername(), member.getId()));
+        memberFinder.findMemberViewByUsername(unfollowedMember.getUsername(), member.getId()));
   }
 }

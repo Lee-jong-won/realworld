@@ -7,13 +7,13 @@ import org.springframework.stereotype.Component;
 @Component
 @Profile("local")
 public class LocalSecurePasswordEncoder implements PasswordEncoder {
-    @Override
-    public String encode(String password) {
-        return password;
-    }
+  @Override
+  public String encode(String password) {
+    return password;
+  }
 
-    @Override
-    public boolean matches(String password, String passwordHash) {
-        return password.equals(passwordHash);
-    }
+  @Override
+  public boolean matches(String password, String passwordHash) {
+    return password.equals(passwordHash);
+  }
 }

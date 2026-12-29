@@ -33,8 +33,8 @@ public class MemberQueryService implements MemberFinder {
 
   @Override
   public MemberView findMemberViewByUsername(String username, Long viewerId) {
-    return memberQueryRepository.findMemberViewByUsername(username, viewerId).orElseThrow(
-            () -> new IllegalArgumentException("회원을 찾을 수 없습니다. username : " + username)
-    );
+    return memberQueryRepository
+        .findMemberViewByUsername(username, viewerId)
+        .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다. username : " + username));
   }
 }

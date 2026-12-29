@@ -1,16 +1,15 @@
 package jongwon.realworld.application.comment.provided;
 
+import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.List;
 import jongwon.realworld.application.comment.required.query.CommentView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.comment.Comment;
 import jongwon.realworld.support.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
-import static jongwon.realworld.domain.article.ArticleFixture.createArticleCreateRequest;
-import static org.assertj.core.api.Assertions.assertThat;
 
 class CommentFinderTest extends IntegrationTest {
 
@@ -45,10 +44,11 @@ class CommentFinderTest extends IntegrationTest {
 
     assertThat(comments.size()).isEqualTo(2);
   }
-  
+
   @Test
-  void findCommentViewById(){
-    Comment comment = commentRegister.add(
+  void findCommentViewById() {
+    Comment comment =
+        commentRegister.add(
             otherMember,
             article.getSlug().getValue(),
             new CommentCreateRequest("His name was my name too."));
@@ -64,17 +64,18 @@ class CommentFinderTest extends IntegrationTest {
   }
 
   @Test
-  void findCommentViewsByArticle(){
+  void findCommentViewsByArticle() {
     commentRegister.add(
-            otherMember,
-            article.getSlug().getValue(),
-            new CommentCreateRequest("His name was my name too."));
+        otherMember,
+        article.getSlug().getValue(),
+        new CommentCreateRequest("His name was my name too."));
     commentRegister.add(
-            otherMember,
-            article.getSlug().getValue(),
-            new CommentCreateRequest("His name was my name"));
+        otherMember,
+        article.getSlug().getValue(),
+        new CommentCreateRequest("His name was my name"));
 
-    List<CommentView> commentViews = commentFinder.findCommentViewsByArticle(article.getId(), member.getId());
+    List<CommentView> commentViews =
+        commentFinder.findCommentViewsByArticle(article.getId(), member.getId());
 
     assertThat(commentViews.size()).isEqualTo(2);
   }
