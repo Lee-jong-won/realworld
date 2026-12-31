@@ -10,7 +10,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import jongwon.realworld.application.article.provided.ArticleCursor;
 import jongwon.realworld.application.article.provided.ArticleSearchCondition;
+import jongwon.realworld.application.article.required.ArticlePage;
 import jongwon.realworld.application.article.required.ArticleQueryRepository;
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.QArticle;
@@ -28,21 +30,15 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
   private final JPAQueryFactory jpaQueryFactory;
 
   @Override
-  public List<ArticleView> findArticleViews(
-      ArticleSearchCondition articleSearchCondition, Long viewerId) {
+  public ArticlePage findArticlePage(ArticleSearchCondition articleSearchCondition, Long viewerId) {
     QArticle article = QArticle.article;
     QMember author = new QMember("author");
+    QTag filterTag = new QTag("filterTag");
+    QMember favoritingMember = new QMember("favoritingMember");
 
     var favoritesCount = favoritesCount(article);
     var favorited = isFavorited(article, viewerId);
     var following = isFollowing(author, viewerId);
-
-    QTag filterTag = new QTag("filterTag");
-    QMember favoritingMember = new QMember("favoritingMember");
-
-    boolean hasTagName = !isEmpty(articleSearchCondition.tagName());
-    boolean hasFavoritesName = !isEmpty(articleSearchCondition.favoritesName());
-    boolean hasAuthorName = !isEmpty(articleSearchCondition.authorName());
 
     var query =
         jpaQueryFactory
@@ -63,63 +59,38 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
             .from(article)
             .join(article.author, author);
 
-    if (hasTagName) {
+    if (!isEmpty(articleSearchCondition.tagName())) {
       query.join(article.tags, filterTag);
+      query.where(filterTag.name.eq(articleSearchCondition.tagName()));
     }
 
-    if (hasFavoritesName) {
+    if (!isEmpty(articleSearchCondition.favoritesName())) {
       query.join(article.favorites, favoritingMember);
+      query.where(favoritingMember.username.eq(articleSearchCondition.favoritesName()));
 
-      // username이 같은 여러 회원의 좋아요로 인한 중복 제거
+      // 같은 username을 가진 여러 회원의 좋아요로 발생하는 중복 제거
       query.distinct();
     }
 
-    // 검색 필터
-    query.where(
-        hasTagName ? filterTag.name.eq(articleSearchCondition.tagName()) : null,
-        hasFavoritesName
-            ? favoritingMember.username.eq(articleSearchCondition.favoritesName())
-            : null,
-        hasAuthorName ? author.username.eq(articleSearchCondition.authorName()) : null);
-
-    // 커서가 있는 경우 다음 페이지 조건 추가
-    var cursor = articleSearchCondition.cursor();
-
-    if (cursor != null) {
-      query.where(
-              article.createdAt.lt(cursor.createdAt())
-                      .or(
-                              article.createdAt.eq(cursor.createdAt())
-                                      .and(article.id.lt(cursor.id()))
-                      )
-      );
+    if (!isEmpty(articleSearchCondition.authorName())) {
+      query.where(author.username.eq(articleSearchCondition.authorName()));
     }
 
-    // 정렬 및 페이징
     List<Tuple> rows =
-            query
-                    .orderBy(article.createdAt.desc(), article.id.desc())
-                    .limit(articleSearchCondition.limit())
-                    .fetch();
+        query
+            .where(cursorCondition(article, articleSearchCondition.cursor()))
+            .orderBy(article.createdAt.desc(), article.id.desc())
+            .limit((long) articleSearchCondition.limit() + 1)
+            .fetch();
 
-    if (rows.isEmpty()) {
-      return List.of();
-    }
-
-    List<Long> articleIds = rows.stream().map(row -> row.get(article.id)).toList();
-
-    Map<Long, List<String>> tagsByArticleId = findTagsByArticleIds(articleIds);
-
-    return rows.stream()
-            .map(row -> toArticleView(
-                    row,
-                    article,
-                    author,
-                    tagsByArticleId.getOrDefault(row.get(article.id), List.of()),
-                    favoritesCount,
-                    favorited,
-                    Boolean.TRUE.equals(row.get(following))))
-            .toList();
+    return toArticlePage(
+        rows,
+        articleSearchCondition.limit(),
+        article,
+        author,
+        favoritesCount,
+        favorited,
+        following);
   }
 
   @Override
@@ -165,18 +136,18 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
     Tuple first = rows.getFirst();
 
     return Optional.of(
-            toArticleView(
-                    first,
-                    article,
-                    author,
-                    tags,
-                    favoritesCount,
-                    favorited,
-                    Boolean.TRUE.equals(first.get(following))));
+        toArticleView(
+            first,
+            article,
+            author,
+            tags,
+            favoritesCount,
+            favorited,
+            Boolean.TRUE.equals(first.get(following))));
   }
 
   @Override
-  public List<ArticleView> findFolloweeArticleViews(Member follower, int offset, int limit) {
+  public ArticlePage findFolloweeArticlePage(Member follower, ArticleCursor cursor, int limit) {
     QArticle article = QArticle.article;
     QMember author = new QMember("author");
     Long viewerId = follower.getId();
@@ -203,32 +174,12 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
                 favorited)
             .from(article)
             .join(article.author, author)
-            .where(followsAuthor)
-            .orderBy(article.createdAt.desc())
-            .offset(offset)
-            .limit(limit)
+            .where(followsAuthor, cursorCondition(article, cursor))
+            .orderBy(article.createdAt.desc(), article.id.desc())
+            .limit((long) limit + 1)
             .fetch();
 
-    if (rows.isEmpty()) {
-      return List.of();
-    }
-
-    Map<Long, List<String>> tagsByArticleId = findTagsByArticleIds(
-            rows.stream().map(row -> row.get(article.id)).toList());
-
-    // 첫 번째 쿼리의 게시글 정렬 순서 유지
-    return rows.stream()
-        .map(
-            row -> toArticleView(
-                    row,
-                    article,
-                    author,
-                    tagsByArticleId.getOrDefault(row.get(article.id), List.of()),
-                    favoritesCount,
-                    favorited,
-                    true
-            ))
-        .toList();
+    return toArticlePage(rows, limit, article, author, favoritesCount, favorited, followsAuthor);
   }
 
   private boolean isEmpty(String condition) {
@@ -239,37 +190,30 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
     QArticle favoriteArticle = new QArticle("favoriteArticle");
     QMember favoriteMember = new QMember("favoriteMember");
 
-    return JPAExpressions
-            .select(favoriteMember.id.count())
-            .from(favoriteArticle)
-            .join(favoriteArticle.favorites, favoriteMember)
-            .where(favoriteArticle.id.eq(article.id));
+    return JPAExpressions.select(favoriteMember.id.count())
+        .from(favoriteArticle)
+        .join(favoriteArticle.favorites, favoriteMember)
+        .where(favoriteArticle.id.eq(article.id));
   }
 
   private BooleanExpression isFavorited(QArticle article, Long viewerId) {
     QArticle favoriteArticle = new QArticle("favoriteArticle");
     QMember favoriteMember = new QMember("favoriteMember");
 
-    return JPAExpressions
-            .selectOne()
-            .from(favoriteArticle)
-            .join(favoriteArticle.favorites, favoriteMember)
-            .where(
-                    favoriteArticle.id.eq(article.id),
-                    favoriteMember.id.eq(viewerId))
-            .exists();
+    return JPAExpressions.selectOne()
+        .from(favoriteArticle)
+        .join(favoriteArticle.favorites, favoriteMember)
+        .where(favoriteArticle.id.eq(article.id), favoriteMember.id.eq(viewerId))
+        .exists();
   }
 
   private BooleanExpression isFollowing(QMember author, Long viewerId) {
     QFollow follow = new QFollow("viewerFollow");
 
-    return JPAExpressions
-            .selectOne()
-            .from(follow)
-            .where(
-                    follow.follower.id.eq(viewerId),
-                    follow.followee.id.eq(author.id))
-            .exists();
+    return JPAExpressions.selectOne()
+        .from(follow)
+        .where(follow.follower.id.eq(viewerId), follow.followee.id.eq(author.id))
+        .exists();
   }
 
   private Map<Long, List<String>> findTagsByArticleIds(List<Long> articleIds) {
@@ -280,7 +224,8 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
     QArticle article = QArticle.article;
     QTag tag = new QTag("resultTag");
 
-    List<Tuple> tagRows = jpaQueryFactory
+    List<Tuple> tagRows =
+        jpaQueryFactory
             .select(article.id, tag.name)
             .from(article)
             .join(article.tags, tag)
@@ -289,36 +234,89 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
             .fetch();
 
     return tagRows.stream()
-            .collect(
-                    Collectors.groupingBy(
-                            row -> row.get(article.id),
-                            Collectors.mapping(
-                                    row -> row.get(tag.name),
-                                    Collectors.toList())));
+        .collect(
+            Collectors.groupingBy(
+                row -> row.get(article.id),
+                Collectors.mapping(row -> row.get(tag.name), Collectors.toList())));
   }
 
   private ArticleView toArticleView(
-          Tuple row,
-          QArticle article,
-          QMember author,
-          List<String> tags,
-          Expression<Long> favoritesCount,
-          Expression<Boolean> favorited,
-          boolean following) {
+      Tuple row,
+      QArticle article,
+      QMember author,
+      List<String> tags,
+      Expression<Long> favoritesCount,
+      Expression<Boolean> favorited,
+      boolean following) {
 
     return new ArticleView(
-            row.get(article.slug.value),
-            row.get(article.title),
-            row.get(article.description),
-            row.get(article.body),
-            tags,
-            row.get(article.createdAt),
-            row.get(article.modifiedAt),
-            Boolean.TRUE.equals(row.get(favorited)),
-            Objects.requireNonNull(row.get(favoritesCount)),
-            row.get(author.username),
-            row.get(author.bio),
-            row.get(author.image.url),
-            following);
+        row.get(article.slug.value),
+        row.get(article.title),
+        row.get(article.description),
+        row.get(article.body),
+        tags,
+        row.get(article.createdAt),
+        row.get(article.modifiedAt),
+        Boolean.TRUE.equals(row.get(favorited)),
+        Objects.requireNonNull(row.get(favoritesCount)),
+        row.get(author.username),
+        row.get(author.bio),
+        row.get(author.image.url),
+        following);
+  }
+
+  private BooleanExpression cursorCondition(QArticle article, ArticleCursor cursor) {
+    if (cursor == null) {
+      return null;
+    }
+
+    return article
+        .createdAt
+        .lt(cursor.createdAt())
+        .or(article.createdAt.eq(cursor.createdAt()).and(article.id.lt(cursor.id())));
+  }
+
+  private ArticlePage toArticlePage(
+      List<Tuple> rows,
+      int limit,
+      QArticle article,
+      QMember author,
+      Expression<Long> favoritesCount,
+      Expression<Boolean> favorited,
+      Expression<Boolean> following) {
+    if (rows.isEmpty()) {
+      return new ArticlePage(List.of(), false, null);
+    }
+
+    boolean hasNext = rows.size() > limit;
+    List<Tuple> pageRows = hasNext ? rows.subList(0, limit) : rows;
+
+    List<Long> articleIds = pageRows.stream().map(row -> row.get(article.id)).toList();
+
+    Map<Long, List<String>> tagsByArticleId = findTagsByArticleIds(articleIds);
+
+    List<ArticleView> articles =
+        pageRows.stream()
+            .map(
+                row ->
+                    toArticleView(
+                        row,
+                        article,
+                        author,
+                        tagsByArticleId.getOrDefault(row.get(article.id), List.of()),
+                        favoritesCount,
+                        favorited,
+                        Boolean.TRUE.equals(row.get(following))))
+            .toList();
+
+    ArticleCursor nextCursor = null;
+
+    if (hasNext) {
+      Tuple last = pageRows.getLast();
+
+      nextCursor = new ArticleCursor(last.get(article.createdAt), last.get(article.id));
+    }
+
+    return new ArticlePage(articles, hasNext, nextCursor);
   }
 }

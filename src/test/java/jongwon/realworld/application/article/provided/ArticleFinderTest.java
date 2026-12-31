@@ -1,10 +1,8 @@
 package jongwon.realworld.application.article.provided;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.util.Assert.state;
 
-import java.time.LocalDateTime;
-import java.util.List;
+import jongwon.realworld.application.article.required.ArticlePage;
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.support.IntegrationTest;
@@ -45,36 +43,32 @@ class ArticleFinderTest extends IntegrationTest {
   }
 
   @Test
-  void findArticleViews() {
-    List<ArticleView> articleViews =
-        articleFinder.findArticleViews(
-                ArticleSearchCondition.of(null, null, null, null, null, 3),
-                member.getId());
-    assertThat(articleViews.size()).isEqualTo(3);
+  void findArticlePage() {
+    ArticlePage articlePage =
+        articleFinder.findArticlePage(
+            ArticleSearchCondition.of(null, null, null, null, null, 3), member.getId());
+    assertThat(articlePage.articleViews().size()).isEqualTo(3);
 
-    articleViews =
-        articleFinder.findArticleViews(
-                ArticleSearchCondition.of("spring", null, null, null, null, 3),
-                member.getId());
-    assertThat(articleViews.size()).isEqualTo(2);
+    articlePage =
+        articleFinder.findArticlePage(
+            ArticleSearchCondition.of("spring", null, null, null, null, 3), member.getId());
+    assertThat(articlePage.articleViews().size()).isEqualTo(2);
 
-    articleViews =
-        articleFinder.findArticleViews(
-                ArticleSearchCondition.of("spring", null, "jongwon", null, null, 3),
-                member.getId());
-    assertThat(articleViews.size()).isEqualTo(0);
-                articleViews =
-                        articleFinder.findArticleViews(
-                                ArticleSearchCondition.of(null, null, "jongwon", null, null, 3),
-                                member.getId());
-    assertThat(articleViews.size()).isEqualTo(1);
+    articlePage =
+        articleFinder.findArticlePage(
+            ArticleSearchCondition.of("spring", null, "jongwon", null, null, 3), member.getId());
+    assertThat(articlePage.articleViews().size()).isEqualTo(0);
+
+    articlePage =
+        articleFinder.findArticlePage(
+            ArticleSearchCondition.of(null, null, "jongwon", null, null, 3), member.getId());
+    assertThat(articlePage.articleViews().size()).isEqualTo(1);
   }
 
   @Test
-  void findFolloweeArticleViews() {
-    List<ArticleView> articlesOfMemberFolloweeViews =
-        articleFinder.findFolloweeArticleViews(member, 0, 3);
+  void findFolloweeArticlePage() {
+    ArticlePage articlePage = articleFinder.findFolloweeArticlePage(member, null, 3);
 
-    assertThat(articlesOfMemberFolloweeViews.size()).isEqualTo(2);
+    assertThat(articlePage.articleViews().size()).isEqualTo(2);
   }
 }

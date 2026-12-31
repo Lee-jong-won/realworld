@@ -1,11 +1,11 @@
 package jongwon.realworld.adapter.webapi;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
 import jongwon.realworld.adapter.webapi.dto.ArticlesResponse;
 import jongwon.realworld.application.article.provided.*;
+import jongwon.realworld.application.article.required.ArticlePage;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
@@ -29,33 +29,32 @@ public class ArticleApi {
   @GetMapping("/api/articles/feed")
   public ArticlesResponse feedArticles(
       @LoginMember Member loginMember,
-      @RequestParam(value = "offset", defaultValue = "0") int offset,
-      @RequestParam(value = "limit", defaultValue = "20") int limit) {
-    List<ArticleResponse> responses =
-        articleFinder.findFolloweeArticleViews(loginMember, offset, limit).stream()
-            .map(ArticleResponse::of)
-            .toList();
-    return new ArticlesResponse(responses, responses.size());
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+          LocalDateTime cursorCreatedAt,
+      @RequestParam(required = false) Long cursorId,
+      @RequestParam(defaultValue = "20") int limit) {
+    ArticlePage articlePage =
+        articleFinder.findFolloweeArticlePage(
+            loginMember, ArticleCursor.of(cursorCreatedAt, cursorId), limit);
+    return ArticlesResponse.of(articlePage);
   }
 
   @GetMapping("/api/articles")
   public ArticlesResponse getArticles(
-          @LoginMember Member loginMember,
-          @RequestParam(defaultValue = "") String tagName,
-          @RequestParam(defaultValue = "") String authorName,
-          @RequestParam(defaultValue = "") String favoritesName,
-          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)LocalDateTime cursorCreatedAt,
-          @RequestParam(required = false) Long cursorId,
-          @RequestParam(defaultValue = "20") int limit) {
-    List<ArticleResponse> responses =
-        articleFinder
-            .findArticleViews(
-                ArticleSearchCondition.of(tagName, authorName, favoritesName, cursorCreatedAt, cursorId, limit),
-                loginMember.getId())
-            .stream()
-            .map(ArticleResponse::of)
-            .toList();
-    return new ArticlesResponse(responses, responses.size());
+      @LoginMember Member loginMember,
+      @RequestParam(defaultValue = "") String tagName,
+      @RequestParam(defaultValue = "") String authorName,
+      @RequestParam(defaultValue = "") String favoritesName,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+          LocalDateTime cursorCreatedAt,
+      @RequestParam(required = false) Long cursorId,
+      @RequestParam(defaultValue = "20") int limit) {
+    ArticlePage articlePage =
+        articleFinder.findArticlePage(
+            ArticleSearchCondition.of(
+                tagName, authorName, favoritesName, cursorCreatedAt, cursorId, limit),
+            loginMember.getId());
+    return ArticlesResponse.of(articlePage);
   }
 
   @PostMapping("/api/articles")

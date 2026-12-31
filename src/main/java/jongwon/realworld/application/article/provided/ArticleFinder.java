@@ -1,6 +1,6 @@
 package jongwon.realworld.application.article.provided;
 
-import java.util.List;
+import jongwon.realworld.application.article.required.ArticlePage;
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
@@ -11,7 +11,7 @@ public interface ArticleFinder {
 
   ArticleView findArticleViewBySlug(String slug, Long viewerId);
 
-  List<ArticleView> findArticleViews(ArticleSearchCondition articleSearchCondition, Long viewerId);
+  ArticlePage findArticlePage(ArticleSearchCondition articleSearchCondition, Long viewerId);
 
-  List<ArticleView> findFolloweeArticleViews(Member follower, int offset, int limit);
+  ArticlePage findFolloweeArticlePage(Member follower, ArticleCursor cursor, int limit);
 }
