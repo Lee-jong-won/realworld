@@ -1,5 +1,6 @@
 package jongwon.realworld.adapter.webapi;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import jongwon.realworld.adapter.security.authenticate.LoginMember;
 import jongwon.realworld.adapter.webapi.dto.ArticleResponse;
@@ -8,6 +9,7 @@ import jongwon.realworld.application.article.provided.*;
 import jongwon.realworld.domain.article.Article;
 import jongwon.realworld.domain.member.Member;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,16 +40,17 @@ public class ArticleApi {
 
   @GetMapping("/api/articles")
   public ArticlesResponse getArticles(
-      @LoginMember Member loginMember,
-      @RequestParam(defaultValue = "") String tagName,
-      @RequestParam(defaultValue = "") String authorName,
-      @RequestParam(defaultValue = "") String favoritesName,
-      @RequestParam(defaultValue = "0") int offset,
-      @RequestParam(defaultValue = "20") int limit) {
+          @LoginMember Member loginMember,
+          @RequestParam(defaultValue = "") String tagName,
+          @RequestParam(defaultValue = "") String authorName,
+          @RequestParam(defaultValue = "") String favoritesName,
+          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)LocalDateTime cursorCreatedAt,
+          @RequestParam(required = false) Long cursorId,
+          @RequestParam(defaultValue = "20") int limit) {
     List<ArticleResponse> responses =
         articleFinder
             .findArticleViews(
-                new ArticleSearchCondition(tagName, authorName, favoritesName, offset, limit),
+                ArticleSearchCondition.of(tagName, authorName, favoritesName, cursorCreatedAt, cursorId, limit),
                 loginMember.getId())
             .stream()
             .map(ArticleResponse::of)

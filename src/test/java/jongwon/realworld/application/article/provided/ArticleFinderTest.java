@@ -1,7 +1,9 @@
 package jongwon.realworld.application.article.provided;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.util.Assert.state;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import jongwon.realworld.application.article.required.query.ArticleView;
 import jongwon.realworld.domain.article.Article;
@@ -46,22 +48,25 @@ class ArticleFinderTest extends IntegrationTest {
   void findArticleViews() {
     List<ArticleView> articleViews =
         articleFinder.findArticleViews(
-            new ArticleSearchCondition(null, null, null, 0, 3), member.getId());
+                ArticleSearchCondition.of(null, null, null, null, null, 3),
+                member.getId());
     assertThat(articleViews.size()).isEqualTo(3);
 
     articleViews =
         articleFinder.findArticleViews(
-            new ArticleSearchCondition("spring", null, null, 0, 3), member.getId());
+                ArticleSearchCondition.of("spring", null, null, null, null, 3),
+                member.getId());
     assertThat(articleViews.size()).isEqualTo(2);
 
     articleViews =
         articleFinder.findArticleViews(
-            new ArticleSearchCondition("spring", null, "jongwon", 0, 3), member.getId());
+                ArticleSearchCondition.of("spring", null, "jongwon", null, null, 3),
+                member.getId());
     assertThat(articleViews.size()).isEqualTo(0);
-
-    articleViews =
-        articleFinder.findArticleViews(
-            new ArticleSearchCondition(null, null, "jongwon", 0, 3), member.getId());
+                articleViews =
+                        articleFinder.findArticleViews(
+                                ArticleSearchCondition.of(null, null, "jongwon", null, null, 3),
+                                member.getId());
     assertThat(articleViews.size()).isEqualTo(1);
   }
 

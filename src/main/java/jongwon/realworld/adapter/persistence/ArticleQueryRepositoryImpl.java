@@ -82,13 +82,25 @@ public class ArticleQueryRepositoryImpl implements ArticleQueryRepository {
             : null,
         hasAuthorName ? author.username.eq(articleSearchCondition.authorName()) : null);
 
-    // 게시글 단위로 정렬 및 페이징
+    // 커서가 있는 경우 다음 페이지 조건 추가
+    var cursor = articleSearchCondition.cursor();
+
+    if (cursor != null) {
+      query.where(
+              article.createdAt.lt(cursor.createdAt())
+                      .or(
+                              article.createdAt.eq(cursor.createdAt())
+                                      .and(article.id.lt(cursor.id()))
+                      )
+      );
+    }
+
+    // 정렬 및 페이징
     List<Tuple> rows =
-        query
-            .orderBy(article.createdAt.desc(), article.id.desc())
-            .offset(articleSearchCondition.offset())
-            .limit(articleSearchCondition.limit())
-            .fetch();
+            query
+                    .orderBy(article.createdAt.desc(), article.id.desc())
+                    .limit(articleSearchCondition.limit())
+                    .fetch();
 
     if (rows.isEmpty()) {
       return List.of();
