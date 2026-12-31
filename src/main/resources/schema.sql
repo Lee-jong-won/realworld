@@ -38,7 +38,8 @@ CREATE TABLE article (
     modified_at DATETIME(6) NOT NULL,
 
     CONSTRAINT uk_article_slug UNIQUE (slug),
-    CONSTRAINT fk_article_author FOREIGN KEY (author_id) REFERENCES member (id)
+    CONSTRAINT fk_article_author FOREIGN KEY (author_id) REFERENCES member (id),
+    INDEX idx_article_created_at (created_at)
 );
 
 CREATE TABLE comment (
